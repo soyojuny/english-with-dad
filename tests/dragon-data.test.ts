@@ -18,7 +18,7 @@ for (const [days, expected] of [[0, false], [1, true], [17, true], [18, false], 
 }
 }
 
-for (const [days, expected] of [[0, "알"], [1, "아기 드래곤"], [6, "아기 드래곤"], [17, "아기 드래곤"], [18, "청소년 드래곤"], [29, "청소년 드래곤"], [30, "성체 드래곤"]] as const) {
+for (const [days, expected] of [[0, "알"], [1, "아기 드래곤"], [6, "아기 드래곤"], [17, "아기 드래곤"], [18, "성체 드래곤"], [29, "성체 드래곤"], [30, "성체 드래곤"]] as const) {
   test(`성장 경계: ${days}일은 ${expected}다`, () => {
     // Given
     const day = days;
@@ -28,7 +28,7 @@ for (const [days, expected] of [[0, "알"], [1, "아기 드래곤"], [6, "아기
     assert.equal(result, expected);
   });
 }
-test("무속성도 청소년·성체 원화로 성장하며 늦은 속성 선택은 동일 단계를 사용한다", () => {
+test("무속성도 성체 원화로 성장하며 늦은 속성 선택은 동일 단계를 사용한다", () => {
   // Given
   const dragon = { egg: 0, days: 30, element: null };
   // When
@@ -37,7 +37,7 @@ test("무속성도 청소년·성체 원화로 성장하며 늦은 속성 선택
   // Then
   assert.equal(neutral.backgroundPosition.split(' ')[0], fire.backgroundPosition.split(' ')[0]);
   assert.equal(neutral.filter, "grayscale(1) sepia(.15)");
-  assert.notEqual(neutral.backgroundPosition, dragonSprite({ ...dragon, days: 18 }).backgroundPosition);
+  assert.equal(neutral.backgroundPosition, dragonSprite({ ...dragon, days: 18 }).backgroundPosition);
 });
 test("자유 배치는 정상 좌표를 유지하고 경계 밖 드래그를 장면 안에 제한한다", () => {
   // Given
@@ -117,3 +117,15 @@ for (const element of [null, "fire", "thunder", "ice"] as const) {
     });
   }
 }
+
+test("18일 성체는 업그레이드한 스킬만 사용할 수 있다", async () => {
+  // Given
+  const { adultDragonSkills } = await import("../lib/dragon-data");
+  const dragon = { days: 18, skills: ["fly", "breath"] as const, upgradedSkills: ["breath"] as const };
+  // When
+  const actual = adultDragonSkills({ ...dragon, skills: [...dragon.skills], upgradedSkills: [...dragon.upgradedSkills] });
+  // Then
+  assert.deepEqual(actual, ["breath"]);
+  assert.deepEqual(adultDragonSkills({ days: 17, skills: ["fly"], upgradedSkills: ["fly"] }), []);
+  assert.deepEqual(adultDragonSkills({ days: 30, skills: ["fly"] }), []);
+});

@@ -18,7 +18,7 @@ async function world(action = "sync", payload = {}, target = child) {
   return (await db.query<{ world: DragonWorld }>("select public.dragon_world($1,$2,$3::jsonb) as world", [target, action, JSON.stringify(payload)])).rows[0].world;
 }
 async function restoreCurrentDragonRpc() {
-  const sql = await readFile(resolve("supabase/migrations/20261118120000_dragon_food.sql"), "utf8");
+  const sql = await readFile(resolve("supabase/migrations/20261122120000_dragon_adult_upgrades.sql"), "utf8");
   await db.exec(sql.slice(sql.indexOf("create or replace function")));
 }
 async function complete() {
@@ -615,4 +615,121 @@ test("먹이 원장은 같은 가족의 다른 아동과도 분리되고 다른 
   expect(hidden.rows).toHaveLength(0);
   await expect(world("claim", { itemId: "fire-apple" })).rejects.toThrow("권한");
   await expect(db.exec(`insert into public.dragon_owned_items values ('${child}','${other}','fire-apple')`)).rejects.toThrow();
+});
+
+for (const skill of ['fly', 'tail-attack', 'clone', 'breath'] as const) {
+  test(`성체 ${skill}: 18일 성장 후 업그레이드는 기회 하나만 쓰고 재시도는 무료다`, async () => {
+    // Given
+    await seedGrowing(17, 17);
+    await db.exec(`update public.dragons set element='fire', skills=array['${skill}']`);
+    // When
+    const before = await world();
+    const upgraded = await world('upgrade', { id: dragon, skill });
+    const retried = await world('upgrade', { id: dragon, skill });
+    // Then
+    expect(before.dragons[0]).toMatchObject({ days: 18, skills: [skill], upgradedSkills: [] });
+    expect(upgraded.dragons[0].upgradedSkills).toEqual([skill]);
+    expect(upgraded.credits).toBe(before.credits - 1);
+    expect(retried.credits).toBe(upgraded.credits);
+  });
+}
+
+for (const days of [0, 1, 17]) {
+  test(`${days}일 아기는 성체 업그레이드를 할 수 없다`, async () => {
+    // Given
+    await seedGrowing(days, 30);
+    await world();
+    await db.exec(`update public.dragons set days=${days}, skills=array['fly']`);
+    // When
+    await expect(world('upgrade', { id: dragon, skill: 'fly' })).rejects.toThrow('18일');
+    // Then
+    expect((await world()).credits).toBe(9);
+    expect((await world()).dragons[0].upgradedSkills).toEqual([]);
+  });
+}
+
+test('성체도 배우지 않은 스킬·잘못된 스킬·다른 드래곤은 업그레이드할 수 없다', async () => {
+  // Given
+  await seedGrowing(18, 30);
+  // When
+  await expect(world('upgrade', { id: dragon, skill: 'breath' })).rejects.toThrow('아기 때');
+  await expect(world('upgrade', { id: dragon, skill: 'roar' })).rejects.toThrow('지원하지');
+  await expect(world('upgrade', { id: dragon })).rejects.toThrow('지원하지');
+  await expect(world('upgrade', { id: nextDragon, skill: 'fly' })).rejects.toThrow('찾지');
+  // Then
+  expect((await world()).credits).toBe(10);
+});
+
+test('업그레이드 기회가 부족하면 기록·잔액을 보존한다', async () => {
+  // Given
+  await seedGrowing(18, 2);
+  await db.exec("update public.dragons set skills=array['fly']");
+  // When
+  await expect(world('upgrade', { id: dragon, skill: 'fly' })).rejects.toThrow('기회');
+  // Then
+  expect((await world()).dragons[0].upgradedSkills).toEqual([]);
+  expect((await world()).credits).toBe(0);
+});
+
+test('30일 성체 업그레이드는 유지되고 새 알은 스킬 없이 시작한다', async () => {
+  // Given
+  await seedGrowing(30, 30);
+  await db.exec("update public.dragons set skills=array['fly']");
+  // When
+  const adult = await world('upgrade', { id: dragon, skill: 'fly' });
+  const next = await world('egg', { id: nextDragon, egg: 0 });
+  // Then
+  expect(adult.dragons[0]).toMatchObject({ days: 30, upgradedSkills: ['fly'] });
+  expect(next.credits).toBe(adult.credits);
+  expect(next.dragons[1]).toMatchObject({ days: 0, skills: [], upgradedSkills: [] });
+  expect(next.dragons[0].upgradedSkills).toEqual(['fly']);
+});
+
+test('업그레이드 원장은 직접 변경·중복·null·미습득을 거절한다', async () => {
+  // Given
+  await seedGrowing(18, 30);
+  await db.exec("update public.dragons set skills=array['fly']");
+  // When / Then
+  for (const value of ["array['fly','fly']", "array[null]::text[]", "array['breath']"]) {
+    await expect(db.exec(`update public.dragons set upgraded_skills=${value}`)).rejects.toThrow('dragons_upgraded_skills_check');
+  }
+  await db.exec('set role authenticated');
+  await expect(db.exec("update public.dragons set upgraded_skills=array['fly']")).rejects.toThrow('permission denied');
+});
+
+test('다른 소유자는 성체 업그레이드를 할 수 없다', async () => {
+  // Given
+  await seedGrowing(18, 30);
+  await db.exec(`update public.dragons set skills=array['fly']; select set_config('request.jwt.claim.sub','${other}',false)`);
+  // When / Then
+  await expect(world('upgrade', { id: dragon, skill: 'fly' })).rejects.toThrow('권한');
+});
+
+test('여러 스킬 업그레이드와 먹이는 같은 보상 잔액을 차감한다', async () => {
+  // Given
+  await seedGrowing(30, 30);
+  await db.exec("update public.dragons set skills=array['fly','breath']");
+  // When
+  await world('upgrade', { id: dragon, skill: 'fly' });
+  await world('claim', { itemId: 'lava-apple' });
+  const result = await world('upgrade', { id: dragon, skill: 'breath' });
+  const retry = await world('upgrade', { id: dragon, skill: 'fly' });
+  // Then: 31 total days => 10 choices, minus 2 learned + 2 upgrades + 1 food.
+  expect(result.credits).toBe(5);
+  expect(retry.credits).toBe(5);
+  expect(result.dragons[0].upgradedSkills).toEqual(['fly', 'breath']);
+});
+
+test('같은 부모의 다른 아동 드래곤도 현재 아동의 기회로 업그레이드할 수 없다', async () => {
+  // Given
+  await seedGrowing(30, 30);
+  const secondChild = '20000000-0000-0000-0000-000000000002';
+  await db.exec(`insert into public.children(id,owner_user_id,name) values ('${secondChild}','${owner}','다른 아이');
+    insert into public.dragons(id,child_id,owner_user_id,egg,selected_date,days,skills)
+    values ('${nextDragon}','${secondChild}','${owner}',0,${today},30,array['fly']);`);
+  // When
+  await expect(world('upgrade', { id: nextDragon, skill: 'fly' })).rejects.toThrow('찾지');
+  // Then
+  expect((await world()).credits).toBe(10);
+  expect((await db.query<{ upgraded_skills: string[] }>(`select upgraded_skills from public.dragons where id='${nextDragon}'`)).rows[0].upgraded_skills).toEqual([]);
 });

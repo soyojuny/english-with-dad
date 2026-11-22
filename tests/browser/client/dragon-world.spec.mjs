@@ -15,6 +15,7 @@ async function dragonFixture(page, options = {}) {
     const { p_action: action, p_payload: payload } = route.request().postDataJSON();
     if (fail) return route.fulfill({ status: 503, contentType: 'application/json', body: JSON.stringify({ message: '연결을 확인해 주세요.' }) });
     if (action === 'skill') { const dragon = state.dragons.find(item => item.id === payload.id); if (!dragon.skills.includes(payload.skill)) { dragon.skills.push(payload.skill); state.credits--; } }
+    if (action === 'upgrade') { const dragon = state.dragons.find(item => item.id === payload.id); dragon.upgradedSkills ??= []; if (!dragon.upgradedSkills.includes(payload.skill)) { dragon.upgradedSkills.push(payload.skill); state.credits--; } }
     if (action === 'claim' && !state.owned.includes(payload.itemId)) { state.owned.push(payload.itemId); state.credits--; }
     if (action === 'decorate') { const dragon = state.dragons.find(item => item.id === payload.id); dragon.decor = payload.decor; dragon.version++; }
       if (action === 'element') state.dragons.find(item => item.id === payload.id).element = payload.element;
@@ -717,5 +718,41 @@ for (const element of ['fire', 'thunder']) for (const width of [390, 1280]) {
     await expect(sprite).toHaveCSS('background-position', element === 'thunder' ? '66.6667% 50%' : '33.3333% 50%');
     await page.clock.runFor(300); await expect(sprite).toHaveCount(0);
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+  });
+}
+
+
+for (const width of [390, 1280]) {
+  test(`성체 성장·업그레이드 저장·30일 선택 ${width}px`, async ({ childCompletion: f }) => {
+    // Given
+    const { page } = f;
+    await page.setViewportSize({ width, height: 900 });
+    const fixture = await dragonFixture(page, { totalDays: 18, credits: 1, dragons: [{ id: 'dragon-1', egg: 0, days: 18, selectedDate: '2026-10-01', element: 'fire', decor: decor(), skills: ['breath', 'fly'], upgradedSkills: [], version: 0 }] });
+    await openChild(page);
+    await page.getByRole('button', { name: '드래곤', exact: true }).click();
+    const screen = page.getByRole('region', { name: '드래곤 키우기' });
+    await expect(screen.getByRole('heading', { name: '불의 성체 드래곤 · 18/30일' })).toBeVisible();
+    await expect(screen.getByRole('button', { name: '다음 알 만나기' })).toHaveCount(0);
+    await expect(screen.locator('.dragon-resident img')).toHaveAttribute('src', /adult-fire.webp$/);
+    // When
+    await screen.getByRole('button', { name: '브레스 업그레이드 · 기회 1개' }).click();
+    await page.reload();
+    await page.getByRole('button', { name: '드래곤', exact: true }).click();
+    // Then
+    await expect(screen.getByText('브레스 · 성체 업그레이드 완료', { exact: true })).toBeVisible();
+    await expect(screen.getByRole('button', { name: '날기 업그레이드 · 기회 1개' })).toBeDisabled();
+    expect(fixture.state.credits).toBe(0);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+    // When: after reaching 30 days the adult remains, with either choice available.
+    fixture.state.dragons[0].days = 30;
+    await page.reload();
+    await page.getByRole('button', { name: '드래곤', exact: true }).click();
+    await screen.getByRole('button', { name: '성체 드래곤 계속 키우기' }).click();
+    // Then
+    await expect(screen.getByRole('status')).toContainText('이 친구와 계속 함께해요');
+    await screen.getByRole('button', { name: '다음 알 만나기' }).click();
+    await screen.getByRole('button', { name: '반점 무늬 알', exact: true }).click();
+    expect(fixture.state.dragons[0].upgradedSkills).toEqual(['breath']);
+    expect(fixture.state.dragons[1]).toMatchObject({ days: 0, skills: [] });
   });
 }

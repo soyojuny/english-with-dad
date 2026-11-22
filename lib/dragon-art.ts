@@ -32,5 +32,5 @@ export function dragonArtwork(dragon: Pick<Dragon, "egg" | "days" | "element">) 
     return name ? `${root}/eggs/${name}.webp` : undefined;
   }
   if (dragon.days < 18) return `${root}/baby/${dragon.element ?? "neutral"}.webp`;
-  return dragon.days >= 30 && dragon.element === "fire" ? `${root}/adult-fire.webp` : undefined;
+  return dragon.days >= 18 && dragon.element === "fire" ? `${root}/adult-fire.webp` : undefined;
 }

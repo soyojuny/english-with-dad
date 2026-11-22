@@ -1,4 +1,4 @@
-import type { Dragon, DragonDecor, DragonItem, DragonSlot } from "./dragon-types";
+import type { Dragon, DragonDecor, DragonItem, DragonSkill, DragonSlot } from "./dragon-types";
 import type { Assignment, ReadingData, TaskType } from "./reading-types";
 import { getAssignmentTaskCount, getCompletionCount } from "./reading-calculations";
 import { taskDefinitions } from "./reading-data";
@@ -31,10 +31,10 @@ export function defaultDragonDecor(): DragonDecor {
   };
 }
 export function dragonStage(days: number) {
-  return days >= 30 ? "성체 드래곤" : days >= 18 ? "청소년 드래곤" : days >= 1 ? "아기 드래곤" : "알";
+  return days >= 18 ? "성체 드래곤" : days >= 1 ? "아기 드래곤" : "알";
 }
 export function dragonSprite(dragon: Pick<Dragon, "egg" | "days" | "element">) {
-  const column = dragon.days === 0 ? dragon.egg : !dragon.element && dragon.days < 18 ? 3 : dragon.days >= 30 ? 2 : dragon.days >= 18 ? 1 : 0;
+  const column = dragon.days === 0 ? dragon.egg : !dragon.element && dragon.days < 18 ? 3 : dragon.days >= 18 ? 2 : 0;
   const row = dragon.days === 0 || !dragon.element && dragon.days < 18 ? 0 : dragon.element === "fire" ? 1 : dragon.element === "thunder" ? 2 : 3;
   return {
     backgroundPosition: `${column === 2 && row > 0 ? 68.817 : column * 100 / 3}% ${row * 100 / 3}%`,
@@ -56,4 +56,9 @@ export function missingDragonLearning(data: ReadingData, assignments: Assignment
     if (assignment.quizEnabled && assignment.quizScore === null) missing.push({ assignmentId: assignment.id, task: "quiz", title, label: "퀴즈 결과 미입력", remaining: 1 });
     return missing;
   });
+}
+
+export const dragonSkillLabels: Record<DragonSkill, string> = { fly: "날기", "tail-attack": "꼬리 공격", clone: "분신", breath: "브레스" };
+export function adultDragonSkills(dragon: Pick<Dragon, "days" | "skills" | "upgradedSkills">) {
+  return dragon.days >= 18 ? (dragon.upgradedSkills ?? []).filter(skill => dragon.skills.includes(skill)) : [];
 }

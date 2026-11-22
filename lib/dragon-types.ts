@@ -11,6 +11,7 @@ export type Dragon = {
   days: number;
   element: DragonElement | null;
   skills: DragonSkill[];
+  upgradedSkills?: DragonSkill[];
   decor: DragonDecor;
   version: number;
 };
@@ -36,5 +37,6 @@ export type DragonAction =
   | { action: "egg"; id: string; egg: number }
   | { action: "element"; id: string; element: DragonElement }
   | { action: "claim"; itemId: string }
+  | { action: "upgrade"; id: string; skill: DragonSkill }
   | { action: "skill"; id: string; skill: DragonSkill }
   | { action: "decorate"; id: string; version: number; decor: DragonDecor };

@@ -2,7 +2,7 @@
 import { useEffect, useRef, useState } from "react";
 import type { DragonController } from "./use-dragon-world";
 import { DragonScene, DragonSprite } from "./dragon-scene";
-import { availableDragonItems, clampDragonPosition, defaultDragonDecor, dragonEggs, dragonElements, dragonSlotLabels, dragonSlots, dragonStage, supportsDragonFlight, supportsDragonTailAttack, supportsDragonClone, supportsDragonBreath } from "../lib/dragon-data";
+import { availableDragonItems, clampDragonPosition, defaultDragonDecor, dragonEggs, dragonElements, dragonSlotLabels, dragonSlots, dragonStage, dragonSkillLabels, adultDragonSkills, supportsDragonFlight, supportsDragonTailAttack, supportsDragonClone, supportsDragonBreath } from "../lib/dragon-data";
 import type { Dragon, DragonDecor, DragonElement, DragonSlot } from "../lib/dragon-types";
 import { dragonBackgroundArt, dragonPropArt } from "../lib/dragon-art";
 import { DragonFoodRewards } from "./dragon-food-rewards";
@@ -26,9 +26,11 @@ function DragonWorldScreen({ controller }: { controller: DragonController }) {
   const world = controller.world!;
   const [selectedId, setSelectedId] = useState(world.dragons.at(-1)?.id ?? "");
   const [choosing, setChoosing] = useState(!world.dragons.length);
+  const [keepingAdult, setKeepingAdult] = useState(false);
   const [element, setElement] = useState<DragonElement | null>(null);
   const [eggRequest, setEggRequest] = useState(() => crypto.randomUUID());
   const dragon = world.dragons.find((entry) => entry.id === selectedId) ?? world.dragons.at(-1);
+  const upgradedSkills = dragon ? adultDragonSkills(dragon) : [];
   const canChooseEgg = world.eligible && !world.dragons.some((entry) => entry.days < 30);
   useEffect(() => { heading.current?.focus({ preventScroll: true }); }, []);
   return <section className="dragon-screen" aria-label="드래곤 키우기">
@@ -50,9 +52,16 @@ function DragonWorldScreen({ controller }: { controller: DragonController }) {
       <progress max={30} value={dragon.days} aria-label="드래곤 성장" />
       {dragon.days === 0 && <p>알을 선택한 다음 달성일부터 자라요.</p>}
       {dragon.days === 1 && <p className="dragon-celebration">알에서 깨어났어요! 첫 만남을 축하해요 ✦</p>}
-      {dragon.days === 18 && <p className="dragon-celebration">날개가 자랐어요! 청소년 드래곤이 되었어요 ✦</p>}
-      {dragon.days >= 30 && <p className="dragon-celebration">30일의 달성을 함께했어요! 멋진 성체가 되었어요 ✦</p>}
-      {canChooseEgg && <button type="button" onClick={() => { setEggRequest(crypto.randomUUID()); setChoosing(true); }}>다음 알 만나기</button>}
+      {dragon.days === 18 && <p className="dragon-celebration">멋진 성체 드래곤이 되었어요! 스킬을 업그레이드해 보세요 ✦</p>}
+      {dragon.days >= 30 && <p className="dragon-celebration">30일의 달성을 함께했어요! 이 친구와 계속 지내거나 새 알을 만날 수 있어요 ✦</p>}
+      {canChooseEgg && <div className="dragon-options"><button type="button" onClick={() => setKeepingAdult(true)}>성체 드래곤 계속 키우기</button><button type="button" onClick={() => { setEggRequest(crypto.randomUUID()); setChoosing(true); setKeepingAdult(false); }}>다음 알 만나기</button></div>}
+      {canChooseEgg && keepingAdult && <p role="status">이 친구와 계속 함께해요. 3일 보상은 계속 쌓이고, 다음 알은 나중에 골라도 돼요.</p>}
+      {dragon.days >= 18 && dragon.days < 30 && <p>30일 달성까지 성체로 함께해요. 30일 이후에는 계속 키우거나 새 알을 고를 수 있어요.</p>}
+      {dragon.days >= 18 && <section aria-label="성체 스킬 업그레이드"><h4>성체 스킬 업그레이드</h4><p>성체 스킬 동작은 준비 중이에요. 업그레이드 기록은 저장되고, 동작이 준비되면 사용할 수 있어요.</p><p>아기 때 배운 스킬을 기회 1개로 업그레이드해요. 3일 달성마다 기회 1개를 받아요.</p>
+        {dragon.skills.length === 0 && <p>아기 때 배운 스킬이 없어요.</p>}
+        {dragon.skills.map(skill => <div key={skill}>{upgradedSkills.includes(skill) ? <p>{dragonSkillLabels[skill]} · 성체 업그레이드 완료</p> : <button type="button" disabled={controller.pending || world.credits < 1} onClick={() => void controller.run({ action: "upgrade", id: dragon.id, skill })}>{dragonSkillLabels[skill]} 업그레이드 · 기회 1개</button>}</div>)}
+        {dragon.skills.some(skill => !upgradedSkills.includes(skill)) && world.credits < 1 && <p>다음 3일 보상을 모으면 업그레이드할 수 있어요.</p>}
+      </section>}
       {dragon.days >= 6 && !dragon.element && <section><h4>드래곤의 속성을 골라요</h4><p>한 번 고르면 바꿀 수 없어요. 보상 선택 기회는 그대로예요.</p>
         <div className="dragon-options">{(Object.keys(dragonElements) as DragonElement[]).map((value) => <button key={value} type="button" aria-label={dragonElements[value]} aria-pressed={element === value} onClick={() => setElement(value)}><DragonSprite dragon={{ ...dragon, element: value }} />{dragonElements[value]}</button>)}</div>
         {element && <button type="button" disabled={controller.pending} onClick={() => void controller.run({ action: "element", id: dragon.id, element })}>{dragonElements[element]} 속성으로 확정</button>}
