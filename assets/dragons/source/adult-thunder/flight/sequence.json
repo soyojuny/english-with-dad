@@ -1,0 +1,1085 @@
+{
+  "width": 1204,
+  "height": 679,
+  "fps": 12,
+  "takeoff": [
+    1,
+    4,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    30,
+    32
+  ],
+  "hover": [
+    33,
+    35,
+    37,
+    39,
+    41,
+    43,
+    44,
+    43,
+    41,
+    39,
+    37,
+    35
+  ],
+  "landing": [
+    32,
+    30,
+    28,
+    27,
+    26,
+    25,
+    24,
+    23,
+    22,
+    21,
+    20,
+    19,
+    18,
+    17,
+    16,
+    15,
+    14,
+    13,
+    12,
+    11,
+    10,
+    9,
+    8,
+    7,
+    6,
+    4,
+    1
+  ],
+  "excluded": {
+    "similarOpening": [
+      2,
+      3,
+      5
+    ],
+    "unusedHover": [
+      29,
+      31,
+      34,
+      36,
+      38,
+      40,
+      42,
+      45,
+      46,
+      47,
+      48
+    ],
+    "repeatedWingbeatsRange": [
+      49,
+      77
+    ],
+    "exactDuplicates": [
+      [
+        57,
+        58
+      ]
+    ]
+  },
+  "processing": "Native-resolution frames, no resizing or repositioning; same connected silhouette and enclosed-highlight protection as thunder standing; boundary-only matte estimation against RGB 245. Fully opaque RGB unchanged; PNG RGBA roundtrip verified.",
+  "limitations": "Opaque white source has estimated alpha at edges. Original pose and scale differences remain. Tall raised wings already clipped by the source canvas remain clipped.",
+  "frames": [
+    {
+      "number": 1,
+      "original": "tmp_dragon/번개 속성/날아 오르는 장면/날아 오르는 장면 001.png",
+      "sha256": "75ebf979a33452e4b4b1c15f61fce3e006e1f206c1be7073562cdce29eca6e47",
+      "bounds": [
+        236,
+        126,
+        815,
+        604
+      ],
+      "opaque": 150866,
+      "partial": 7508,
+      "restoredInteriorPixels": 107,
+      "rgbaSha256": "183569bd321cee9f081822f57576be27a3bf5bc0e16e7b451bc1c0d8ef9fcad7"
+    },
+    {
+      "number": 4,
+      "original": "tmp_dragon/번개 속성/날아 오르는 장면/날아 오르는 장면 004.png",
+      "sha256": "ad3bae07220501d596e64ad64d394e97b2a9f7fd466e25d3d6cd7dfa274ff04c",
+      "bounds": [
+        218,
+        131,
+        815,
+        604
+      ],
+      "opaque": 152989,
+      "partial": 7380,
+      "restoredInteriorPixels": 118,
+      "rgbaSha256": "8f872ae331a0432c0a598a821f1e30828919fedd659ce722d19682a9639d2610"
+    },
+    {
+      "number": 6,
+      "original": "tmp_dragon/번개 속성/날아 오르는 장면/날아 오르는 장면 006.png",
+      "sha256": "cfc7953b7d991490257e70978289113d2f9cd034048479cccc3b8ce6c19295a6",
+      "bounds": [
+        202,
+        137,
+        815,
+        604
+      ],
+      "opaque": 155666,
+      "partial": 7299,
+      "restoredInteriorPixels": 137,
+      "rgbaSha256": "18d033ddaea660eec0fbce5188280dd5e9e1d58c68451d6b472f2ab4c16f401c"
+    },
+    {
+      "number": 7,
+      "original": "tmp_dragon/번개 속성/날아 오르는 장면/날아 오르는 장면 007.png",
+      "sha256": "cf7c11cf40675a09786373e4779ed4627725cc8c7976ed5257459c98932f8d3f",
+      "bounds": [
+        189,
+        142,
+        816,
+        604
+      ],
+      "opaque": 158427,
+      "partial": 7313,
+      "restoredInteriorPixels": 161,
+      "rgbaSha256": "e8c413ca899322fa13820c234039d9cd31832133ac6376619c5fb59bf7bf535a"
+    },
+    {
+      "number": 8,
+      "original": "tmp_dragon/번개 속성/날아 오르는 장면/날아 오르는 장면 008.png",
+      "sha256": "ab7e27b0fcc72d6bbbc6a17787107dc43a0df204edef805dd89c8870b4e1df67",
+      "bounds": [
+        178,
+        129,
+        816,
+        604
+      ],
+      "opaque": 162721,
+      "partial": 7052,
+      "restoredInteriorPixels": 151,
+      "rgbaSha256": "aa2f40ed9fc503539f82b42d3a92fd8f9de200a734d372152db980eba426f876"
+    },
+    {
+      "number": 9,
+      "original": "tmp_dragon/번개 속성/날아 오르는 장면/날아 오르는 장면 009.png",
+      "sha256": "e9d648119766fc46105489085fb0cf0014a05cdc58cffa216daa926ece5d917c",
+      "bounds": [
+        172,
+        98,
+        818,
+        604
+      ],
+      "opaque": 170318,
+      "partial": 6951,
+      "restoredInteriorPixels": 154,
+      "rgbaSha256": "36c88d523f46c362d58391691bf174be798a2a805850ccb954ec34e61d18fea0"
+    },
+    {
+      "number": 10,
+      "original": "tmp_dragon/번개 속성/날아 오르는 장면/날아 오르는 장면 010.png",
+      "sha256": "6b90db51267fb539cfbd8cc2b9372fc71299ecd41606826c80cc5e0bafe6a899",
+      "bounds": [
+        172,
+        58,
+        820,
+        604
+      ],
+      "opaque": 179494,
+      "partial": 7073,
+      "restoredInteriorPixels": 142,
+      "rgbaSha256": "b397bc1c7acd91db5ddd80645cf79df4a800bc9f3f0d8a1364f00138b6c4f1c7"
+    },
+    {
+      "number": 11,
+      "original": "tmp_dragon/번개 속성/날아 오르는 장면/날아 오르는 장면 011.png",
+      "sha256": "f8457f944e299f11c360e5535ae7917f19090f998d16322256f0b93f31401929",
+      "bounds": [
+        178,
+        25,
+        822,
+        604
+      ],
+      "opaque": 188137,
+      "partial": 7140,
+      "restoredInteriorPixels": 148,
+      "rgbaSha256": "94e25399b1a950bebaf157cfa0dcf4babf2927e09ab6cf602ae7668cee78436d"
+    },
+    {
+      "number": 12,
+      "original": "tmp_dragon/번개 속성/날아 오르는 장면/날아 오르는 장면 012.png",
+      "sha256": "6f12b4bbc2ae211c297d760d6c624ca2433a491e626bb470de060a78571b4296",
+      "bounds": [
+        183,
+        1,
+        822,
+        604
+      ],
+      "opaque": 193212,
+      "partial": 7401,
+      "restoredInteriorPixels": 145,
+      "rgbaSha256": "b29607becaa8587c5cdb78eb0d86bd1e2edddade5357109c4d54691738b77cd3"
+    },
+    {
+      "number": 13,
+      "original": "tmp_dragon/번개 속성/날아 오르는 장면/날아 오르는 장면 013.png",
+      "sha256": "4b71508074e75998f7e4cc32e83a791300a22c4225b74bbc2563b5fd56dfeece",
+      "bounds": [
+        178,
+        1,
+        823,
+        602
+      ],
+      "opaque": 196502,
+      "partial": 7339,
+      "restoredInteriorPixels": 155,
+      "rgbaSha256": "e814ae7274257b77edc816be43eb39871c59579a19aab3c99b9ea8f6a67586b6"
+    },
+    {
+      "number": 14,
+      "original": "tmp_dragon/번개 속성/날아 오르는 장면/날아 오르는 장면 014.png",
+      "sha256": "0da0d7eb63c35d88f3f57c9d0f73f9b279eaba9d049b8a298ba4bdf47fa2331a",
+      "bounds": [
+        168,
+        1,
+        821,
+        599
+      ],
+      "opaque": 200235,
+      "partial": 7322,
+      "restoredInteriorPixels": 167,
+      "rgbaSha256": "4aae481efa8b3a8a660799a2af869da2e3c7ee11f0677fe4ecf89079f607471b"
+    },
+    {
+      "number": 15,
+      "original": "tmp_dragon/번개 속성/날아 오르는 장면/날아 오르는 장면 015.png",
+      "sha256": "6e6d614c20b0e1059f2f169f51c2752097c765c7f6a4744ee6f937c7d7a449c5",
+      "bounds": [
+        152,
+        1,
+        820,
+        596
+      ],
+      "opaque": 200746,
+      "partial": 7495,
+      "restoredInteriorPixels": 171,
+      "rgbaSha256": "1218dedc44c76835840f00f24ccdf68d6d61a6afbd5631a0a807a4a55838f6a6"
+    },
+    {
+      "number": 16,
+      "original": "tmp_dragon/번개 속성/날아 오르는 장면/날아 오르는 장면 016.png",
+      "sha256": "c51415667f806d8c68da39ac61534f015669396be1975b3fde08193f7c131632",
+      "bounds": [
+        139,
+        46,
+        818,
+        592
+      ],
+      "opaque": 189079,
+      "partial": 7308,
+      "restoredInteriorPixels": 188,
+      "rgbaSha256": "78aa9dd1482432496e43730035f5c2276dfbf2eeca2a9b876154004b7cace4c1"
+    },
+    {
+      "number": 17,
+      "original": "tmp_dragon/번개 속성/날아 오르는 장면/날아 오르는 장면 017.png",
+      "sha256": "d0ed6a5c0172e81809e54e079ff382b1a93bbb2e864c0574ec82b3a20483cfce",
+      "bounds": [
+        133,
+        126,
+        816,
+        587
+      ],
+      "opaque": 162739,
+      "partial": 7363,
+      "restoredInteriorPixels": 202,
+      "rgbaSha256": "b172fbde556d45dc91ede8c421b7e145f407ebef0cfe34c23f44fcc21b28abeb"
+    },
+    {
+      "number": 18,
+      "original": "tmp_dragon/번개 속성/날아 오르는 장면/날아 오르는 장면 018.png",
+      "sha256": "dacc6e63d0400724a50d4901e33a12322c3995e488d8b69c1b6a1a6e46e8d486",
+      "bounds": [
+        158,
+        115,
+        814,
+        582
+      ],
+      "opaque": 130021,
+      "partial": 7400,
+      "restoredInteriorPixels": 212,
+      "rgbaSha256": "9c121c196af3c43dbe588df9e5706901965e118a97534a418a3a078215c96439"
+    },
+    {
+      "number": 19,
+      "original": "tmp_dragon/번개 속성/날아 오르는 장면/날아 오르는 장면 019.png",
+      "sha256": "f2d0d568bcd387f991903267119e60eb155fdbaac7d90dc2c0221c1f6894f334",
+      "bounds": [
+        226,
+        106,
+        815,
+        577
+      ],
+      "opaque": 110852,
+      "partial": 6286,
+      "restoredInteriorPixels": 177,
+      "rgbaSha256": "94bf8d3e6f990764798f383f222c82896011fefe9e9171f5ffc8995cc1d8d5f9"
+    },
+    {
+      "number": 20,
+      "original": "tmp_dragon/번개 속성/날아 오르는 장면/날아 오르는 장면 020.png",
+      "sha256": "382f00d4bd163ae24522a7ddf4706f1ad35eb310ffd92d50b2e5dcdc09e98c55",
+      "bounds": [
+        225,
+        101,
+        828,
+        575
+      ],
+      "opaque": 111840,
+      "partial": 5946,
+      "restoredInteriorPixels": 194,
+      "rgbaSha256": "10a0abd50d1ce6c2334a331c3c6db54cf391e62df522ed541125da07477d6aa5"
+    },
+    {
+      "number": 21,
+      "original": "tmp_dragon/번개 속성/날아 오르는 장면/날아 오르는 장면 021.png",
+      "sha256": "3a9ab4054205cd83118bf3b871839fa9cfa08e5476eef3cd315d3244352ea661",
+      "bounds": [
+        212,
+        93,
+        840,
+        617
+      ],
+      "opaque": 113853,
+      "partial": 5398,
+      "restoredInteriorPixels": 203,
+      "rgbaSha256": "a6a339ee4f0d0055205605175b5ed655686b23da98f4e32b3a0f120d1bf3a6fe"
+    },
+    {
+      "number": 22,
+      "original": "tmp_dragon/번개 속성/날아 오르는 장면/날아 오르는 장면 022.png",
+      "sha256": "88253d2dc9b2e3c09c1552453f31c5daa955b9f31eda84ec66012d7773ec8fa8",
+      "bounds": [
+        201,
+        88,
+        837,
+        667
+      ],
+      "opaque": 121106,
+      "partial": 5451,
+      "restoredInteriorPixels": 182,
+      "rgbaSha256": "02503303dcdd99985d3ee0c8cbc9818a71c3b2890f61c3041b05fb1f54c0060d"
+    },
+    {
+      "number": 23,
+      "original": "tmp_dragon/번개 속성/날아 오르는 장면/날아 오르는 장면 023.png",
+      "sha256": "7e920294a3cd1de02f6e0f75a6b64c42a871b88e0337a6851f428b29b576aa05",
+      "bounds": [
+        183,
+        86,
+        821,
+        671
+      ],
+      "opaque": 121424,
+      "partial": 5817,
+      "restoredInteriorPixels": 144,
+      "rgbaSha256": "084b78a644ebb2257eb1d27c52f1bf39c2b3bb2075d1aa95444ab972068db948"
+    },
+    {
+      "number": 24,
+      "original": "tmp_dragon/번개 속성/날아 오르는 장면/날아 오르는 장면 024.png",
+      "sha256": "a5b57654e640f84fb45fe6dd7f46bdb892f3f3a06a9c9eacf3dcc9c12fd2f82f",
+      "bounds": [
+        151,
+        88,
+        817,
+        651
+      ],
+      "opaque": 116492,
+      "partial": 5635,
+      "restoredInteriorPixels": 246,
+      "rgbaSha256": "39f8c66f6cf03aec2f2cf51f4aa433454e9d1e42621bbc1052e52631ef2fa2a3"
+    },
+    {
+      "number": 25,
+      "original": "tmp_dragon/번개 속성/날아 오르는 장면/날아 오르는 장면 025.png",
+      "sha256": "5a19c925b8f46419bc6b1e61801731386b39410bc29c44b79008d3259d140883",
+      "bounds": [
+        132,
+        91,
+        820,
+        616
+      ],
+      "opaque": 114026,
+      "partial": 5852,
+      "restoredInteriorPixels": 250,
+      "rgbaSha256": "8064404febd8b8e3b8986ad584848dbe8ff170d775094f2a13841d54d045088e"
+    },
+    {
+      "number": 26,
+      "original": "tmp_dragon/번개 속성/날아 오르는 장면/날아 오르는 장면 026.png",
+      "sha256": "7f5772dcfbcef7e789a06ee181b8d2cd415304a2f8feec1db37eaf843e974e50",
+      "bounds": [
+        124,
+        96,
+        822,
+        569
+      ],
+      "opaque": 118895,
+      "partial": 6064,
+      "restoredInteriorPixels": 233,
+      "rgbaSha256": "4f7e8c684972258937708dc4e130cf7350d1b292c0d987a9336484d108537c9a"
+    },
+    {
+      "number": 27,
+      "original": "tmp_dragon/번개 속성/날아 오르는 장면/날아 오르는 장면 027.png",
+      "sha256": "dbfdc51937b84561fcb3254c0d686f2e3d4a27704a2f6620b2c9247a9a0cc1e5",
+      "bounds": [
+        126,
+        102,
+        823,
+        569
+      ],
+      "opaque": 124231,
+      "partial": 6583,
+      "restoredInteriorPixels": 162,
+      "rgbaSha256": "e68d9708e81e14a028d9b8992a0d95762d94edda163fd14822442dc559fce9a1"
+    },
+    {
+      "number": 28,
+      "original": "tmp_dragon/번개 속성/날아 오르는 장면/날아 오르는 장면 028.png",
+      "sha256": "2a935d229d5a19e2321cb72420d90df3d8d2c98918f727ee6f213ba0cd4b2b54",
+      "bounds": [
+        132,
+        108,
+        824,
+        580
+      ],
+      "opaque": 137092,
+      "partial": 6670,
+      "restoredInteriorPixels": 183,
+      "rgbaSha256": "5d579ca3ded6704ab3f7e1ce6a69c815ebbbc33772e031bb9b1482b4a883fa91"
+    },
+    {
+      "number": 30,
+      "original": "tmp_dragon/번개 속성/날아 오르는 장면/날아 오르는 장면 030.png",
+      "sha256": "8ac9f590930b76b1b0b337cd614655ebf0d527ea765fef68fc37aff2e20f5706",
+      "bounds": [
+        138,
+        101,
+        824,
+        578
+      ],
+      "opaque": 157998,
+      "partial": 6962,
+      "restoredInteriorPixels": 186,
+      "rgbaSha256": "75333a9b0b96343e220c1983cb55670445513a6cac4c7344a0a7f91006fa4f8b"
+    },
+    {
+      "number": 32,
+      "original": "tmp_dragon/번개 속성/날아 오르는 장면/날아 오르는 장면 032.png",
+      "sha256": "c19d442412025912e3dc7e307f12f4e3eecd33275641381336afc2ddd625a944",
+      "bounds": [
+        131,
+        31,
+        822,
+        588
+      ],
+      "opaque": 175094,
+      "partial": 6958,
+      "restoredInteriorPixels": 167,
+      "rgbaSha256": "b34073b31bd3cf6532f7741bd8dfe947b73b368c94624f992e1b54de7b01466c"
+    },
+    {
+      "number": 33,
+      "original": "tmp_dragon/번개 속성/날아 오르는 장면/날아 오르는 장면 033.png",
+      "sha256": "44b095ecb1abb87da8ad7a0b6858ee818310197e40545eba7b6d1ba0f427e65e",
+      "bounds": [
+        126,
+        1,
+        820,
+        593
+      ],
+      "opaque": 182927,
+      "partial": 7009,
+      "restoredInteriorPixels": 155,
+      "rgbaSha256": "7542b717d9b1d16f2c674a9e7a13b0b5a7329b84776226b80c121744b27da049"
+    },
+    {
+      "number": 35,
+      "original": "tmp_dragon/번개 속성/날아 오르는 장면/날아 오르는 장면 035.png",
+      "sha256": "7f126b9016e85eb7d0cf1de8243cf4145c0c57fce8ceeff5548dcb53710e5a33",
+      "bounds": [
+        121,
+        1,
+        818,
+        598
+      ],
+      "opaque": 187451,
+      "partial": 6988,
+      "restoredInteriorPixels": 171,
+      "rgbaSha256": "34c7fc583e31705a324d0fb1d7d8b2dba12a094515e987657c86a4ff29f578b5"
+    },
+    {
+      "number": 37,
+      "original": "tmp_dragon/번개 속성/날아 오르는 장면/날아 오르는 장면 037.png",
+      "sha256": "b53732cfdadee93c8847422d874b31c6464255ea13f1b7916042281691b03c31",
+      "bounds": [
+        128,
+        40,
+        816,
+        599
+      ],
+      "opaque": 180442,
+      "partial": 6776,
+      "restoredInteriorPixels": 168,
+      "rgbaSha256": "97b1f58ff0a97341e9696881ad6c2fe53618b100dce31d13a9f2f39a18d47c23"
+    },
+    {
+      "number": 39,
+      "original": "tmp_dragon/번개 속성/날아 오르는 장면/날아 오르는 장면 039.png",
+      "sha256": "c7e9e8a494213f62b3502da7a295a934fe78d8680e453053a65ad77313344f6f",
+      "bounds": [
+        131,
+        124,
+        817,
+        594
+      ],
+      "opaque": 151592,
+      "partial": 7024,
+      "restoredInteriorPixels": 171,
+      "rgbaSha256": "a7ec1ee1d5a189fdd52011904969138c3ec3f148cea7b398e17b60f05fe45f6f"
+    },
+    {
+      "number": 41,
+      "original": "tmp_dragon/번개 속성/날아 오르는 장면/날아 오르는 장면 041.png",
+      "sha256": "8fa52bde615097543cb7aaa66f85b99889d12143be41049c8495477f7f501f0a",
+      "bounds": [
+        149,
+        110,
+        818,
+        586
+      ],
+      "opaque": 110142,
+      "partial": 6634,
+      "restoredInteriorPixels": 164,
+      "rgbaSha256": "dfa81ef5e059c860a334a0f62268e6761fafe1f2efd24d735519511548b30100"
+    },
+    {
+      "number": 43,
+      "original": "tmp_dragon/번개 속성/날아 오르는 장면/날아 오르는 장면 043.png",
+      "sha256": "720d5445e3bb6adde80b12538a5ffb4180fe2036b63e529ea142cb1a80d746d0",
+      "bounds": [
+        143,
+        101,
+        820,
+        603
+      ],
+      "opaque": 116482,
+      "partial": 5646,
+      "restoredInteriorPixels": 136,
+      "rgbaSha256": "37ceffcb6b0bf04360295b9180da668c1536d7e59a09f194e846005743e8f787"
+    },
+    {
+      "number": 44,
+      "original": "tmp_dragon/번개 속성/날아 오르는 장면/날아 오르는 장면 044.png",
+      "sha256": "aff2bb5e34f8e57c8fa3fa0be4d84a903ef93b4cc77fb149cf0abf02fb437b2b",
+      "bounds": [
+        136,
+        100,
+        821,
+        647
+      ],
+      "opaque": 118042,
+      "partial": 5672,
+      "restoredInteriorPixels": 177,
+      "rgbaSha256": "ba5a97077cfdb0e468e8843a96fec876ba1e7307e2023c28963365aac7b12057"
+    }
+  ],
+  "allSources": [
+    {
+      "number": 1,
+      "original": "tmp_dragon/번개 속성/날아 오르는 장면/날아 오르는 장면 001.png",
+      "sha256": "75ebf979a33452e4b4b1c15f61fce3e006e1f206c1be7073562cdce29eca6e47",
+      "selected": true
+    },
+    {
+      "number": 2,
+      "original": "tmp_dragon/번개 속성/날아 오르는 장면/날아 오르는 장면 002.png",
+      "sha256": "c3426157f51e6a4e054d47e5273753ca8cc225c6d63647a6126b61b42e57266f",
+      "selected": false
+    },
+    {
+      "number": 3,
+      "original": "tmp_dragon/번개 속성/날아 오르는 장면/날아 오르는 장면 003.png",
+      "sha256": "6e7f80390dc900a9d80d7743f8d70f4c570b92561e3ac6dcd60051ac49c0dd8e",
+      "selected": false
+    },
+    {
+      "number": 4,
+      "original": "tmp_dragon/번개 속성/날아 오르는 장면/날아 오르는 장면 004.png",
+      "sha256": "ad3bae07220501d596e64ad64d394e97b2a9f7fd466e25d3d6cd7dfa274ff04c",
+      "selected": true
+    },
+    {
+      "number": 5,
+      "original": "tmp_dragon/번개 속성/날아 오르는 장면/날아 오르는 장면 005.png",
+      "sha256": "b4e367b94ab8d2172ed27011b54d600d2819511b1a0698b0d076682dd1e9eeaf",
+      "selected": false
+    },
+    {
+      "number": 6,
+      "original": "tmp_dragon/번개 속성/날아 오르는 장면/날아 오르는 장면 006.png",
+      "sha256": "cfc7953b7d991490257e70978289113d2f9cd034048479cccc3b8ce6c19295a6",
+      "selected": true
+    },
+    {
+      "number": 7,
+      "original": "tmp_dragon/번개 속성/날아 오르는 장면/날아 오르는 장면 007.png",
+      "sha256": "cf7c11cf40675a09786373e4779ed4627725cc8c7976ed5257459c98932f8d3f",
+      "selected": true
+    },
+    {
+      "number": 8,
+      "original": "tmp_dragon/번개 속성/날아 오르는 장면/날아 오르는 장면 008.png",
+      "sha256": "ab7e27b0fcc72d6bbbc6a17787107dc43a0df204edef805dd89c8870b4e1df67",
+      "selected": true
+    },
+    {
+      "number": 9,
+      "original": "tmp_dragon/번개 속성/날아 오르는 장면/날아 오르는 장면 009.png",
+      "sha256": "e9d648119766fc46105489085fb0cf0014a05cdc58cffa216daa926ece5d917c",
+      "selected": true
+    },
+    {
+      "number": 10,
+      "original": "tmp_dragon/번개 속성/날아 오르는 장면/날아 오르는 장면 010.png",
+      "sha256": "6b90db51267fb539cfbd8cc2b9372fc71299ecd41606826c80cc5e0bafe6a899",
+      "selected": true
+    },
+    {
+      "number": 11,
+      "original": "tmp_dragon/번개 속성/날아 오르는 장면/날아 오르는 장면 011.png",
+      "sha256": "f8457f944e299f11c360e5535ae7917f19090f998d16322256f0b93f31401929",
+      "selected": true
+    },
+    {
+      "number": 12,
+      "original": "tmp_dragon/번개 속성/날아 오르는 장면/날아 오르는 장면 012.png",
+      "sha256": "6f12b4bbc2ae211c297d760d6c624ca2433a491e626bb470de060a78571b4296",
+      "selected": true
+    },
+    {
+      "number": 13,
+      "original": "tmp_dragon/번개 속성/날아 오르는 장면/날아 오르는 장면 013.png",
+      "sha256": "4b71508074e75998f7e4cc32e83a791300a22c4225b74bbc2563b5fd56dfeece",
+      "selected": true
+    },
+    {
+      "number": 14,
+      "original": "tmp_dragon/번개 속성/날아 오르는 장면/날아 오르는 장면 014.png",
+      "sha256": "0da0d7eb63c35d88f3f57c9d0f73f9b279eaba9d049b8a298ba4bdf47fa2331a",
+      "selected": true
+    },
+    {
+      "number": 15,
+      "original": "tmp_dragon/번개 속성/날아 오르는 장면/날아 오르는 장면 015.png",
+      "sha256": "6e6d614c20b0e1059f2f169f51c2752097c765c7f6a4744ee6f937c7d7a449c5",
+      "selected": true
+    },
+    {
+      "number": 16,
+      "original": "tmp_dragon/번개 속성/날아 오르는 장면/날아 오르는 장면 016.png",
+      "sha256": "c51415667f806d8c68da39ac61534f015669396be1975b3fde08193f7c131632",
+      "selected": true
+    },
+    {
+      "number": 17,
+      "original": "tmp_dragon/번개 속성/날아 오르는 장면/날아 오르는 장면 017.png",
+      "sha256": "d0ed6a5c0172e81809e54e079ff382b1a93bbb2e864c0574ec82b3a20483cfce",
+      "selected": true
+    },
+    {
+      "number": 18,
+      "original": "tmp_dragon/번개 속성/날아 오르는 장면/날아 오르는 장면 018.png",
+      "sha256": "dacc6e63d0400724a50d4901e33a12322c3995e488d8b69c1b6a1a6e46e8d486",
+      "selected": true
+    },
+    {
+      "number": 19,
+      "original": "tmp_dragon/번개 속성/날아 오르는 장면/날아 오르는 장면 019.png",
+      "sha256": "f2d0d568bcd387f991903267119e60eb155fdbaac7d90dc2c0221c1f6894f334",
+      "selected": true
+    },
+    {
+      "number": 20,
+      "original": "tmp_dragon/번개 속성/날아 오르는 장면/날아 오르는 장면 020.png",
+      "sha256": "382f00d4bd163ae24522a7ddf4706f1ad35eb310ffd92d50b2e5dcdc09e98c55",
+      "selected": true
+    },
+    {
+      "number": 21,
+      "original": "tmp_dragon/번개 속성/날아 오르는 장면/날아 오르는 장면 021.png",
+      "sha256": "3a9ab4054205cd83118bf3b871839fa9cfa08e5476eef3cd315d3244352ea661",
+      "selected": true
+    },
+    {
+      "number": 22,
+      "original": "tmp_dragon/번개 속성/날아 오르는 장면/날아 오르는 장면 022.png",
+      "sha256": "88253d2dc9b2e3c09c1552453f31c5daa955b9f31eda84ec66012d7773ec8fa8",
+      "selected": true
+    },
+    {
+      "number": 23,
+      "original": "tmp_dragon/번개 속성/날아 오르는 장면/날아 오르는 장면 023.png",
+      "sha256": "7e920294a3cd1de02f6e0f75a6b64c42a871b88e0337a6851f428b29b576aa05",
+      "selected": true
+    },
+    {
+      "number": 24,
+      "original": "tmp_dragon/번개 속성/날아 오르는 장면/날아 오르는 장면 024.png",
+      "sha256": "a5b57654e640f84fb45fe6dd7f46bdb892f3f3a06a9c9eacf3dcc9c12fd2f82f",
+      "selected": true
+    },
+    {
+      "number": 25,
+      "original": "tmp_dragon/번개 속성/날아 오르는 장면/날아 오르는 장면 025.png",
+      "sha256": "5a19c925b8f46419bc6b1e61801731386b39410bc29c44b79008d3259d140883",
+      "selected": true
+    },
+    {
+      "number": 26,
+      "original": "tmp_dragon/번개 속성/날아 오르는 장면/날아 오르는 장면 026.png",
+      "sha256": "7f5772dcfbcef7e789a06ee181b8d2cd415304a2f8feec1db37eaf843e974e50",
+      "selected": true
+    },
+    {
+      "number": 27,
+      "original": "tmp_dragon/번개 속성/날아 오르는 장면/날아 오르는 장면 027.png",
+      "sha256": "dbfdc51937b84561fcb3254c0d686f2e3d4a27704a2f6620b2c9247a9a0cc1e5",
+      "selected": true
+    },
+    {
+      "number": 28,
+      "original": "tmp_dragon/번개 속성/날아 오르는 장면/날아 오르는 장면 028.png",
+      "sha256": "2a935d229d5a19e2321cb72420d90df3d8d2c98918f727ee6f213ba0cd4b2b54",
+      "selected": true
+    },
+    {
+      "number": 29,
+      "original": "tmp_dragon/번개 속성/날아 오르는 장면/날아 오르는 장면 029.png",
+      "sha256": "f1ad85bad6152a4d5d98e25bb2fbae92866ab0eb7bf4fee331b0442dac1a1460",
+      "selected": false
+    },
+    {
+      "number": 30,
+      "original": "tmp_dragon/번개 속성/날아 오르는 장면/날아 오르는 장면 030.png",
+      "sha256": "8ac9f590930b76b1b0b337cd614655ebf0d527ea765fef68fc37aff2e20f5706",
+      "selected": true
+    },
+    {
+      "number": 31,
+      "original": "tmp_dragon/번개 속성/날아 오르는 장면/날아 오르는 장면 031.png",
+      "sha256": "94d6248ada1bd0d5c9714f47aadb968e9185375d42b182c0b73fd174d754203e",
+      "selected": false
+    },
+    {
+      "number": 32,
+      "original": "tmp_dragon/번개 속성/날아 오르는 장면/날아 오르는 장면 032.png",
+      "sha256": "c19d442412025912e3dc7e307f12f4e3eecd33275641381336afc2ddd625a944",
+      "selected": true
+    },
+    {
+      "number": 33,
+      "original": "tmp_dragon/번개 속성/날아 오르는 장면/날아 오르는 장면 033.png",
+      "sha256": "44b095ecb1abb87da8ad7a0b6858ee818310197e40545eba7b6d1ba0f427e65e",
+      "selected": true
+    },
+    {
+      "number": 34,
+      "original": "tmp_dragon/번개 속성/날아 오르는 장면/날아 오르는 장면 034.png",
+      "sha256": "d93a863f6b1dcbac6399c5ded072fce0f5bbe87b1a6c28f7daf429148538077b",
+      "selected": false
+    },
+    {
+      "number": 35,
+      "original": "tmp_dragon/번개 속성/날아 오르는 장면/날아 오르는 장면 035.png",
+      "sha256": "7f126b9016e85eb7d0cf1de8243cf4145c0c57fce8ceeff5548dcb53710e5a33",
+      "selected": true
+    },
+    {
+      "number": 36,
+      "original": "tmp_dragon/번개 속성/날아 오르는 장면/날아 오르는 장면 036.png",
+      "sha256": "8b3c21ee01d83ad7d7d9c3425424885b1ab63cad4e34dd6ed5f8c7b5ddab3c72",
+      "selected": false
+    },
+    {
+      "number": 37,
+      "original": "tmp_dragon/번개 속성/날아 오르는 장면/날아 오르는 장면 037.png",
+      "sha256": "b53732cfdadee93c8847422d874b31c6464255ea13f1b7916042281691b03c31",
+      "selected": true
+    },
+    {
+      "number": 38,
+      "original": "tmp_dragon/번개 속성/날아 오르는 장면/날아 오르는 장면 038.png",
+      "sha256": "442f8836c1b6fc053bcfb8dcdf07e12d4531fd2c3a50735797bf7fb3076f836c",
+      "selected": false
+    },
+    {
+      "number": 39,
+      "original": "tmp_dragon/번개 속성/날아 오르는 장면/날아 오르는 장면 039.png",
+      "sha256": "c7e9e8a494213f62b3502da7a295a934fe78d8680e453053a65ad77313344f6f",
+      "selected": true
+    },
+    {
+      "number": 40,
+      "original": "tmp_dragon/번개 속성/날아 오르는 장면/날아 오르는 장면 040.png",
+      "sha256": "fc6d47764efc8dea5889d4a90c0c5302d74cbcd0ac307cebeb42b4b5558984fa",
+      "selected": false
+    },
+    {
+      "number": 41,
+      "original": "tmp_dragon/번개 속성/날아 오르는 장면/날아 오르는 장면 041.png",
+      "sha256": "8fa52bde615097543cb7aaa66f85b99889d12143be41049c8495477f7f501f0a",
+      "selected": true
+    },
+    {
+      "number": 42,
+      "original": "tmp_dragon/번개 속성/날아 오르는 장면/날아 오르는 장면 042.png",
+      "sha256": "d5266306ec48d6dfc5a39e6d4b3f4ad0e0e1065c6ba859f6cf0d7eb6daac0b59",
+      "selected": false
+    },
+    {
+      "number": 43,
+      "original": "tmp_dragon/번개 속성/날아 오르는 장면/날아 오르는 장면 043.png",
+      "sha256": "720d5445e3bb6adde80b12538a5ffb4180fe2036b63e529ea142cb1a80d746d0",
+      "selected": true
+    },
+    {
+      "number": 44,
+      "original": "tmp_dragon/번개 속성/날아 오르는 장면/날아 오르는 장면 044.png",
+      "sha256": "aff2bb5e34f8e57c8fa3fa0be4d84a903ef93b4cc77fb149cf0abf02fb437b2b",
+      "selected": true
+    },
+    {
+      "number": 45,
+      "original": "tmp_dragon/번개 속성/날아 오르는 장면/날아 오르는 장면 045.png",
+      "sha256": "2283be1e72570076c00284b6336aef26574f4cc8b0c049391b19d1384e632cbf",
+      "selected": false
+    },
+    {
+      "number": 46,
+      "original": "tmp_dragon/번개 속성/날아 오르는 장면/날아 오르는 장면 046.png",
+      "sha256": "2cb3fa0b2286d4493f5071373d9b2dd3720cac00185fffbed30bbc472a27feb8",
+      "selected": false
+    },
+    {
+      "number": 47,
+      "original": "tmp_dragon/번개 속성/날아 오르는 장면/날아 오르는 장면 047.png",
+      "sha256": "ab45d47ce28276d565d9c697f77326a993934b44281fd2441b29f6da64360f06",
+      "selected": false
+    },
+    {
+      "number": 48,
+      "original": "tmp_dragon/번개 속성/날아 오르는 장면/날아 오르는 장면 048.png",
+      "sha256": "789b2c9ab5cf8f6896e293522b7543567380c876c7472bcbdeeadca2d1945ae9",
+      "selected": false
+    },
+    {
+      "number": 49,
+      "original": "tmp_dragon/번개 속성/날아 오르는 장면/날아 오르는 장면 049.png",
+      "sha256": "a8c4c851384a3ba62f743037f06e2ec53eeae082dc3071367727a8cf06fe8765",
+      "selected": false
+    },
+    {
+      "number": 50,
+      "original": "tmp_dragon/번개 속성/날아 오르는 장면/날아 오르는 장면 050.png",
+      "sha256": "6c8d667e6670ba82dda35b0737d0e4a04540e92dccaa2a44545fbc0e9d9ddfd7",
+      "selected": false
+    },
+    {
+      "number": 51,
+      "original": "tmp_dragon/번개 속성/날아 오르는 장면/날아 오르는 장면 051.png",
+      "sha256": "b0bd0f15177c90d17ebe0df17869a1fb8837ced80d0fc04e25c190a440f3aeda",
+      "selected": false
+    },
+    {
+      "number": 52,
+      "original": "tmp_dragon/번개 속성/날아 오르는 장면/날아 오르는 장면 052.png",
+      "sha256": "6f080bd210c71e19ae68625d4097aa8b9768267bd303594d0a15bf042566257c",
+      "selected": false
+    },
+    {
+      "number": 53,
+      "original": "tmp_dragon/번개 속성/날아 오르는 장면/날아 오르는 장면 053.png",
+      "sha256": "80bddcd3c8c9b2adabd6ca692bb9257dca22ae9e68ff2b7027eaf3ab779702b0",
+      "selected": false
+    },
+    {
+      "number": 54,
+      "original": "tmp_dragon/번개 속성/날아 오르는 장면/날아 오르는 장면 054.png",
+      "sha256": "306b3c6651419948e8e8491138b5596c7120569abec9810deee836d565c4c795",
+      "selected": false
+    },
+    {
+      "number": 55,
+      "original": "tmp_dragon/번개 속성/날아 오르는 장면/날아 오르는 장면 055.png",
+      "sha256": "996cb85105fb82d87fef08f3b8b69febeb8c28c23405154593282f8fbe56fde6",
+      "selected": false
+    },
+    {
+      "number": 56,
+      "original": "tmp_dragon/번개 속성/날아 오르는 장면/날아 오르는 장면 056.png",
+      "sha256": "8f97eb28fdbddbdd02b201b96b2b2bc0aee4ef4725ab6ea890181265d1ef2203",
+      "selected": false
+    },
+    {
+      "number": 57,
+      "original": "tmp_dragon/번개 속성/날아 오르는 장면/날아 오르는 장면 057.png",
+      "sha256": "cd38a09d3ca479448934da6433e46910ff4f30acce531ba6fa0c685c6e6bf838",
+      "selected": false
+    },
+    {
+      "number": 58,
+      "original": "tmp_dragon/번개 속성/날아 오르는 장면/날아 오르는 장면 058.png",
+      "sha256": "cd38a09d3ca479448934da6433e46910ff4f30acce531ba6fa0c685c6e6bf838",
+      "selected": false
+    },
+    {
+      "number": 59,
+      "original": "tmp_dragon/번개 속성/날아 오르는 장면/날아 오르는 장면 059.png",
+      "sha256": "fba85a470895bf3f2fab540a68090818ea25c141f0e80d009ee69f116b26a9c8",
+      "selected": false
+    },
+    {
+      "number": 60,
+      "original": "tmp_dragon/번개 속성/날아 오르는 장면/날아 오르는 장면 060.png",
+      "sha256": "ce3074f7f840b872d65bdda3de92b6d33d89a342cdb567bbcdb266b535997a57",
+      "selected": false
+    },
+    {
+      "number": 61,
+      "original": "tmp_dragon/번개 속성/날아 오르는 장면/날아 오르는 장면 061.png",
+      "sha256": "c80d7841adf0a2f2570f78b461a4bc7fd55e4f17af44651bcdcc08c7951bc094",
+      "selected": false
+    },
+    {
+      "number": 62,
+      "original": "tmp_dragon/번개 속성/날아 오르는 장면/날아 오르는 장면 062.png",
+      "sha256": "9685bfaf1a5fead923a036a9ea53348699219685ec340a6e43e5ebca1e5dcd6f",
+      "selected": false
+    },
+    {
+      "number": 63,
+      "original": "tmp_dragon/번개 속성/날아 오르는 장면/날아 오르는 장면 063.png",
+      "sha256": "47a5ba6843c1e6654e01d4e41d8108d4b3c53a9b91ca9feb96dbd187e2514fd6",
+      "selected": false
+    },
+    {
+      "number": 64,
+      "original": "tmp_dragon/번개 속성/날아 오르는 장면/날아 오르는 장면 064.png",
+      "sha256": "8f8355aec4f20fe31f764bd95215097227ec19c8576f0121b6046f357aa4eb65",
+      "selected": false
+    },
+    {
+      "number": 65,
+      "original": "tmp_dragon/번개 속성/날아 오르는 장면/날아 오르는 장면 065.png",
+      "sha256": "9df5edf34fe49361517fbbf3e606be8005d444961d8e36ab0deecc02fcdc5de5",
+      "selected": false
+    },
+    {
+      "number": 66,
+      "original": "tmp_dragon/번개 속성/날아 오르는 장면/날아 오르는 장면 066.png",
+      "sha256": "4971ed75599832ce69d489c2c2bb1c9f62c5c657c7930881e278820a57b27126",
+      "selected": false
+    },
+    {
+      "number": 67,
+      "original": "tmp_dragon/번개 속성/날아 오르는 장면/날아 오르는 장면 067.png",
+      "sha256": "c1a129695bf8a305ff56c4b141552a4d475b96277e1662b096edc4785f184b6c",
+      "selected": false
+    },
+    {
+      "number": 68,
+      "original": "tmp_dragon/번개 속성/날아 오르는 장면/날아 오르는 장면 068.png",
+      "sha256": "29655d3f710845af33168f24b9bd405748e2f94fde05bba6f0e37ab8851fbc37",
+      "selected": false
+    },
+    {
+      "number": 69,
+      "original": "tmp_dragon/번개 속성/날아 오르는 장면/날아 오르는 장면 069.png",
+      "sha256": "1d3f3daa452e623d55c25892231922537f5fb2e1994681f8095982206b612795",
+      "selected": false
+    },
+    {
+      "number": 70,
+      "original": "tmp_dragon/번개 속성/날아 오르는 장면/날아 오르는 장면 070.png",
+      "sha256": "b419fad76dfb532067828116ef4a88d9aca62632dc770d2da7740ee5e848784e",
+      "selected": false
+    },
+    {
+      "number": 71,
+      "original": "tmp_dragon/번개 속성/날아 오르는 장면/날아 오르는 장면 071.png",
+      "sha256": "21989cc78569c0b117fc0133b29fdee4cd3f2b1aae70b100cc844b8c923a8e98",
+      "selected": false
+    },
+    {
+      "number": 72,
+      "original": "tmp_dragon/번개 속성/날아 오르는 장면/날아 오르는 장면 072.png",
+      "sha256": "88c799fadcc8d0bcbad584ad6629580d525f89427bfd44d8b13419f7b2aad7a2",
+      "selected": false
+    },
+    {
+      "number": 73,
+      "original": "tmp_dragon/번개 속성/날아 오르는 장면/날아 오르는 장면 073.png",
+      "sha256": "343931c0afb5fa3dba28d918e5b6077c96906f375fe9a6bd63a041785195d693",
+      "selected": false
+    },
+    {
+      "number": 74,
+      "original": "tmp_dragon/번개 속성/날아 오르는 장면/날아 오르는 장면 074.png",
+      "sha256": "4ab666af78acb501732d8fbcb5d037e909c8e1672f3dcca87b19005e04d2d1e2",
+      "selected": false
+    },
+    {
+      "number": 75,
+      "original": "tmp_dragon/번개 속성/날아 오르는 장면/날아 오르는 장면 075.png",
+      "sha256": "086131c05b0cf0947dc18a907add7589c78a91803f710329fcb5f2a1bdb891a0",
+      "selected": false
+    },
+    {
+      "number": 76,
+      "original": "tmp_dragon/번개 속성/날아 오르는 장면/날아 오르는 장면 076.png",
+      "sha256": "298d5712b0d28293edeede991f76d499675c9439766b74e2b2c995b595689dff",
+      "selected": false
+    },
+    {
+      "number": 77,
+      "original": "tmp_dragon/번개 속성/날아 오르는 장면/날아 오르는 장면 077.png",
+      "sha256": "f0572a4636fa142599222b4ff100b1583551493a692313c7cbfa054dbc23939d",
+      "selected": false
+    }
+  ]
+}

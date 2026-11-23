@@ -1,0 +1,658 @@
+{
+  "batchSha256": "3529da2b5effd380c969b218a800a12a68ab07e57fd580b7b08922b3235d877b",
+  "status": "db_verified",
+  "createdBookIds": [
+    "563eaf33-2a82-4d28-85c6-b55c73daae3e",
+    "15155343-2279-458f-8631-5d928374c415",
+    "5350bca8-8f81-42f2-a7f1-64f6a2814bc7",
+    "b25ee2c3-7fd0-4715-a99a-d50c1f4a4ce2",
+    "22388292-332a-4d57-a449-25a8fa88c626"
+  ],
+  "reusedBookIds": [
+    "4fc1a809-df80-4f73-9892-71e8775acc12"
+  ],
+  "createdAssignmentIds": [
+    "ffef9765-3c61-422e-a5df-aa04dda45a0f",
+    "ac32c767-5d35-42d3-84d4-6c8ec56b1e1f",
+    "b62435f4-38eb-47d7-9cec-ae1dcbd841e6",
+    "650cfc1b-7be3-4120-82cb-c6ef22334b5d",
+    "45148678-07c5-4661-81d6-5085ea4624f1",
+    "4230080d-3a51-44af-9948-45e8acb87ca1",
+    "eaf18f08-9726-406e-83b1-78acbccc47e2",
+    "1fb1e5ef-c52e-4eb1-946e-3c7860574f23",
+    "94267269-ca37-4d62-ba0a-1b9165254e71",
+    "72b9a6d8-8960-4ee0-99cd-b22381ee1d03",
+    "b77db6c4-62d0-4c31-83a2-8049721d67c9",
+    "a31ee14f-54a2-420b-b45d-a1856e834e86",
+    "509fb0a6-e734-4506-be8e-2609682f5c36",
+    "7448afb8-4013-4530-a840-c27603fe8194",
+    "4969b960-cd93-4aaf-870a-e8053f4afda1",
+    "b3ab5820-0986-446f-a9ca-1f83bd26d60e",
+    "88c04abe-6971-4698-8e45-6a241219b198",
+    "d51e9fd8-3017-4825-bec2-e21e8ba7f1bb",
+    "492e164d-f4ed-4ebc-8bfe-8a78fb4548be",
+    "d95cefcf-a81c-4ea9-9d91-e62d909e78d8",
+    "2db46348-dac6-4096-a8de-4907e4c46f7b",
+    "84426502-c75b-4292-bafa-0598bb9fdce2",
+    "9e642186-c8a6-4b42-b2b9-a857c8a8a292",
+    "e22e212d-3268-441b-8b44-4fec31e0c6a1"
+  ],
+  "reusedAssignmentIds": [],
+  "dbVerification": "passed",
+  "appVerification": "pending",
+  "unresolved": [],
+  "authorizedPayloadSha256": "640bf2a91a23d4c46a433dc0154f611a669857ffe5137f7c3f1089d4cf721d3f",
+  "projectRef": "yocdammswepuwyvzydra",
+  "ownerUserId": "0d6fb47c-66d1-44c2-be0f-7b1d6efd1b18",
+  "childId": "919b1219-6b55-479a-96cd-d00f362df9cb",
+  "startSunday": "2026-11-22",
+  "endDate": "2026-11-27",
+  "weeks": 1,
+  "batchException": {
+    "purpose": "shadow",
+    "childId": "919b1219-6b55-479a-96cd-d00f362df9cb",
+    "bookId": "563eaf33-2a82-4d28-85c6-b55c73daae3e",
+    "dates": [
+      "2026-11-22",
+      "2026-11-23",
+      "2026-11-24",
+      "2026-11-25",
+      "2026-11-26",
+      "2026-11-27"
+    ],
+    "taskCounts": {
+      "shadow": 1,
+      "self": 1
+    },
+    "quizEnabled": true,
+    "reason": "부모 지정: 이번에는 정따는 일주일하고 읽기는 이틀에 하나"
+  },
+  "books": [
+    {
+      "id": "15155343-2279-458f-8631-5d928374c415",
+      "owner_user_id": "0d6fb47c-66d1-44c2-be0f-7b1d6efd1b18",
+      "active": true,
+      "content_type": "book",
+      "title": "Horrid Henry's Nits",
+      "series": "Horrid Henry",
+      "volume": "",
+      "level": "",
+      "audio_listen": "https://naver.me/5bC4EdGa",
+      "audio_shadow": "",
+      "note": "",
+      "cover_characters": 216527,
+      "cover_sha256": "ee16993166d7d62e0f7d8aff334de3cdcd5f6c5827b01eaaa472235cc1fa0ad6"
+    },
+    {
+      "id": "22388292-332a-4d57-a449-25a8fa88c626",
+      "owner_user_id": "0d6fb47c-66d1-44c2-be0f-7b1d6efd1b18",
+      "active": true,
+      "content_type": "book",
+      "title": "Our Planet! There's No Place Like Earth",
+      "series": "그림책",
+      "volume": "",
+      "level": "",
+      "audio_listen": "https://naver.me/5wrrrVVi",
+      "audio_shadow": "",
+      "note": "",
+      "cover_characters": 309703,
+      "cover_sha256": "0e4ba3bc8a2880c00283453e746f6a74bfb2026f164ff6d674b3be402b5392a1"
+    },
+    {
+      "id": "4fc1a809-df80-4f73-9892-71e8775acc12",
+      "owner_user_id": "0d6fb47c-66d1-44c2-be0f-7b1d6efd1b18",
+      "active": true,
+      "content_type": "book",
+      "title": "Pluto!",
+      "series": "그림책",
+      "volume": "",
+      "level": "",
+      "audio_listen": "https://naver.me/5RAAAjxX",
+      "audio_shadow": "",
+      "note": "",
+      "cover_characters": 160903,
+      "cover_sha256": "aa7b66c07ccf6a1a0ddc30f37149b3c5791aeba2d723c6489d3012f71a1141c5"
+    },
+    {
+      "id": "5350bca8-8f81-42f2-a7f1-64f6a2814bc7",
+      "owner_user_id": "0d6fb47c-66d1-44c2-be0f-7b1d6efd1b18",
+      "active": true,
+      "content_type": "book",
+      "title": "Horrid Henry and Moody Margaret",
+      "series": "Horrid Henry",
+      "volume": "",
+      "level": "",
+      "audio_listen": "https://naver.me/xiL6j5Xe",
+      "audio_shadow": "",
+      "note": "",
+      "cover_characters": 151527,
+      "cover_sha256": "6e5bfb55cfa17af658343e187de7477392ca00a0becc2ae66698921398ae303b"
+    },
+    {
+      "id": "563eaf33-2a82-4d28-85c6-b55c73daae3e",
+      "owner_user_id": "0d6fb47c-66d1-44c2-be0f-7b1d6efd1b18",
+      "active": true,
+      "content_type": "book",
+      "title": "Henry and Mudge and the Forever Sea",
+      "series": "Henry and Mudge",
+      "volume": "",
+      "level": "",
+      "audio_listen": "",
+      "audio_shadow": "https://naver.me/52aqOJxc",
+      "note": "",
+      "cover_characters": 212755,
+      "cover_sha256": "a001924fab2ecc4e7b1996f541be4a4a6ff8c512c20741ded6b08e1a5baf9464"
+    },
+    {
+      "id": "b25ee2c3-7fd0-4715-a99a-d50c1f4a4ce2",
+      "owner_user_id": "0d6fb47c-66d1-44c2-be0f-7b1d6efd1b18",
+      "active": true,
+      "content_type": "book",
+      "title": "Horrid Henry's Thank You Letter",
+      "series": "Horrid Henry",
+      "volume": "",
+      "level": "",
+      "audio_listen": "https://naver.me/GJZbBFTr",
+      "audio_shadow": "",
+      "note": "",
+      "cover_characters": 189439,
+      "cover_sha256": "50eb335d9a6716a00aaade2df106da986bc4ad3d01bbb54807f885dea5f49509"
+    }
+  ],
+  "assignments": [
+    {
+      "owner_user_id": "0d6fb47c-66d1-44c2-be0f-7b1d6efd1b18",
+      "child_id": "919b1219-6b55-479a-96cd-d00f362df9cb",
+      "date": "2026-11-22",
+      "book_id": "15155343-2279-458f-8631-5d928374c415",
+      "activity_category": "focusListen",
+      "tasks": [
+        "listen"
+      ],
+      "task_counts": {
+        "listen": 1
+      },
+      "quiz_enabled": true,
+      "id": "ffef9765-3c61-422e-a5df-aa04dda45a0f"
+    },
+    {
+      "owner_user_id": "0d6fb47c-66d1-44c2-be0f-7b1d6efd1b18",
+      "child_id": "919b1219-6b55-479a-96cd-d00f362df9cb",
+      "date": "2026-11-22",
+      "book_id": "4fc1a809-df80-4f73-9892-71e8775acc12",
+      "activity_category": "englishPicture",
+      "tasks": [
+        "listen"
+      ],
+      "task_counts": {
+        "listen": 1
+      },
+      "quiz_enabled": false,
+      "id": "eaf18f08-9726-406e-83b1-78acbccc47e2"
+    },
+    {
+      "owner_user_id": "0d6fb47c-66d1-44c2-be0f-7b1d6efd1b18",
+      "child_id": "919b1219-6b55-479a-96cd-d00f362df9cb",
+      "date": "2026-11-22",
+      "book_id": "22388292-332a-4d57-a449-25a8fa88c626",
+      "activity_category": "englishPicture",
+      "tasks": [
+        "listen"
+      ],
+      "task_counts": {
+        "listen": 1
+      },
+      "quiz_enabled": false,
+      "id": "1fb1e5ef-c52e-4eb1-946e-3c7860574f23"
+    },
+    {
+      "owner_user_id": "0d6fb47c-66d1-44c2-be0f-7b1d6efd1b18",
+      "child_id": "919b1219-6b55-479a-96cd-d00f362df9cb",
+      "date": "2026-11-22",
+      "book_id": "563eaf33-2a82-4d28-85c6-b55c73daae3e",
+      "activity_category": "readAloud",
+      "tasks": [
+        "shadow",
+        "self"
+      ],
+      "task_counts": {
+        "self": 1,
+        "shadow": 1
+      },
+      "quiz_enabled": true,
+      "id": "492e164d-f4ed-4ebc-8bfe-8a78fb4548be"
+    },
+    {
+      "owner_user_id": "0d6fb47c-66d1-44c2-be0f-7b1d6efd1b18",
+      "child_id": "919b1219-6b55-479a-96cd-d00f362df9cb",
+      "date": "2026-11-23",
+      "book_id": "15155343-2279-458f-8631-5d928374c415",
+      "activity_category": "focusListen",
+      "tasks": [
+        "listen"
+      ],
+      "task_counts": {
+        "listen": 1
+      },
+      "quiz_enabled": true,
+      "id": "ac32c767-5d35-42d3-84d4-6c8ec56b1e1f"
+    },
+    {
+      "owner_user_id": "0d6fb47c-66d1-44c2-be0f-7b1d6efd1b18",
+      "child_id": "919b1219-6b55-479a-96cd-d00f362df9cb",
+      "date": "2026-11-23",
+      "book_id": "4fc1a809-df80-4f73-9892-71e8775acc12",
+      "activity_category": "englishPicture",
+      "tasks": [
+        "listen"
+      ],
+      "task_counts": {
+        "listen": 1
+      },
+      "quiz_enabled": false,
+      "id": "94267269-ca37-4d62-ba0a-1b9165254e71"
+    },
+    {
+      "owner_user_id": "0d6fb47c-66d1-44c2-be0f-7b1d6efd1b18",
+      "child_id": "919b1219-6b55-479a-96cd-d00f362df9cb",
+      "date": "2026-11-23",
+      "book_id": "22388292-332a-4d57-a449-25a8fa88c626",
+      "activity_category": "englishPicture",
+      "tasks": [
+        "listen"
+      ],
+      "task_counts": {
+        "listen": 1
+      },
+      "quiz_enabled": false,
+      "id": "72b9a6d8-8960-4ee0-99cd-b22381ee1d03"
+    },
+    {
+      "owner_user_id": "0d6fb47c-66d1-44c2-be0f-7b1d6efd1b18",
+      "child_id": "919b1219-6b55-479a-96cd-d00f362df9cb",
+      "date": "2026-11-23",
+      "book_id": "563eaf33-2a82-4d28-85c6-b55c73daae3e",
+      "activity_category": "readAloud",
+      "tasks": [
+        "shadow",
+        "self"
+      ],
+      "task_counts": {
+        "self": 1,
+        "shadow": 1
+      },
+      "quiz_enabled": true,
+      "id": "d95cefcf-a81c-4ea9-9d91-e62d909e78d8"
+    },
+    {
+      "owner_user_id": "0d6fb47c-66d1-44c2-be0f-7b1d6efd1b18",
+      "child_id": "919b1219-6b55-479a-96cd-d00f362df9cb",
+      "date": "2026-11-24",
+      "book_id": "5350bca8-8f81-42f2-a7f1-64f6a2814bc7",
+      "activity_category": "focusListen",
+      "tasks": [
+        "listen"
+      ],
+      "task_counts": {
+        "listen": 1
+      },
+      "quiz_enabled": true,
+      "id": "b62435f4-38eb-47d7-9cec-ae1dcbd841e6"
+    },
+    {
+      "owner_user_id": "0d6fb47c-66d1-44c2-be0f-7b1d6efd1b18",
+      "child_id": "919b1219-6b55-479a-96cd-d00f362df9cb",
+      "date": "2026-11-24",
+      "book_id": "4fc1a809-df80-4f73-9892-71e8775acc12",
+      "activity_category": "englishPicture",
+      "tasks": [
+        "listen"
+      ],
+      "task_counts": {
+        "listen": 1
+      },
+      "quiz_enabled": false,
+      "id": "b77db6c4-62d0-4c31-83a2-8049721d67c9"
+    },
+    {
+      "owner_user_id": "0d6fb47c-66d1-44c2-be0f-7b1d6efd1b18",
+      "child_id": "919b1219-6b55-479a-96cd-d00f362df9cb",
+      "date": "2026-11-24",
+      "book_id": "22388292-332a-4d57-a449-25a8fa88c626",
+      "activity_category": "englishPicture",
+      "tasks": [
+        "listen"
+      ],
+      "task_counts": {
+        "listen": 1
+      },
+      "quiz_enabled": false,
+      "id": "a31ee14f-54a2-420b-b45d-a1856e834e86"
+    },
+    {
+      "owner_user_id": "0d6fb47c-66d1-44c2-be0f-7b1d6efd1b18",
+      "child_id": "919b1219-6b55-479a-96cd-d00f362df9cb",
+      "date": "2026-11-24",
+      "book_id": "563eaf33-2a82-4d28-85c6-b55c73daae3e",
+      "activity_category": "readAloud",
+      "tasks": [
+        "shadow",
+        "self"
+      ],
+      "task_counts": {
+        "self": 1,
+        "shadow": 1
+      },
+      "quiz_enabled": true,
+      "id": "2db46348-dac6-4096-a8de-4907e4c46f7b"
+    },
+    {
+      "owner_user_id": "0d6fb47c-66d1-44c2-be0f-7b1d6efd1b18",
+      "child_id": "919b1219-6b55-479a-96cd-d00f362df9cb",
+      "date": "2026-11-25",
+      "book_id": "5350bca8-8f81-42f2-a7f1-64f6a2814bc7",
+      "activity_category": "focusListen",
+      "tasks": [
+        "listen"
+      ],
+      "task_counts": {
+        "listen": 1
+      },
+      "quiz_enabled": true,
+      "id": "650cfc1b-7be3-4120-82cb-c6ef22334b5d"
+    },
+    {
+      "owner_user_id": "0d6fb47c-66d1-44c2-be0f-7b1d6efd1b18",
+      "child_id": "919b1219-6b55-479a-96cd-d00f362df9cb",
+      "date": "2026-11-25",
+      "book_id": "4fc1a809-df80-4f73-9892-71e8775acc12",
+      "activity_category": "englishPicture",
+      "tasks": [
+        "listen"
+      ],
+      "task_counts": {
+        "listen": 1
+      },
+      "quiz_enabled": false,
+      "id": "509fb0a6-e734-4506-be8e-2609682f5c36"
+    },
+    {
+      "owner_user_id": "0d6fb47c-66d1-44c2-be0f-7b1d6efd1b18",
+      "child_id": "919b1219-6b55-479a-96cd-d00f362df9cb",
+      "date": "2026-11-25",
+      "book_id": "22388292-332a-4d57-a449-25a8fa88c626",
+      "activity_category": "englishPicture",
+      "tasks": [
+        "listen"
+      ],
+      "task_counts": {
+        "listen": 1
+      },
+      "quiz_enabled": false,
+      "id": "7448afb8-4013-4530-a840-c27603fe8194"
+    },
+    {
+      "owner_user_id": "0d6fb47c-66d1-44c2-be0f-7b1d6efd1b18",
+      "child_id": "919b1219-6b55-479a-96cd-d00f362df9cb",
+      "date": "2026-11-25",
+      "book_id": "563eaf33-2a82-4d28-85c6-b55c73daae3e",
+      "activity_category": "readAloud",
+      "tasks": [
+        "shadow",
+        "self"
+      ],
+      "task_counts": {
+        "self": 1,
+        "shadow": 1
+      },
+      "quiz_enabled": true,
+      "id": "84426502-c75b-4292-bafa-0598bb9fdce2"
+    },
+    {
+      "owner_user_id": "0d6fb47c-66d1-44c2-be0f-7b1d6efd1b18",
+      "child_id": "919b1219-6b55-479a-96cd-d00f362df9cb",
+      "date": "2026-11-26",
+      "book_id": "b25ee2c3-7fd0-4715-a99a-d50c1f4a4ce2",
+      "activity_category": "focusListen",
+      "tasks": [
+        "listen"
+      ],
+      "task_counts": {
+        "listen": 1
+      },
+      "quiz_enabled": true,
+      "id": "45148678-07c5-4661-81d6-5085ea4624f1"
+    },
+    {
+      "owner_user_id": "0d6fb47c-66d1-44c2-be0f-7b1d6efd1b18",
+      "child_id": "919b1219-6b55-479a-96cd-d00f362df9cb",
+      "date": "2026-11-26",
+      "book_id": "4fc1a809-df80-4f73-9892-71e8775acc12",
+      "activity_category": "englishPicture",
+      "tasks": [
+        "listen"
+      ],
+      "task_counts": {
+        "listen": 1
+      },
+      "quiz_enabled": false,
+      "id": "4969b960-cd93-4aaf-870a-e8053f4afda1"
+    },
+    {
+      "owner_user_id": "0d6fb47c-66d1-44c2-be0f-7b1d6efd1b18",
+      "child_id": "919b1219-6b55-479a-96cd-d00f362df9cb",
+      "date": "2026-11-26",
+      "book_id": "22388292-332a-4d57-a449-25a8fa88c626",
+      "activity_category": "englishPicture",
+      "tasks": [
+        "listen"
+      ],
+      "task_counts": {
+        "listen": 1
+      },
+      "quiz_enabled": false,
+      "id": "b3ab5820-0986-446f-a9ca-1f83bd26d60e"
+    },
+    {
+      "owner_user_id": "0d6fb47c-66d1-44c2-be0f-7b1d6efd1b18",
+      "child_id": "919b1219-6b55-479a-96cd-d00f362df9cb",
+      "date": "2026-11-26",
+      "book_id": "563eaf33-2a82-4d28-85c6-b55c73daae3e",
+      "activity_category": "readAloud",
+      "tasks": [
+        "shadow",
+        "self"
+      ],
+      "task_counts": {
+        "self": 1,
+        "shadow": 1
+      },
+      "quiz_enabled": true,
+      "id": "9e642186-c8a6-4b42-b2b9-a857c8a8a292"
+    },
+    {
+      "owner_user_id": "0d6fb47c-66d1-44c2-be0f-7b1d6efd1b18",
+      "child_id": "919b1219-6b55-479a-96cd-d00f362df9cb",
+      "date": "2026-11-27",
+      "book_id": "b25ee2c3-7fd0-4715-a99a-d50c1f4a4ce2",
+      "activity_category": "focusListen",
+      "tasks": [
+        "listen"
+      ],
+      "task_counts": {
+        "listen": 1
+      },
+      "quiz_enabled": true,
+      "id": "4230080d-3a51-44af-9948-45e8acb87ca1"
+    },
+    {
+      "owner_user_id": "0d6fb47c-66d1-44c2-be0f-7b1d6efd1b18",
+      "child_id": "919b1219-6b55-479a-96cd-d00f362df9cb",
+      "date": "2026-11-27",
+      "book_id": "4fc1a809-df80-4f73-9892-71e8775acc12",
+      "activity_category": "englishPicture",
+      "tasks": [
+        "listen"
+      ],
+      "task_counts": {
+        "listen": 1
+      },
+      "quiz_enabled": false,
+      "id": "88c04abe-6971-4698-8e45-6a241219b198"
+    },
+    {
+      "owner_user_id": "0d6fb47c-66d1-44c2-be0f-7b1d6efd1b18",
+      "child_id": "919b1219-6b55-479a-96cd-d00f362df9cb",
+      "date": "2026-11-27",
+      "book_id": "22388292-332a-4d57-a449-25a8fa88c626",
+      "activity_category": "englishPicture",
+      "tasks": [
+        "listen"
+      ],
+      "task_counts": {
+        "listen": 1
+      },
+      "quiz_enabled": false,
+      "id": "d51e9fd8-3017-4825-bec2-e21e8ba7f1bb"
+    },
+    {
+      "owner_user_id": "0d6fb47c-66d1-44c2-be0f-7b1d6efd1b18",
+      "child_id": "919b1219-6b55-479a-96cd-d00f362df9cb",
+      "date": "2026-11-27",
+      "book_id": "563eaf33-2a82-4d28-85c6-b55c73daae3e",
+      "activity_category": "readAloud",
+      "tasks": [
+        "shadow",
+        "self"
+      ],
+      "task_counts": {
+        "self": 1,
+        "shadow": 1
+      },
+      "quiz_enabled": true,
+      "id": "e22e212d-3268-441b-8b44-4fec31e0c6a1"
+    }
+  ],
+  "covers": [
+    {
+      "bookId": "563eaf33-2a82-4d28-85c6-b55c73daae3e",
+      "original": {
+        "path": "/home/joon/workspace/english-with-dad/books/지온/20261122_194035.jpg",
+        "width": 1968,
+        "height": 2864,
+        "format": "jpeg",
+        "orientation": 1,
+        "bytes": 4675290,
+        "sha256": "7f73607b5b98e051415ad8efbb91e54aae5a0276e73f052b2f5d8290aa5c3ab2"
+      },
+      "processed": {
+        "mime": "image/jpeg",
+        "width": 660,
+        "height": 960,
+        "bytes": 159549,
+        "sha256": "1e958b6f4798a4c0c412b998ce41134110f6dc58996c0b512d3621a493de799d",
+        "storedCover": {
+          "characters": 212755,
+          "bytes": 212755,
+          "sha256": "a001924fab2ecc4e7b1996f541be4a4a6ff8c512c20741ded6b08e1a5baf9464"
+        }
+      }
+    },
+    {
+      "bookId": "15155343-2279-458f-8631-5d928374c415",
+      "original": {
+        "path": "/home/joon/workspace/english-with-dad/books/지온/20261122_194052.jpg",
+        "width": 1820,
+        "height": 2704,
+        "format": "jpeg",
+        "orientation": 1,
+        "bytes": 4213509,
+        "sha256": "f09cbfd17cc6e2c3ed9d81f18c1a2d18d63525a31f08f3d0c4b04fd3d95abfd6"
+      },
+      "processed": {
+        "mime": "image/jpeg",
+        "width": 646,
+        "height": 960,
+        "bytes": 162378,
+        "sha256": "44b30879da8451ffd66ef36b0baf3bd6aede81b15f43d73a0f9fad11c248fd45",
+        "storedCover": {
+          "characters": 216527,
+          "bytes": 216527,
+          "sha256": "ee16993166d7d62e0f7d8aff334de3cdcd5f6c5827b01eaaa472235cc1fa0ad6"
+        }
+      }
+    },
+    {
+      "bookId": "5350bca8-8f81-42f2-a7f1-64f6a2814bc7",
+      "original": {
+        "path": "/home/joon/workspace/english-with-dad/books/지온/20261122_194107.jpg",
+        "width": 1760,
+        "height": 2604,
+        "format": "jpeg",
+        "orientation": 1,
+        "bytes": 3096763,
+        "sha256": "32845bcfdd6c602adde568bbff07fcd80f5a0c8c90243328cc3462cf7bf08f83"
+      },
+      "processed": {
+        "mime": "image/jpeg",
+        "width": 649,
+        "height": 960,
+        "bytes": 113628,
+        "sha256": "a7d54c4a879377ed78c915c78819d61ddd361a8c9a45f9708d65a13479c41c08",
+        "storedCover": {
+          "characters": 151527,
+          "bytes": 151527,
+          "sha256": "6e5bfb55cfa17af658343e187de7477392ca00a0becc2ae66698921398ae303b"
+        }
+      }
+    },
+    {
+      "bookId": "b25ee2c3-7fd0-4715-a99a-d50c1f4a4ce2",
+      "original": {
+        "path": "/home/joon/workspace/english-with-dad/books/지온/20261122_194122.jpg",
+        "width": 1860,
+        "height": 2748,
+        "format": "jpeg",
+        "orientation": 1,
+        "bytes": 4248029,
+        "sha256": "41ce8800b8d359eebef59127b844cb7b645f0934ac8d3c13fa6dd169da65fe26"
+      },
+      "processed": {
+        "mime": "image/jpeg",
+        "width": 650,
+        "height": 960,
+        "bytes": 142061,
+        "sha256": "304bfcfd8198de3a28bd47576c9869c12204187d15681bb5fc60f6ffe0c0cc56",
+        "storedCover": {
+          "characters": 189439,
+          "bytes": 189439,
+          "sha256": "50eb335d9a6716a00aaade2df106da986bc4ad3d01bbb54807f885dea5f49509"
+        }
+      }
+    },
+    {
+      "bookId": "22388292-332a-4d57-a449-25a8fa88c626",
+      "original": {
+        "path": "/home/joon/workspace/english-with-dad/books/지온/20261122_194203.jpg",
+        "width": 2084,
+        "height": 2024,
+        "format": "jpeg",
+        "orientation": 1,
+        "bytes": 3731700,
+        "sha256": "fc2053002cd78463cb9bf505641087c54471eaff7ed81c3dad97c739b820dc31"
+      },
+      "processed": {
+        "mime": "image/jpeg",
+        "width": 960,
+        "height": 932,
+        "bytes": 232259,
+        "sha256": "f229a9b180d132710c79d1e012060a49caece43ab85075f0d50786cc9b729420",
+        "storedCover": {
+          "characters": 309703,
+          "bytes": 309703,
+          "sha256": "0e4ba3bc8a2880c00283453e746f6a74bfb2026f164ff6d674b3be402b5392a1"
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,596 @@
+{
+  "width": 1204,
+  "height": 679,
+  "fps": 12,
+  "transition": [
+    1,
+    4,
+    7,
+    10,
+    13,
+    16,
+    19,
+    22,
+    25
+  ],
+  "loop": [
+    27,
+    30,
+    33,
+    36,
+    39,
+    41,
+    43,
+    45,
+    47
+  ],
+  "return": [
+    25,
+    22,
+    19,
+    16,
+    13,
+    10,
+    7,
+    4,
+    1
+  ],
+  "processing": "Native-resolution frames, no resizing or repositioning; same connected silhouette and enclosed-highlight protection as thunder standing; boundary-only matte estimation against RGB 245. Fully opaque RGB unchanged; PNG RGBA roundtrip verified.",
+  "limitations": "Opaque white source has estimated alpha at edges. Original pose and scale differences remain. Tall raised wings already clipped by the source canvas remain clipped.",
+  "frames": [
+    {
+      "number": 1,
+      "original": "tmp_dragon/번개 속성/날아가는 장면/날아가는 장면 001.png",
+      "sha256": "ce75409ceb439d71647ba235175ad3b3efdaa07310e7fdc7f8735280bffa48fc",
+      "bounds": [
+        136,
+        115,
+        825,
+        582
+      ],
+      "opaque": 148476,
+      "partial": 7562,
+      "restoredInteriorPixels": 288,
+      "rgbaSha256": "26b721e1e12e47944372f852c2107d8ea6c05b903ee84daccaca5af967bcd861"
+    },
+    {
+      "number": 4,
+      "original": "tmp_dragon/번개 속성/날아가는 장면/날아가는 장면 004.png",
+      "sha256": "d5687ac362da352367519494875e4c4e209c1714dafcfd674ceee73dc52af922",
+      "bounds": [
+        138,
+        90,
+        825,
+        580
+      ],
+      "opaque": 162103,
+      "partial": 7243,
+      "restoredInteriorPixels": 285,
+      "rgbaSha256": "aa1d3826d94d29795420d64bb67fe4c5477551dd0824405ebc351a9f53937365"
+    },
+    {
+      "number": 7,
+      "original": "tmp_dragon/번개 속성/날아가는 장면/날아가는 장면 007.png",
+      "sha256": "d68a113561a57e097287fdd2ac2e7311445bf9deeb0779949040df8fe78f5e82",
+      "bounds": [
+        132,
+        31,
+        826,
+        588
+      ],
+      "opaque": 175492,
+      "partial": 7194,
+      "restoredInteriorPixels": 277,
+      "rgbaSha256": "b705901337c21733e46fd22d0baa43ec4c37ab6231d59642e7ab128e6ef5efc2"
+    },
+    {
+      "number": 10,
+      "original": "tmp_dragon/번개 속성/날아가는 장면/날아가는 장면 010.png",
+      "sha256": "54e9df44ca37d2f411d8c1ce7b15f8638f134c4ee5eb70f7f0803a5c33588a7a",
+      "bounds": [
+        125,
+        1,
+        844,
+        599
+      ],
+      "opaque": 186499,
+      "partial": 7524,
+      "restoredInteriorPixels": 180,
+      "rgbaSha256": "b4825a0d44e7593754e86c1ca4094793e20c187dc41f8da3c87ce2fc076eb47f"
+    },
+    {
+      "number": 13,
+      "original": "tmp_dragon/번개 속성/날아가는 장면/날아가는 장면 013.png",
+      "sha256": "6c2a34023e3105daa7cb1a62ad66dbbff550554d3a4cb0bbedf15d2d43a07e8e",
+      "bounds": [
+        123,
+        2,
+        873,
+        610
+      ],
+      "opaque": 190304,
+      "partial": 7970,
+      "restoredInteriorPixels": 128,
+      "rgbaSha256": "dfe28e67c1e3bfde4a28ec89191af9c122a49345b60a84e96355031bfcc3ce74"
+    },
+    {
+      "number": 16,
+      "original": "tmp_dragon/번개 속성/날아가는 장면/날아가는 장면 016.png",
+      "sha256": "caa633f02037c96dc7683207daf564e5cf26b62db0dc701c5fe0674cdd8fe964",
+      "bounds": [
+        133,
+        123,
+        903,
+        609
+      ],
+      "opaque": 167114,
+      "partial": 7570,
+      "restoredInteriorPixels": 190,
+      "rgbaSha256": "d7be280718b33a950ed80bcbbcd2f9c011c4adb6a54ec067fc10be9d250d41bf"
+    },
+    {
+      "number": 19,
+      "original": "tmp_dragon/번개 속성/날아가는 장면/날아가는 장면 019.png",
+      "sha256": "bdf17b4feaed52b7e7e7f2924f5d9e1d8900f3124068c7956274f14f4e3bd78e",
+      "bounds": [
+        142,
+        230,
+        924,
+        589
+      ],
+      "opaque": 112996,
+      "partial": 6438,
+      "restoredInteriorPixels": 216,
+      "rgbaSha256": "d504eb4adedf16bf22269d83a9ac4fb347a32ef3d52642fd56122b4aa80cf2aa"
+    },
+    {
+      "number": 22,
+      "original": "tmp_dragon/번개 속성/날아가는 장면/날아가는 장면 022.png",
+      "sha256": "3a0791fb7aab797905810fb4cc9b667d10ed5b3ee66e1cd019f3394628c20678",
+      "bounds": [
+        141,
+        207,
+        935,
+        572
+      ],
+      "opaque": 122003,
+      "partial": 5966,
+      "restoredInteriorPixels": 178,
+      "rgbaSha256": "17971dc0ae87a129500fb284010a10d39164fb5147df490dd47b723181e44cb1"
+    },
+    {
+      "number": 25,
+      "original": "tmp_dragon/번개 속성/날아가는 장면/날아가는 장면 025.png",
+      "sha256": "21d62cf6dc4f1f4d1921149ab5edf1ea97197ce2f5442d33afecae545dcf5a70",
+      "bounds": [
+        134,
+        175,
+        938,
+        564
+      ],
+      "opaque": 123448,
+      "partial": 6746,
+      "restoredInteriorPixels": 137,
+      "rgbaSha256": "e73638c8dfb7eda23dd96c30206b43fb253773ff50a7fe406ddb8726d5ce4e09"
+    },
+    {
+      "number": 27,
+      "original": "tmp_dragon/번개 속성/날아가는 장면/날아가는 장면 027.png",
+      "sha256": "2dd141c2ca7e3f5ca7203d618ca388d3dfc747447f819687559797e41947f31e",
+      "bounds": [
+        126,
+        139,
+        941,
+        572
+      ],
+      "opaque": 139215,
+      "partial": 6951,
+      "restoredInteriorPixels": 112,
+      "rgbaSha256": "d39b093870019c91018d17666b9c77012f5aa68a3ea779c33e61170a532734a5"
+    },
+    {
+      "number": 30,
+      "original": "tmp_dragon/번개 속성/날아가는 장면/날아가는 장면 030.png",
+      "sha256": "ab560d7588f0a5ae0007213ebb3a34d681bbb0df3bad732ad217333b44b33f03",
+      "bounds": [
+        120,
+        33,
+        943,
+        583
+      ],
+      "opaque": 167861,
+      "partial": 6791,
+      "restoredInteriorPixels": 124,
+      "rgbaSha256": "44488feda757f0ac651cea0d06592476a55f29246f4cc7fcab3e816dc3e98194"
+    },
+    {
+      "number": 33,
+      "original": "tmp_dragon/번개 속성/날아가는 장면/날아가는 장면 033.png",
+      "sha256": "03bf478b73dbf917f75ef527e97c31896b78cf77e6403014419bcf427eddeda4",
+      "bounds": [
+        121,
+        1,
+        943,
+        584
+      ],
+      "opaque": 178581,
+      "partial": 6768,
+      "restoredInteriorPixels": 105,
+      "rgbaSha256": "24bed484fec613c46383f91e26aa52023c88cda5675fc91c7fcca447cd1f46af"
+    },
+    {
+      "number": 36,
+      "original": "tmp_dragon/번개 속성/날아가는 장면/날아가는 장면 036.png",
+      "sha256": "fdbfdc8141a34e52b8873e926be207a7ed7b36c5ceaa923ee48c419a5314d131",
+      "bounds": [
+        128,
+        1,
+        943,
+        577
+      ],
+      "opaque": 179650,
+      "partial": 7125,
+      "restoredInteriorPixels": 132,
+      "rgbaSha256": "f0f18a822ab1527cd046efd42c4caf1389585faf1043a746039236ae49d4ce2e"
+    },
+    {
+      "number": 39,
+      "original": "tmp_dragon/번개 속성/날아가는 장면/날아가는 장면 039.png",
+      "sha256": "3e2d5d45cbbbe8809003bd2e137c55f0cd9b25804713e259d0349925c14c1c8c",
+      "bounds": [
+        144,
+        141,
+        943,
+        573
+      ],
+      "opaque": 148804,
+      "partial": 6924,
+      "restoredInteriorPixels": 128,
+      "rgbaSha256": "797b6f21001bd677e9c64ead95014fb1b969a224b49e70a26d8a6044255be668"
+    },
+    {
+      "number": 41,
+      "original": "tmp_dragon/번개 속성/날아가는 장면/날아가는 장면 041.png",
+      "sha256": "197928b7aaba177fd87c97f3c455265e80d7182019eb464a6009789406bb17a7",
+      "bounds": [
+        152,
+        228,
+        943,
+        566
+      ],
+      "opaque": 110545,
+      "partial": 6423,
+      "restoredInteriorPixels": 152,
+      "rgbaSha256": "f57c3c1f26eeabf8554768b40cbb0e33003a7b776ba6b7e1e65bff585240ac89"
+    },
+    {
+      "number": 43,
+      "original": "tmp_dragon/번개 속성/날아가는 장면/날아가는 장면 043.png",
+      "sha256": "3353be6295ec01e6e16f0129ac7d9ac2bcb168d53c7e71789d0acb78b0cd15a4",
+      "bounds": [
+        153,
+        240,
+        942,
+        553
+      ],
+      "opaque": 103526,
+      "partial": 5189,
+      "restoredInteriorPixels": 137,
+      "rgbaSha256": "89ad5f8d9804da013eb071aa1060d736a32787923a0ae2ac7543330bdb60369d"
+    },
+    {
+      "number": 45,
+      "original": "tmp_dragon/번개 속성/날아가는 장면/날아가는 장면 045.png",
+      "sha256": "b444dc202ac888bed9b972f83f122af522890eab3306fd4ef321554d5f190c51",
+      "bounds": [
+        147,
+        213,
+        943,
+        567
+      ],
+      "opaque": 116452,
+      "partial": 5800,
+      "restoredInteriorPixels": 78,
+      "rgbaSha256": "bcfff185aae94ce0c982dec59eb172d7a697064de4db2a653d3ea4e826654bad"
+    },
+    {
+      "number": 47,
+      "original": "tmp_dragon/번개 속성/날아가는 장면/날아가는 장면 047.png",
+      "sha256": "4004eda6251042eaed8084c133fbb9a4d159f069bfdadb4411167fbdce3f968a",
+      "bounds": [
+        137,
+        157,
+        944,
+        561
+      ],
+      "opaque": 134195,
+      "partial": 6746,
+      "restoredInteriorPixels": 170,
+      "rgbaSha256": "77ab04554fe52400612d3f06395cb40d4526457cbc5bb0d2918c5211d2213e5b"
+    }
+  ],
+  "allSources": [
+    {
+      "number": 1,
+      "original": "tmp_dragon/번개 속성/날아가는 장면/날아가는 장면 001.png",
+      "sha256": "ce75409ceb439d71647ba235175ad3b3efdaa07310e7fdc7f8735280bffa48fc",
+      "selected": true
+    },
+    {
+      "number": 2,
+      "original": "tmp_dragon/번개 속성/날아가는 장면/날아가는 장면 002.png",
+      "sha256": "4762640cc0effdc4b8e04dfc630d0b252c376cc3716b6f68d9aa173500c1b070",
+      "selected": false
+    },
+    {
+      "number": 3,
+      "original": "tmp_dragon/번개 속성/날아가는 장면/날아가는 장면 003.png",
+      "sha256": "2f890dbeaea9ef3040fafd0b7e1b1a5a84917ab80c6d36fde20bc3f89fc1c800",
+      "selected": false
+    },
+    {
+      "number": 4,
+      "original": "tmp_dragon/번개 속성/날아가는 장면/날아가는 장면 004.png",
+      "sha256": "d5687ac362da352367519494875e4c4e209c1714dafcfd674ceee73dc52af922",
+      "selected": true
+    },
+    {
+      "number": 5,
+      "original": "tmp_dragon/번개 속성/날아가는 장면/날아가는 장면 005.png",
+      "sha256": "071451d1d357dadf71480157755d7fc172f8b7d0d29e2570e48cc6c7be22d0b6",
+      "selected": false
+    },
+    {
+      "number": 6,
+      "original": "tmp_dragon/번개 속성/날아가는 장면/날아가는 장면 006.png",
+      "sha256": "20ae9372c6345c37a2645b3f5de0ff06861dac4a7b439873b2d90c8f474e24ce",
+      "selected": false
+    },
+    {
+      "number": 7,
+      "original": "tmp_dragon/번개 속성/날아가는 장면/날아가는 장면 007.png",
+      "sha256": "d68a113561a57e097287fdd2ac2e7311445bf9deeb0779949040df8fe78f5e82",
+      "selected": true
+    },
+    {
+      "number": 8,
+      "original": "tmp_dragon/번개 속성/날아가는 장면/날아가는 장면 008.png",
+      "sha256": "de66a8c072dd3898848d5332d837beb64d9aa4c6cbb58388e51cc9c4cbc2ca2b",
+      "selected": false
+    },
+    {
+      "number": 9,
+      "original": "tmp_dragon/번개 속성/날아가는 장면/날아가는 장면 009.png",
+      "sha256": "5f479e1f6d66f282bc338e04747c0a5c5638cc2b342b2c381765191cdb891a92",
+      "selected": false
+    },
+    {
+      "number": 10,
+      "original": "tmp_dragon/번개 속성/날아가는 장면/날아가는 장면 010.png",
+      "sha256": "54e9df44ca37d2f411d8c1ce7b15f8638f134c4ee5eb70f7f0803a5c33588a7a",
+      "selected": true
+    },
+    {
+      "number": 11,
+      "original": "tmp_dragon/번개 속성/날아가는 장면/날아가는 장면 011.png",
+      "sha256": "11f144555fe8ac2e593aa9ddca397060154c58965b19c1596840f81f25703ef1",
+      "selected": false
+    },
+    {
+      "number": 12,
+      "original": "tmp_dragon/번개 속성/날아가는 장면/날아가는 장면 012.png",
+      "sha256": "414f2d0695741a356a83f04b67f3a771746325191df0648acc53afd432329eb5",
+      "selected": false
+    },
+    {
+      "number": 13,
+      "original": "tmp_dragon/번개 속성/날아가는 장면/날아가는 장면 013.png",
+      "sha256": "6c2a34023e3105daa7cb1a62ad66dbbff550554d3a4cb0bbedf15d2d43a07e8e",
+      "selected": true
+    },
+    {
+      "number": 14,
+      "original": "tmp_dragon/번개 속성/날아가는 장면/날아가는 장면 014.png",
+      "sha256": "ce39ebe754c57f2c1801cb8c1ae8db8afffa4cb8c74b904601429428ab0daa5f",
+      "selected": false
+    },
+    {
+      "number": 15,
+      "original": "tmp_dragon/번개 속성/날아가는 장면/날아가는 장면 015.png",
+      "sha256": "7ef447b53f7e8e3b7ed58d8e1b7f6c4c4950095f72ee67a537a41ec462c224e4",
+      "selected": false
+    },
+    {
+      "number": 16,
+      "original": "tmp_dragon/번개 속성/날아가는 장면/날아가는 장면 016.png",
+      "sha256": "caa633f02037c96dc7683207daf564e5cf26b62db0dc701c5fe0674cdd8fe964",
+      "selected": true
+    },
+    {
+      "number": 17,
+      "original": "tmp_dragon/번개 속성/날아가는 장면/날아가는 장면 017.png",
+      "sha256": "df2eae3295829a6adf5a7ea6c72afcabbece25b6b4833ef0a6579923a7fd5000",
+      "selected": false
+    },
+    {
+      "number": 18,
+      "original": "tmp_dragon/번개 속성/날아가는 장면/날아가는 장면 018.png",
+      "sha256": "fc55484c4233b2b79f154068fd6c625431b07c6e237d0b181263b4bd005a900c",
+      "selected": false
+    },
+    {
+      "number": 19,
+      "original": "tmp_dragon/번개 속성/날아가는 장면/날아가는 장면 019.png",
+      "sha256": "bdf17b4feaed52b7e7e7f2924f5d9e1d8900f3124068c7956274f14f4e3bd78e",
+      "selected": true
+    },
+    {
+      "number": 20,
+      "original": "tmp_dragon/번개 속성/날아가는 장면/날아가는 장면 020.png",
+      "sha256": "80b7007021057288dadea34244ecbba3975723e4bf6e3d3e1d5019ee91cbf6d1",
+      "selected": false
+    },
+    {
+      "number": 21,
+      "original": "tmp_dragon/번개 속성/날아가는 장면/날아가는 장면 021.png",
+      "sha256": "ec828331ec5bf8607491784da59ead239193f028b3a34f2b030a4f412f4da34a",
+      "selected": false
+    },
+    {
+      "number": 22,
+      "original": "tmp_dragon/번개 속성/날아가는 장면/날아가는 장면 022.png",
+      "sha256": "3a0791fb7aab797905810fb4cc9b667d10ed5b3ee66e1cd019f3394628c20678",
+      "selected": true
+    },
+    {
+      "number": 23,
+      "original": "tmp_dragon/번개 속성/날아가는 장면/날아가는 장면 023.png",
+      "sha256": "4af8f4e11e0c9acd876a51ceba1f8826dd4b554a079636d70815648ecb5b87c2",
+      "selected": false
+    },
+    {
+      "number": 24,
+      "original": "tmp_dragon/번개 속성/날아가는 장면/날아가는 장면 024.png",
+      "sha256": "21d62cf6dc4f1f4d1921149ab5edf1ea97197ce2f5442d33afecae545dcf5a70",
+      "selected": false
+    },
+    {
+      "number": 25,
+      "original": "tmp_dragon/번개 속성/날아가는 장면/날아가는 장면 025.png",
+      "sha256": "21d62cf6dc4f1f4d1921149ab5edf1ea97197ce2f5442d33afecae545dcf5a70",
+      "selected": true
+    },
+    {
+      "number": 26,
+      "original": "tmp_dragon/번개 속성/날아가는 장면/날아가는 장면 026.png",
+      "sha256": "7be1eb5a6c2413beaec375a8eea25c29c24a20bd6915adbee9f00297e4b0184d",
+      "selected": false
+    },
+    {
+      "number": 27,
+      "original": "tmp_dragon/번개 속성/날아가는 장면/날아가는 장면 027.png",
+      "sha256": "2dd141c2ca7e3f5ca7203d618ca388d3dfc747447f819687559797e41947f31e",
+      "selected": true
+    },
+    {
+      "number": 28,
+      "original": "tmp_dragon/번개 속성/날아가는 장면/날아가는 장면 028.png",
+      "sha256": "973da8143fcf15f75c223eb4a910d7d3d8c955e470124f6af4de49aaac1f185d",
+      "selected": false
+    },
+    {
+      "number": 29,
+      "original": "tmp_dragon/번개 속성/날아가는 장면/날아가는 장면 029.png",
+      "sha256": "a5b1b331cd77ab241e6a43a8698d39f6aa4fc503f7da883b12c53b32e31cdeeb",
+      "selected": false
+    },
+    {
+      "number": 30,
+      "original": "tmp_dragon/번개 속성/날아가는 장면/날아가는 장면 030.png",
+      "sha256": "ab560d7588f0a5ae0007213ebb3a34d681bbb0df3bad732ad217333b44b33f03",
+      "selected": true
+    },
+    {
+      "number": 31,
+      "original": "tmp_dragon/번개 속성/날아가는 장면/날아가는 장면 031.png",
+      "sha256": "4864aac7ad9bd9e745ed2a6956e937b012f3ccce5d4dd5fce062bdae42e587f6",
+      "selected": false
+    },
+    {
+      "number": 32,
+      "original": "tmp_dragon/번개 속성/날아가는 장면/날아가는 장면 032.png",
+      "sha256": "7be83591ea4e0e4620cb0f6d0c1e1a632fa9260a6dd6e5266f617a23f81bd038",
+      "selected": false
+    },
+    {
+      "number": 33,
+      "original": "tmp_dragon/번개 속성/날아가는 장면/날아가는 장면 033.png",
+      "sha256": "03bf478b73dbf917f75ef527e97c31896b78cf77e6403014419bcf427eddeda4",
+      "selected": true
+    },
+    {
+      "number": 34,
+      "original": "tmp_dragon/번개 속성/날아가는 장면/날아가는 장면 034.png",
+      "sha256": "091829e30e4b55cea6dee677f3698887e2dfeeb66b911cf5e6e578a7a93cbd2e",
+      "selected": false
+    },
+    {
+      "number": 35,
+      "original": "tmp_dragon/번개 속성/날아가는 장면/날아가는 장면 035.png",
+      "sha256": "98f9df53e60e176384de6ac701793e4c3793aa8e241ed2a8360a8d2fa3ff7905",
+      "selected": false
+    },
+    {
+      "number": 36,
+      "original": "tmp_dragon/번개 속성/날아가는 장면/날아가는 장면 036.png",
+      "sha256": "fdbfdc8141a34e52b8873e926be207a7ed7b36c5ceaa923ee48c419a5314d131",
+      "selected": true
+    },
+    {
+      "number": 37,
+      "original": "tmp_dragon/번개 속성/날아가는 장면/날아가는 장면 037.png",
+      "sha256": "a3800dbf35688a5e38b1b2260acbdac7e89cde0139b3d55b310e9074b0258476",
+      "selected": false
+    },
+    {
+      "number": 38,
+      "original": "tmp_dragon/번개 속성/날아가는 장면/날아가는 장면 038.png",
+      "sha256": "b4513c087cc2fd8cfa90a960f3ef95f59d7b972d0473d1df47c8225c9b7d6466",
+      "selected": false
+    },
+    {
+      "number": 39,
+      "original": "tmp_dragon/번개 속성/날아가는 장면/날아가는 장면 039.png",
+      "sha256": "3e2d5d45cbbbe8809003bd2e137c55f0cd9b25804713e259d0349925c14c1c8c",
+      "selected": true
+    },
+    {
+      "number": 40,
+      "original": "tmp_dragon/번개 속성/날아가는 장면/날아가는 장면 040.png",
+      "sha256": "7269b9e5d5aa1640835683b1db2cdc12412b02bf9d8ceed7ba830b74c494fd7f",
+      "selected": false
+    },
+    {
+      "number": 41,
+      "original": "tmp_dragon/번개 속성/날아가는 장면/날아가는 장면 041.png",
+      "sha256": "197928b7aaba177fd87c97f3c455265e80d7182019eb464a6009789406bb17a7",
+      "selected": true
+    },
+    {
+      "number": 42,
+      "original": "tmp_dragon/번개 속성/날아가는 장면/날아가는 장면 042.png",
+      "sha256": "23889140804306e625dc29ad6005e33ca99dea9c141b2b381fdb690aaea97f21",
+      "selected": false
+    },
+    {
+      "number": 43,
+      "original": "tmp_dragon/번개 속성/날아가는 장면/날아가는 장면 043.png",
+      "sha256": "3353be6295ec01e6e16f0129ac7d9ac2bcb168d53c7e71789d0acb78b0cd15a4",
+      "selected": true
+    },
+    {
+      "number": 44,
+      "original": "tmp_dragon/번개 속성/날아가는 장면/날아가는 장면 044.png",
+      "sha256": "6d454c1971c16b026ec4d06ac91c929e7f2dbe1f2ce38f41c67f817696805621",
+      "selected": false
+    },
+    {
+      "number": 45,
+      "original": "tmp_dragon/번개 속성/날아가는 장면/날아가는 장면 045.png",
+      "sha256": "b444dc202ac888bed9b972f83f122af522890eab3306fd4ef321554d5f190c51",
+      "selected": true
+    },
+    {
+      "number": 46,
+      "original": "tmp_dragon/번개 속성/날아가는 장면/날아가는 장면 046.png",
+      "sha256": "c0c2d8b75d1a83edb1465c324a43a42276428cebd358a0320448e74f04609743",
+      "selected": false
+    },
+    {
+      "number": 47,
+      "original": "tmp_dragon/번개 속성/날아가는 장면/날아가는 장면 047.png",
+      "sha256": "4004eda6251042eaed8084c133fbb9a4d159f069bfdadb4411167fbdce3f968a",
+      "selected": true
+    }
+  ]
+}

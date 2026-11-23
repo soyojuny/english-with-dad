@@ -119,6 +119,29 @@ Codex가 사진을 해석해 연결된 Supabase의 기존 자료·배정 테이�
 
 ## 처리·검증 기준
 
+### Supabase 인증
+
+이 Linux 작업 환경의 관리용 PAT는 `~/.config/supabase/access-token`에 있다.
+2026-11-22 이 토큰으로 공식 Management API의 프로젝트 조회와 DB 조회가
+성공했으며, 대상은 `english-with-dad` (`yocdammswepuwyvzydra`)로 확인했다.
+직접 DB 작업에서는 이 파일을 먼저 확인하고, 토큰을 프로세스 내부에서 읽어
+`https://api.supabase.com/v1/` 요청의 `Authorization: Bearer` 헤더에만 넣는다.
+CLI를 쓸 때는 해당 프로세스의 `SUPABASE_ACCESS_TOKEN` 환경변수로 전달한다.
+토큰 값은 출력, 명령 인수, 저장소, 앱의 `.env.local`에 복사하지 않는다.
+
+먼저 `GET /v1/projects`로 인증과 대상 프로젝트를 확인한 뒤,
+`POST /v1/projects/{ref}/database/query`에 `query`와 `read_only: true`를 보내
+필요한 데이터와 `owner_user_id`를 조회한다. 쓰기는 사용자가 요청한 범위에서만
+수행하고 결과를 다시 조회한다. PAT의 관리 권한이 가족별 데이터 범위를 대신하지 않는다.
+401/403이면 상태와 원인을 확인하고 중단하며, MCP OAuth 저장소를 뒤져 다른 경로에
+재사용하거나 차단된 요청을 반복하지 않는다. 샌드박스 DNS/네트워크 제한은 인증 실패와
+구분하고, 필요한 네트워크 권한만 요청한다.
+
+공식 근거: [Management API 인증](https://supabase.com/docs/reference/api/introduction),
+[Personal Access Tokens](https://supabase.com/docs/guides/platform/personal-access-tokens).
+
+### 저장 전후 확인
+
 한 번에 약 20권, 월 약 40권을 기준으로 한다. QR 20개 중 15~17개 이상 자동 처리하고,
 실패한 3~5개 링크는 수동 보완하는 수준을 목표로 한다. 사진 제공 후 인식·배정에
 2~5분 정도 기다릴 수 있다. 한 장의 성공으로 전체 인식률을 검증했다고 보고하지 않는다.
@@ -138,6 +161,69 @@ Codex가 사진을 해석해 연결된 Supabase의 기존 자료·배정 테이�
 확인한다. 상세 절차는 위 사진 처리 참조를 따른다.
 
 ## 진행 상태
+
+- 완료: 부모의 `books/지율` 다음 주 학습 등록 요청으로 지율(아동 ID
+  `111e5fcd-be35-480f-8192-8eee41f03ef0`, 앱 이름 `골든투슬리스`)의 신규 책 5권,
+  기존 그림책 2권 재사용 및 2026-11-29~12-04 배정 30행을 저장했다.
+  읽기는 표지 15→18번 순서로 일~화 `Pete the Cat: Snow Daze`·
+  `Pete the Cat Saves Up`, 수~금 `Pete the Cat: Scaredy Cat!`·
+  `Pete the Cat: Super Pete`를 매일 각 1회 배정했다. 정따 `On the Sand`는
+  매일 읽기·정따·스스로 읽기 각 1회, 그림책 `Max's Birthday`·`Max's Bedtime`은
+  매일 읽기 각 1회다. 퀴즈는 모두 비활성이며 토요일 배정은 없다.
+  그림책은 기존 표지·자료 번호 06168·06161로 동일 자료임을 확인해 기존 링크와
+  표지를 유지했다. QR 6개를 모두 인식했고 저장 직전 프로젝트·부모·아동 소유,
+  책 중복과 주간 배정 충돌을 확인했다. 신규 표지 전체를 최대 변 960px·JPEG 품질
+  72로 압축했다(639~831×960px, 각 137,434~187,048B). 저장 후 책 메타데이터,
+  신규 표지 길이·SHA-256 및 배정 30행 전체 요청 필드가 후보와 일치함을
+  재조회로 검증했다. 실제 로그인 앱 표시·오디오 재생은 미확인이다.
+  [등록·배정 결과와 ID](../plans/archive/ai-registration-assignment/jiyul-assignment-result-2026-11-29.json).
+
+- 완료: 부모 요청과 날짜·구성 확인에 따라 지온(아동 ID
+  `919b1219-6b55-479a-96cd-d00f362df9cb`)의 신규 책 5권 등록, 기존 `Moon!` 1권
+  재사용 및 2026-11-29~12-04 배정 24행을 저장했다. 읽기는 표지 번호 12→13→14
+  순서로 일~월 `Moody Margaret’s School`, 화~수 `Horrid Henry’s Rainy Day`,
+  목~금 `Horrid Henry’s Author Visit`를 매일 읽기 1회와 문제풀이로 배정했다.
+  정따 `Henry and Mudge and the Snowman Plan`은 이번 배치의 명시적 예외로 일~금
+  6일간 정따·스스로 읽기 각 1회와 문제풀이를 배정했다. 영구 기본 루틴은 유지한다.
+  그림책 `Moon!`·`Mars! Earthlings Welcome`은 매일 읽기 각 1회이며 문제풀이는 없다.
+  토요일 배정은 없다. QR 6개를 모두 인식했고 기존 Moon의 링크 일치를 확인했다.
+  저장 직전 프로젝트·부모 소유·아동·책 중복·기간 충돌을 확인했다. 신규 표지 전체를
+  최대 변 960px·JPEG 품질 72로 압축했다(650~960px 폭, 각 143,008~180,657B).
+  저장 후 책 메타데이터·신규 표지 길이·SHA-256 및 배정 24행 전체 필드가 후보와
+  일치함을 독립 재조회로 검증했다. 실제 로그인 앱 표시·오디오 재생은 미확인이다.
+  [등록·배정 결과와 ID](../plans/archive/ai-registration-assignment/jion-registration-result-2026-11-29.json).
+
+- 완료: 부모 요청으로 지율(아동 ID `111e5fcd-be35-480f-8192-8eee41f03ef0`, 현재 앱 이름
+  `골든투슬리스`)의 지난주 11월 15~20일 배정 30행·과제 42회 모두 완료를 확인하고,
+  신규 책 5권 등록·기존 그림책 2권 재사용 및 2026-11-22~27 배정 30행을 저장했다.
+  읽기는 사진의 11~14번 순서로 일~화 `Pete the Cat's Trip to the Supermarket`·
+  `Pete the Cat: Scuba-Cat`, 수~금 `Pete the Cat's Train Trip`·
+  `Pete the Cat: Sir Pete the Brave`를 매일 각 1회 배정했다. 정따 `The Duck Race`는
+  매일 읽기·정따·스스로 읽기 각 1회, 그림책 `Max's Toys`·`Max's Breakfast`는
+  매일 읽기 각 1회다. 퀴즈는 모두 비활성이며 토요일 배정은 없다.
+  기존 `Max's Blackfast`는 표지와 자료 번호 `06164`로 `Max's Breakfast`와 같은 책임을
+  확인해 제목·링크를 수정하지 않고 재사용했다. 두 그림책 모두 기존 표지·오디오를 유지했다.
+  배정에 필요한 QR 6개를 인식했고, 저장 직전 프로젝트·부모 소유·중복·기간 충돌을
+  확인했다. 신규 표지 전체를 최대 변 960px·JPEG 품질 72로 압축했다
+  (640~834×960px, 각 140,934~181,172B). 저장 후 책 메타데이터·표지 길이·SHA-256과
+  배정 30행 전체 요청 필드가 후보와 일치함을 재조회로 검증했다.
+  실제 로그인 앱 표시·오디오 재생은 미확인이다.
+  [등록·배정 결과와 ID](../plans/archive/ai-registration-assignment/jiyul-assignment-result-2026-11-22.json).
+
+- 완료: 부모 요청으로 지온(아동 ID `919b1219-6b55-479a-96cd-d00f362df9cb`)의
+  신규 책 5권, 기존 `Pluto!` 1권 재사용 및 2026-11-22~27 배정 24행을 저장했다.
+  이번 배치의 읽기는 1권씩 이틀로 지정해 일~월 `Horrid Henry's Nits`, 화~수
+  `Horrid Henry and Moody Margaret`, 목~금 `Horrid Henry's Thank You Letter`를
+  매일 읽기 1회와 문제풀이로 배정했다. 정따는 부모가 이번 1권을 일주일간 하도록
+  지정해 `Henry and Mudge and the Forever Sea`를 일~금 매일 정따·스스로 읽기
+  각 1회와 문제풀이로 배정했다. 이는 이번 배치의 예외이며 영구 기본 루틴은 유지한다.
+  그림책 `Pluto!`·`Our Planet! There's No Place Like Earth`는 매일 읽기 각 1회,
+  문제풀이 없이 배정했다. 토요일 배정은 없다. QR 6개를 인식했고 기존 Pluto의 링크가
+  일치함을 확인했다. PAT로 프로젝트·소유·중복·기간 충돌을 저장 직전 재확인했다.
+  제공된 전체 표지를 최대 변 960px·JPEG 품질 72로 압축했고, 저장 후 책 메타데이터·
+  표지 길이·SHA-256 및 배정 24행 전체 요청 필드가 후보와 일치함을 재조회로 검증했다.
+  실제 로그인 앱 표시·오디오 재생은 미확인이다.
+  [등록·배정 결과와 ID](../plans/archive/ai-registration-assignment/jion-registration-result-2026-11-22.json).
 
 - 완료: 부모가 2026-11-08 검토안을 승인한 지온(`앤더 드래곤`)의 신규 책 10권과
   2026-11-15~20 배정 24행을 저장했다. 읽기는 이번 배치에도 하루 1권씩

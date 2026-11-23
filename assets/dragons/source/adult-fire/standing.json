@@ -1,0 +1,694 @@
+{
+  "columns": 4,
+  "rows": 7,
+  "frames": 28,
+  "fps": 12,
+  "cell": [
+    800,
+    640
+  ],
+  "size": [
+    3200,
+    4480
+  ],
+  "order": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27
+  ],
+  "pngSha256": "c09706a8d1c3f385e6949198c9ce799e387cb3435edd861f94d17e6943068866",
+  "rgbaSha256": "958ab1841467b73bb59d9a94045bf6770655efbbd19ae82394053e06acccfa02",
+  "method": "Common integer crop; neutral background flood including closed gaps; pale edge matte estimated against 240 gray. No resize, synthesis, sharpening or interior RGB changes.",
+  "limitations": "Original background/shadow alpha cannot be recovered uniquely. Very pale neutral details and faint sparks may be lost; source pose differences remain.",
+  "sources": [
+    {
+      "frame": 0,
+      "original": "tmp_dragon/불 속성/서있는 장면/서있는 장면 001.png",
+      "sha256": "6e36ff41c668ff12e731b49b1ad96dfb0a1451acd35bbbb5cd881127333ceff3",
+      "sourceSize": [
+        1204,
+        679
+      ],
+      "crop": {
+        "left": 100,
+        "top": 20,
+        "width": 800,
+        "height": 640
+      },
+      "rect": [
+        0,
+        0,
+        800,
+        640
+      ],
+      "opaquePixelsPreserved": 244588,
+      "estimatedMattePixels": 2508
+    },
+    {
+      "frame": 1,
+      "original": "tmp_dragon/불 속성/서있는 장면/서있는 장면 002.png",
+      "sha256": "7f0963ffb6ac36d8ae6ec0c01360a3a480e79bc51f87051fcbd4110d0c8f429c",
+      "sourceSize": [
+        1204,
+        679
+      ],
+      "crop": {
+        "left": 100,
+        "top": 20,
+        "width": 800,
+        "height": 640
+      },
+      "rect": [
+        800,
+        0,
+        800,
+        640
+      ],
+      "opaquePixelsPreserved": 244585,
+      "estimatedMattePixels": 2590
+    },
+    {
+      "frame": 2,
+      "original": "tmp_dragon/불 속성/서있는 장면/서있는 장면 003.png",
+      "sha256": "f589c64b3424afdc104624673ba91a4e552e476d60dd9546a0047d4b290f3806",
+      "sourceSize": [
+        1204,
+        679
+      ],
+      "crop": {
+        "left": 100,
+        "top": 20,
+        "width": 800,
+        "height": 640
+      },
+      "rect": [
+        1600,
+        0,
+        800,
+        640
+      ],
+      "opaquePixelsPreserved": 244881,
+      "estimatedMattePixels": 2659
+    },
+    {
+      "frame": 3,
+      "original": "tmp_dragon/불 속성/서있는 장면/서있는 장면 004.png",
+      "sha256": "968e3b54151ee979c332fc974f1fcfa60055590f058dd43cbd8fe0df2f2f8fc6",
+      "sourceSize": [
+        1204,
+        679
+      ],
+      "crop": {
+        "left": 100,
+        "top": 20,
+        "width": 800,
+        "height": 640
+      },
+      "rect": [
+        2400,
+        0,
+        800,
+        640
+      ],
+      "opaquePixelsPreserved": 245286,
+      "estimatedMattePixels": 2678
+    },
+    {
+      "frame": 4,
+      "original": "tmp_dragon/불 속성/서있는 장면/서있는 장면 005.png",
+      "sha256": "c2a550c85ad6e02f950faca87b40ea5f12bee083672ba79df64a42de7ba3533b",
+      "sourceSize": [
+        1204,
+        679
+      ],
+      "crop": {
+        "left": 100,
+        "top": 20,
+        "width": 800,
+        "height": 640
+      },
+      "rect": [
+        0,
+        640,
+        800,
+        640
+      ],
+      "opaquePixelsPreserved": 245674,
+      "estimatedMattePixels": 2682
+    },
+    {
+      "frame": 5,
+      "original": "tmp_dragon/불 속성/서있는 장면/서있는 장면 006.png",
+      "sha256": "44b6bc73b084a459fb9a68c4390f72f38b7f64cf7fcfb264b259767b18432e8a",
+      "sourceSize": [
+        1204,
+        679
+      ],
+      "crop": {
+        "left": 100,
+        "top": 20,
+        "width": 800,
+        "height": 640
+      },
+      "rect": [
+        800,
+        640,
+        800,
+        640
+      ],
+      "opaquePixelsPreserved": 245982,
+      "estimatedMattePixels": 2706
+    },
+    {
+      "frame": 6,
+      "original": "tmp_dragon/불 속성/서있는 장면/서있는 장면 007.png",
+      "sha256": "372e26cff6a4fbb15ce94e296ad9c55c695f36131f35886cd77c6b4373c750b0",
+      "sourceSize": [
+        1204,
+        679
+      ],
+      "crop": {
+        "left": 100,
+        "top": 20,
+        "width": 800,
+        "height": 640
+      },
+      "rect": [
+        1600,
+        640,
+        800,
+        640
+      ],
+      "opaquePixelsPreserved": 246594,
+      "estimatedMattePixels": 2627
+    },
+    {
+      "frame": 7,
+      "original": "tmp_dragon/불 속성/서있는 장면/서있는 장면 008.png",
+      "sha256": "70f5d48020eff53324b66890068fd6c80433a38d6c7712b1a9cf66d4c03136f3",
+      "sourceSize": [
+        1204,
+        679
+      ],
+      "crop": {
+        "left": 100,
+        "top": 20,
+        "width": 800,
+        "height": 640
+      },
+      "rect": [
+        2400,
+        640,
+        800,
+        640
+      ],
+      "opaquePixelsPreserved": 247075,
+      "estimatedMattePixels": 2630
+    },
+    {
+      "frame": 8,
+      "original": "tmp_dragon/불 속성/서있는 장면/서있는 장면 009.png",
+      "sha256": "4c38a36747a4f2a2ceb9cd94890bcbd46c4731524faabaee13f0f7dce3032f89",
+      "sourceSize": [
+        1204,
+        679
+      ],
+      "crop": {
+        "left": 100,
+        "top": 20,
+        "width": 800,
+        "height": 640
+      },
+      "rect": [
+        0,
+        1280,
+        800,
+        640
+      ],
+      "opaquePixelsPreserved": 247451,
+      "estimatedMattePixels": 2623
+    },
+    {
+      "frame": 9,
+      "original": "tmp_dragon/불 속성/서있는 장면/서있는 장면 010.png",
+      "sha256": "df626ca91f240ef504befd633130ba53c61e9fb7daaa1a3945ae916063164467",
+      "sourceSize": [
+        1204,
+        679
+      ],
+      "crop": {
+        "left": 100,
+        "top": 20,
+        "width": 800,
+        "height": 640
+      },
+      "rect": [
+        800,
+        1280,
+        800,
+        640
+      ],
+      "opaquePixelsPreserved": 247977,
+      "estimatedMattePixels": 2807
+    },
+    {
+      "frame": 10,
+      "original": "tmp_dragon/불 속성/서있는 장면/서있는 장면 011.png",
+      "sha256": "e4c76b1cfa0561e315b8d34d7f96aa824ac3fdbb5a2f195c18b708e55423b2c1",
+      "sourceSize": [
+        1204,
+        679
+      ],
+      "crop": {
+        "left": 100,
+        "top": 20,
+        "width": 800,
+        "height": 640
+      },
+      "rect": [
+        1600,
+        1280,
+        800,
+        640
+      ],
+      "opaquePixelsPreserved": 248334,
+      "estimatedMattePixels": 2762
+    },
+    {
+      "frame": 11,
+      "original": "tmp_dragon/불 속성/서있는 장면/서있는 장면 012.png",
+      "sha256": "8e02ca01d63a5d7d24df11df38dbab5599e6ee5d75ee22c446986cb7e9c38bbd",
+      "sourceSize": [
+        1204,
+        679
+      ],
+      "crop": {
+        "left": 100,
+        "top": 20,
+        "width": 800,
+        "height": 640
+      },
+      "rect": [
+        2400,
+        1280,
+        800,
+        640
+      ],
+      "opaquePixelsPreserved": 248902,
+      "estimatedMattePixels": 2754
+    },
+    {
+      "frame": 12,
+      "original": "tmp_dragon/불 속성/서있는 장면/서있는 장면 013.png",
+      "sha256": "d79e9cf2fe649c627cdf2ed78f59dea1a5279ea79c2ebdf44a42322db0ece4a9",
+      "sourceSize": [
+        1204,
+        679
+      ],
+      "crop": {
+        "left": 100,
+        "top": 20,
+        "width": 800,
+        "height": 640
+      },
+      "rect": [
+        0,
+        1920,
+        800,
+        640
+      ],
+      "opaquePixelsPreserved": 249337,
+      "estimatedMattePixels": 2758
+    },
+    {
+      "frame": 13,
+      "original": "tmp_dragon/불 속성/서있는 장면/서있는 장면 014.png",
+      "sha256": "21cad269d53afce7f25e337f4c807ede983294129d3a42c4d5bd7f4aa3e7e276",
+      "sourceSize": [
+        1204,
+        679
+      ],
+      "crop": {
+        "left": 100,
+        "top": 20,
+        "width": 800,
+        "height": 640
+      },
+      "rect": [
+        800,
+        1920,
+        800,
+        640
+      ],
+      "opaquePixelsPreserved": 249392,
+      "estimatedMattePixels": 2790
+    },
+    {
+      "frame": 14,
+      "original": "tmp_dragon/불 속성/서있는 장면/서있는 장면 015.png",
+      "sha256": "12abe906388dbeb2c1c9c73e9bb9a2dc04ec017fdc03482cc05251fabb2dcf52",
+      "sourceSize": [
+        1204,
+        679
+      ],
+      "crop": {
+        "left": 100,
+        "top": 20,
+        "width": 800,
+        "height": 640
+      },
+      "rect": [
+        1600,
+        1920,
+        800,
+        640
+      ],
+      "opaquePixelsPreserved": 249444,
+      "estimatedMattePixels": 2864
+    },
+    {
+      "frame": 15,
+      "original": "tmp_dragon/불 속성/서있는 장면/서있는 장면 016.png",
+      "sha256": "2fba02b3d98f1e627aa60df6ce904e8b1f9050b3c3b8f451d157561e2adbf694",
+      "sourceSize": [
+        1204,
+        679
+      ],
+      "crop": {
+        "left": 100,
+        "top": 20,
+        "width": 800,
+        "height": 640
+      },
+      "rect": [
+        2400,
+        1920,
+        800,
+        640
+      ],
+      "opaquePixelsPreserved": 249352,
+      "estimatedMattePixels": 2988
+    },
+    {
+      "frame": 16,
+      "original": "tmp_dragon/불 속성/서있는 장면/서있는 장면 017.png",
+      "sha256": "79bfaac7404434c977b8610b005cc6002570a79b2e1b36b0af5c52baa3e3e1df",
+      "sourceSize": [
+        1204,
+        679
+      ],
+      "crop": {
+        "left": 100,
+        "top": 20,
+        "width": 800,
+        "height": 640
+      },
+      "rect": [
+        0,
+        2560,
+        800,
+        640
+      ],
+      "opaquePixelsPreserved": 249065,
+      "estimatedMattePixels": 2880
+    },
+    {
+      "frame": 17,
+      "original": "tmp_dragon/불 속성/서있는 장면/서있는 장면 018.png",
+      "sha256": "eef236315b23eefeaf8ae52ae8832948156422a84a24a0c703c70810f04e682c",
+      "sourceSize": [
+        1204,
+        679
+      ],
+      "crop": {
+        "left": 100,
+        "top": 20,
+        "width": 800,
+        "height": 640
+      },
+      "rect": [
+        800,
+        2560,
+        800,
+        640
+      ],
+      "opaquePixelsPreserved": 248821,
+      "estimatedMattePixels": 2879
+    },
+    {
+      "frame": 18,
+      "original": "tmp_dragon/불 속성/서있는 장면/서있는 장면 019.png",
+      "sha256": "2acbd311b640d152d9de16b85a986b6ae147453e11899f93aa5485b8be2c0ce9",
+      "sourceSize": [
+        1204,
+        679
+      ],
+      "crop": {
+        "left": 100,
+        "top": 20,
+        "width": 800,
+        "height": 640
+      },
+      "rect": [
+        1600,
+        2560,
+        800,
+        640
+      ],
+      "opaquePixelsPreserved": 248469,
+      "estimatedMattePixels": 2963
+    },
+    {
+      "frame": 19,
+      "original": "tmp_dragon/불 속성/서있는 장면/서있는 장면 020.png",
+      "sha256": "68e4480e78ffe0312a4b8f725e332550d5aedede476016e29e33eb25cc02ed7d",
+      "sourceSize": [
+        1204,
+        679
+      ],
+      "crop": {
+        "left": 100,
+        "top": 20,
+        "width": 800,
+        "height": 640
+      },
+      "rect": [
+        2400,
+        2560,
+        800,
+        640
+      ],
+      "opaquePixelsPreserved": 248001,
+      "estimatedMattePixels": 2965
+    },
+    {
+      "frame": 20,
+      "original": "tmp_dragon/불 속성/서있는 장면/서있는 장면 021.png",
+      "sha256": "922fafc355ec76c5bd3b338ebc91b122942f902dd32f81cb17787a09c09a4f73",
+      "sourceSize": [
+        1204,
+        679
+      ],
+      "crop": {
+        "left": 100,
+        "top": 20,
+        "width": 800,
+        "height": 640
+      },
+      "rect": [
+        0,
+        3200,
+        800,
+        640
+      ],
+      "opaquePixelsPreserved": 247619,
+      "estimatedMattePixels": 2893
+    },
+    {
+      "frame": 21,
+      "original": "tmp_dragon/불 속성/서있는 장면/서있는 장면 022.png",
+      "sha256": "62340a0d092f2992d44356059814cb62498099923c5673bcdc2f87c5c9f8a06e",
+      "sourceSize": [
+        1204,
+        679
+      ],
+      "crop": {
+        "left": 100,
+        "top": 20,
+        "width": 800,
+        "height": 640
+      },
+      "rect": [
+        800,
+        3200,
+        800,
+        640
+      ],
+      "opaquePixelsPreserved": 246825,
+      "estimatedMattePixels": 2702
+    },
+    {
+      "frame": 22,
+      "original": "tmp_dragon/불 속성/서있는 장면/서있는 장면 023.png",
+      "sha256": "d0a05d6e31c20ce55a57a2db4d9dd8ca046d1e898fb9e58b447a6a02dc0a1469",
+      "sourceSize": [
+        1204,
+        679
+      ],
+      "crop": {
+        "left": 100,
+        "top": 20,
+        "width": 800,
+        "height": 640
+      },
+      "rect": [
+        1600,
+        3200,
+        800,
+        640
+      ],
+      "opaquePixelsPreserved": 246508,
+      "estimatedMattePixels": 2680
+    },
+    {
+      "frame": 23,
+      "original": "tmp_dragon/불 속성/서있는 장면/서있는 장면 024.png",
+      "sha256": "33f17fa0ea879246ba6f14b4b96eb670056806e4ef15b982564753e9100bde91",
+      "sourceSize": [
+        1204,
+        679
+      ],
+      "crop": {
+        "left": 100,
+        "top": 20,
+        "width": 800,
+        "height": 640
+      },
+      "rect": [
+        2400,
+        3200,
+        800,
+        640
+      ],
+      "opaquePixelsPreserved": 245928,
+      "estimatedMattePixels": 2715
+    },
+    {
+      "frame": 24,
+      "original": "tmp_dragon/불 속성/서있는 장면/서있는 장면 025.png",
+      "sha256": "1bad36a72bb363840767b01b38d77e4d4877c80b30ec3754203cdac1037f917d",
+      "sourceSize": [
+        1204,
+        679
+      ],
+      "crop": {
+        "left": 100,
+        "top": 20,
+        "width": 800,
+        "height": 640
+      },
+      "rect": [
+        0,
+        3840,
+        800,
+        640
+      ],
+      "opaquePixelsPreserved": 245323,
+      "estimatedMattePixels": 2732
+    },
+    {
+      "frame": 25,
+      "original": "tmp_dragon/불 속성/서있는 장면/서있는 장면 026.png",
+      "sha256": "147322078ca9752a7f22232693b5c1ff9ed2998b07a959e70604a494fa077e5f",
+      "sourceSize": [
+        1204,
+        679
+      ],
+      "crop": {
+        "left": 100,
+        "top": 20,
+        "width": 800,
+        "height": 640
+      },
+      "rect": [
+        800,
+        3840,
+        800,
+        640
+      ],
+      "opaquePixelsPreserved": 244986,
+      "estimatedMattePixels": 2734
+    },
+    {
+      "frame": 26,
+      "original": "tmp_dragon/불 속성/서있는 장면/서있는 장면 027.png",
+      "sha256": "454c7cd47f17b84de3651e6b6bb5e21bccd32182053294fef699dffb3ab0cd31",
+      "sourceSize": [
+        1204,
+        679
+      ],
+      "crop": {
+        "left": 100,
+        "top": 20,
+        "width": 800,
+        "height": 640
+      },
+      "rect": [
+        1600,
+        3840,
+        800,
+        640
+      ],
+      "opaquePixelsPreserved": 244620,
+      "estimatedMattePixels": 2779
+    },
+    {
+      "frame": 27,
+      "original": "tmp_dragon/불 속성/서있는 장면/서있는 장면 028.png",
+      "sha256": "cdb9e63c36020533f976726755876c17f43542d487a61493e39400d7ee69fef6",
+      "sourceSize": [
+        1204,
+        679
+      ],
+      "crop": {
+        "left": 100,
+        "top": 20,
+        "width": 800,
+        "height": 640
+      },
+      "rect": [
+        2400,
+        3840,
+        800,
+        640
+      ],
+      "opaquePixelsPreserved": 244751,
+      "estimatedMattePixels": 2762
+    }
+  ]
+}

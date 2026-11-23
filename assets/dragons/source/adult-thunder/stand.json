@@ -1,0 +1,1850 @@
+{
+  "columns": 5,
+  "rows": 6,
+  "frames": 30,
+  "frameMs": 100,
+  "cellWidth": 762,
+  "cellHeight": 644,
+  "margin": 20,
+  "sourceCrop": [
+    149,
+    41,
+    722,
+    604
+  ],
+  "processing": "Native-size integer crop and placement; largest dark/chromatic connected silhouette with enclosed neutral highlights restored when no white background core is present; neutral background, floor and corner mark removed; boundary-only matte inversion against estimated RGB 245. No regeneration, resizing or interior RGB changes.",
+  "limitations": "Source background is opaque and uneven; alpha and boundary color are estimates. Original pose differences remain.",
+  "decodedRgbaSha256": "dc0e9a09f99d8751e84618284cfd697b1f0b85d0e1cf9b140783d974ca77082e",
+  "sources": [
+    {
+      "frame": 0,
+      "original": "tmp_dragon/번개 속성/서있는 장면/서있는 장면 002.png",
+      "sha256": "ee267db4e38b63bd3d14dfb3de6b19d8df924f7ebab651078d399b5504a09863",
+      "bounds": [
+        156,
+        50,
+        870,
+        643
+      ],
+      "opaquePixels": 235183,
+      "partialPixels": 10676,
+      "restoredInteriorPixels": 163,
+      "opaqueSourcePatches": [
+        {
+          "sourceRect": [
+            735,
+            190,
+            25,
+            25
+          ],
+          "rgbaSha256": "60ed46716978484190275215d1c82b4c31edddc3486815ab4b04dab1a3da4826"
+        },
+        {
+          "sourceRect": [
+            650,
+            400,
+            25,
+            25
+          ],
+          "rgbaSha256": "e40945d2c0159005ee4bf5ce85fda42dfcba0a1a2c017ab44eb17970937a5e38"
+        },
+        {
+          "sourceRect": [
+            430,
+            440,
+            25,
+            25
+          ],
+          "rgbaSha256": "a724300747f5ee7c50f689f7ab2a8864ec903e27a6fd25e4bfb7becee7bd46d3"
+        },
+        {
+          "sourceRect": [
+            781,
+            276,
+            1,
+            1
+          ],
+          "rgbaSha256": "3dfec4c47ecc581b0d5c22f7d808273e1cf0cf160df40c0d68e66f1a452a32cc"
+        },
+        {
+          "sourceRect": [
+            793,
+            298,
+            1,
+            1
+          ],
+          "rgbaSha256": "f6edf81f1671f91b537065752e4934d6cc503c323b64b555f263b2e3ac59f32f"
+        }
+      ]
+    },
+    {
+      "frame": 1,
+      "original": "tmp_dragon/번개 속성/서있는 장면/서있는 장면 003.png",
+      "sha256": "29ba79f029dfaab2bf99ddc30463f9bd7d6b506d288a70b61325d81910c65356",
+      "bounds": [
+        156,
+        50,
+        870,
+        643
+      ],
+      "opaquePixels": 235158,
+      "partialPixels": 10708,
+      "restoredInteriorPixels": 170,
+      "opaqueSourcePatches": [
+        {
+          "sourceRect": [
+            735,
+            190,
+            25,
+            25
+          ],
+          "rgbaSha256": "189c7829b6fff14973d9df908787ae7606ca2dcf13e0b3e92ba32e5312961f3e"
+        },
+        {
+          "sourceRect": [
+            650,
+            400,
+            25,
+            25
+          ],
+          "rgbaSha256": "d04e0281112c0b127f6e533945fc9f94ad6274375dcef9f5ff83aa185ad97e3f"
+        },
+        {
+          "sourceRect": [
+            430,
+            440,
+            25,
+            25
+          ],
+          "rgbaSha256": "5a48d4d2e536b972e66329a9baee5f11684556248679fab34033076fb9e05830"
+        },
+        {
+          "sourceRect": [
+            781,
+            276,
+            1,
+            1
+          ],
+          "rgbaSha256": "3dfec4c47ecc581b0d5c22f7d808273e1cf0cf160df40c0d68e66f1a452a32cc"
+        },
+        {
+          "sourceRect": [
+            793,
+            298,
+            1,
+            1
+          ],
+          "rgbaSha256": "f6edf81f1671f91b537065752e4934d6cc503c323b64b555f263b2e3ac59f32f"
+        }
+      ]
+    },
+    {
+      "frame": 2,
+      "original": "tmp_dragon/번개 속성/서있는 장면/서있는 장면 004.png",
+      "sha256": "04e457a9f3a77ce5256c46bdc82736a1266733f7a2b17ac3630fb3c90087627d",
+      "bounds": [
+        156,
+        49,
+        870,
+        643
+      ],
+      "opaquePixels": 235182,
+      "partialPixels": 10707,
+      "restoredInteriorPixels": 142,
+      "opaqueSourcePatches": [
+        {
+          "sourceRect": [
+            735,
+            190,
+            25,
+            25
+          ],
+          "rgbaSha256": "8c71ceaecfcd8aab076b5fa24e5b39286d60bca546db0204e67e4fd86a5d499d"
+        },
+        {
+          "sourceRect": [
+            650,
+            400,
+            25,
+            25
+          ],
+          "rgbaSha256": "eed0a762c0071928eb0de1ac3b331159d3e6bc9903cd9ff02cf2ec95141913d3"
+        },
+        {
+          "sourceRect": [
+            430,
+            440,
+            25,
+            25
+          ],
+          "rgbaSha256": "ee47470df27b9262956f4b580d416b6dfa4f5827a8b9a83d1791ce7eb33a7e15"
+        },
+        {
+          "sourceRect": [
+            781,
+            276,
+            1,
+            1
+          ],
+          "rgbaSha256": "1f358db3d1305e148c61f6c3425be66f22143cb4a47d5eb19aa4df16d0997d9a"
+        },
+        {
+          "sourceRect": [
+            793,
+            298,
+            1,
+            1
+          ],
+          "rgbaSha256": "18f30a63b62cc63378372158ceb31253f5beabb1a38f331bbac52a6a9ae02a90"
+        }
+      ]
+    },
+    {
+      "frame": 3,
+      "original": "tmp_dragon/번개 속성/서있는 장면/서있는 장면 005.png",
+      "sha256": "5274968b00c780e19a2c8e4969816ea4ddd0c9e09858a7477e542b42e8780f8e",
+      "bounds": [
+        156,
+        50,
+        870,
+        643
+      ],
+      "opaquePixels": 235200,
+      "partialPixels": 10725,
+      "restoredInteriorPixels": 149,
+      "opaqueSourcePatches": [
+        {
+          "sourceRect": [
+            735,
+            190,
+            25,
+            25
+          ],
+          "rgbaSha256": "06a18b65f98c402c314d8e5250a8d47be7f3a883e137c9f03519375f20b3d5ea"
+        },
+        {
+          "sourceRect": [
+            650,
+            400,
+            25,
+            25
+          ],
+          "rgbaSha256": "6fa16d44224cde1b62af25d1babb293f90c23c49d155cc2f5eb8054fca068e04"
+        },
+        {
+          "sourceRect": [
+            430,
+            440,
+            25,
+            25
+          ],
+          "rgbaSha256": "2a8feea7d22cae8c129827f23ce5c1cd340f982c05a0414022413009d5f05003"
+        },
+        {
+          "sourceRect": [
+            781,
+            276,
+            1,
+            1
+          ],
+          "rgbaSha256": "1f358db3d1305e148c61f6c3425be66f22143cb4a47d5eb19aa4df16d0997d9a"
+        },
+        {
+          "sourceRect": [
+            793,
+            298,
+            1,
+            1
+          ],
+          "rgbaSha256": "18f30a63b62cc63378372158ceb31253f5beabb1a38f331bbac52a6a9ae02a90"
+        }
+      ]
+    },
+    {
+      "frame": 4,
+      "original": "tmp_dragon/번개 속성/서있는 장면/서있는 장면 006.png",
+      "sha256": "2d6bfc46c7cff0e1ba32af61c09bd4b1798bbac0b403dc134b6a2796c9223a8b",
+      "bounds": [
+        155,
+        50,
+        870,
+        643
+      ],
+      "opaquePixels": 235161,
+      "partialPixels": 10687,
+      "restoredInteriorPixels": 158,
+      "opaqueSourcePatches": [
+        {
+          "sourceRect": [
+            735,
+            190,
+            25,
+            25
+          ],
+          "rgbaSha256": "a15efb71a0566d0499ff15ea06548fb371d986d402ed5939c8ec508de3ab55ee"
+        },
+        {
+          "sourceRect": [
+            650,
+            400,
+            25,
+            25
+          ],
+          "rgbaSha256": "618de373d5ed3a66ad498de6e1a195ac6f9437e8ebbe5addb8d792eca073edc8"
+        },
+        {
+          "sourceRect": [
+            430,
+            440,
+            25,
+            25
+          ],
+          "rgbaSha256": "54a3b7976843c4f87b2e23453f3915df4a6b7c18bc25a69adb94aa3ccd401ca5"
+        },
+        {
+          "sourceRect": [
+            781,
+            276,
+            1,
+            1
+          ],
+          "rgbaSha256": "c5eb5185159f8da3deba71dab4027db5c4b2c9a8d407ffeaa26d0574ecebc882"
+        },
+        {
+          "sourceRect": [
+            793,
+            298,
+            1,
+            1
+          ],
+          "rgbaSha256": "c9fac230652cf3e28fc1324869717220f72cb81a5b2f43958da6de509f63c9ee"
+        }
+      ]
+    },
+    {
+      "frame": 5,
+      "original": "tmp_dragon/번개 속성/서있는 장면/서있는 장면 007.png",
+      "sha256": "430f69c99afd54969a9f15d4c74bb65ec97a274acb2d413db20374ad1eaf5284",
+      "bounds": [
+        155,
+        50,
+        870,
+        643
+      ],
+      "opaquePixels": 235161,
+      "partialPixels": 10624,
+      "restoredInteriorPixels": 145,
+      "opaqueSourcePatches": [
+        {
+          "sourceRect": [
+            735,
+            190,
+            25,
+            25
+          ],
+          "rgbaSha256": "e067e7ba384bb18ca26e368d6894dc72a168d3da6ed6d9b72676db350c35db45"
+        },
+        {
+          "sourceRect": [
+            650,
+            400,
+            25,
+            25
+          ],
+          "rgbaSha256": "6b922936f0fbbeb384793e7f73097f0b00af7e6ecb8ef1e76f39505b761da0ee"
+        },
+        {
+          "sourceRect": [
+            430,
+            440,
+            25,
+            25
+          ],
+          "rgbaSha256": "27ba6abf5aa5ce8d1a3a6170c1502956d108850e621cf2f4c22ba84f91b2e0a0"
+        },
+        {
+          "sourceRect": [
+            781,
+            276,
+            1,
+            1
+          ],
+          "rgbaSha256": "52d12f6c04570ec7e48da62b883cb893f682e20ed47399a72cf6dbed339218b9"
+        },
+        {
+          "sourceRect": [
+            793,
+            298,
+            1,
+            1
+          ],
+          "rgbaSha256": "d39f3274b604452c85925daf87350b6adc1a35a13279b7a1c96ccc3c849343e4"
+        }
+      ]
+    },
+    {
+      "frame": 6,
+      "original": "tmp_dragon/번개 속성/서있는 장면/서있는 장면 008.png",
+      "sha256": "a258845a4337ab71ad2d48c5a78dc8264f7bee25a013a2afa02e09b6fb686110",
+      "bounds": [
+        154,
+        50,
+        870,
+        643
+      ],
+      "opaquePixels": 235170,
+      "partialPixels": 10604,
+      "restoredInteriorPixels": 157,
+      "opaqueSourcePatches": [
+        {
+          "sourceRect": [
+            735,
+            190,
+            25,
+            25
+          ],
+          "rgbaSha256": "b340ec667c0346a8a019b88815186e88a641963af09fe54309c0bfa0db458591"
+        },
+        {
+          "sourceRect": [
+            650,
+            400,
+            25,
+            25
+          ],
+          "rgbaSha256": "23203da67fb998433e14576c3ea11e6f8840b32418c7600b1156a5acb3b63ced"
+        },
+        {
+          "sourceRect": [
+            430,
+            440,
+            25,
+            25
+          ],
+          "rgbaSha256": "9238264a51c0b682e07e4e90e8f6600b2df2b1cdc651755df18a230fe50f94de"
+        },
+        {
+          "sourceRect": [
+            781,
+            276,
+            1,
+            1
+          ],
+          "rgbaSha256": "22d5b21e8853c74ca5adb5cdf5f37195de65a85cbae86204f0e16ca9080bf113"
+        },
+        {
+          "sourceRect": [
+            793,
+            298,
+            1,
+            1
+          ],
+          "rgbaSha256": "cc66d33ec42658d8bdb84e1ee82e51e0e0beb7837f73dd8a06dd6ec6b22b6bcb"
+        }
+      ]
+    },
+    {
+      "frame": 7,
+      "original": "tmp_dragon/번개 속성/서있는 장면/서있는 장면 009.png",
+      "sha256": "2dc357d1b6d1801ac1c0448baf5787b402515b7b1717ce3392be17768b8a4933",
+      "bounds": [
+        154,
+        50,
+        870,
+        643
+      ],
+      "opaquePixels": 235220,
+      "partialPixels": 10569,
+      "restoredInteriorPixels": 154,
+      "opaqueSourcePatches": [
+        {
+          "sourceRect": [
+            735,
+            190,
+            25,
+            25
+          ],
+          "rgbaSha256": "32e8e9a8072d74ddbbf993954bf6f1609078dc295756a0aa89531a0d341510d3"
+        },
+        {
+          "sourceRect": [
+            650,
+            400,
+            25,
+            25
+          ],
+          "rgbaSha256": "4487fc7680728674a462e42adc1509b3594608bb180e5076cc49896c096d232a"
+        },
+        {
+          "sourceRect": [
+            430,
+            440,
+            25,
+            25
+          ],
+          "rgbaSha256": "a51bd452136677d1cb48d6166ff320747093f51059eaedf3e9948b35b003d056"
+        },
+        {
+          "sourceRect": [
+            781,
+            276,
+            1,
+            1
+          ],
+          "rgbaSha256": "e310cd7a32e6e6237698384c05ea2c00d11a140fab27c3c1633124253b706aca"
+        },
+        {
+          "sourceRect": [
+            793,
+            298,
+            1,
+            1
+          ],
+          "rgbaSha256": "7cd60af69a6d3d642045eb12c5baaf2cded8dcdb50676cbf57f0821944e19861"
+        }
+      ]
+    },
+    {
+      "frame": 8,
+      "original": "tmp_dragon/번개 속성/서있는 장면/서있는 장면 010.png",
+      "sha256": "cd525376906b1f765b1e236a3930802f40628efd03c3b6cb01feb1abc4a75ce1",
+      "bounds": [
+        153,
+        51,
+        870,
+        643
+      ],
+      "opaquePixels": 235195,
+      "partialPixels": 10632,
+      "restoredInteriorPixels": 140,
+      "opaqueSourcePatches": [
+        {
+          "sourceRect": [
+            735,
+            190,
+            25,
+            25
+          ],
+          "rgbaSha256": "4e0ff4f0828665403e9de0fef8c071d774fe106b55307be944ddf47bdc73065e"
+        },
+        {
+          "sourceRect": [
+            650,
+            400,
+            25,
+            25
+          ],
+          "rgbaSha256": "ddfe8689fa178693d504808400144aeba2a630a8824b3a71e6a4a97522e4aa40"
+        },
+        {
+          "sourceRect": [
+            430,
+            440,
+            25,
+            25
+          ],
+          "rgbaSha256": "b5c006c5a9099b91892a6fae78648c96a34c67e0866a05b0349d71ea731632f0"
+        },
+        {
+          "sourceRect": [
+            781,
+            276,
+            1,
+            1
+          ],
+          "rgbaSha256": "23b8d083829cafc97835385f9e8a2b597096f63b728ac7d8ba5241a3c6e6d5fc"
+        },
+        {
+          "sourceRect": [
+            793,
+            298,
+            1,
+            1
+          ],
+          "rgbaSha256": "20ea6d5296e2cf5305d89011762d9ad4f1e6a4b73f36c598340fba2eb4b2bb59"
+        }
+      ]
+    },
+    {
+      "frame": 9,
+      "original": "tmp_dragon/번개 속성/서있는 장면/서있는 장면 011.png",
+      "sha256": "723d14253c5dbc84901daa3c46adbbe9930064999ff01491c003ff5d5a29cd51",
+      "bounds": [
+        152,
+        51,
+        870,
+        643
+      ],
+      "opaquePixels": 235222,
+      "partialPixels": 10532,
+      "restoredInteriorPixels": 137,
+      "opaqueSourcePatches": [
+        {
+          "sourceRect": [
+            735,
+            190,
+            25,
+            25
+          ],
+          "rgbaSha256": "1738793f686d6179eac58c0847cb0617ad4bfce758a69313fa87da75e5cd0912"
+        },
+        {
+          "sourceRect": [
+            650,
+            400,
+            25,
+            25
+          ],
+          "rgbaSha256": "c6a8b45d836de17056ccff538675c9a61341e241b1562bd7e17eb5bdb658cb14"
+        },
+        {
+          "sourceRect": [
+            430,
+            440,
+            25,
+            25
+          ],
+          "rgbaSha256": "aa1990b58eeba553e5724438e4de1cbf09843107bef69a1d9b88df03283a15a6"
+        },
+        {
+          "sourceRect": [
+            781,
+            276,
+            1,
+            1
+          ],
+          "rgbaSha256": "1b313a3e77af80088f43fbc1c12ed06d9dbae4410483bd99618c037074ce78a6"
+        },
+        {
+          "sourceRect": [
+            793,
+            298,
+            1,
+            1
+          ],
+          "rgbaSha256": "25df7ae8ab2c3c026c9d41da1372c5d852c1bd5e4b22920a77117d1cb64f2015"
+        }
+      ]
+    },
+    {
+      "frame": 10,
+      "original": "tmp_dragon/번개 속성/서있는 장면/서있는 장면 012.png",
+      "sha256": "96bf2e2f836fb7a616e57545435a1d7e124e273d2127b3703f7b2403b3bad739",
+      "bounds": [
+        150,
+        51,
+        870,
+        643
+      ],
+      "opaquePixels": 235286,
+      "partialPixels": 10526,
+      "restoredInteriorPixels": 137,
+      "opaqueSourcePatches": [
+        {
+          "sourceRect": [
+            735,
+            190,
+            25,
+            25
+          ],
+          "rgbaSha256": "1895f4ba5c1e087f17d6b64f0d7172abadf2eed05a3d3682dfb198d4a3a63e7d"
+        },
+        {
+          "sourceRect": [
+            650,
+            400,
+            25,
+            25
+          ],
+          "rgbaSha256": "1fa507682439172403f591f8d432e2ae3364cb1a9ad94d64edd1c2015f88a62f"
+        },
+        {
+          "sourceRect": [
+            430,
+            440,
+            25,
+            25
+          ],
+          "rgbaSha256": "f99b24fdc102a2a56e7c43a1e2149e82a1454bc6b399037941b3baf2d92b60cd"
+        },
+        {
+          "sourceRect": [
+            781,
+            276,
+            1,
+            1
+          ],
+          "rgbaSha256": "a5069ddda68e74ee29042b73589ee9fa0a2962f6ef5cc4c0e39651ffbcebfb68"
+        },
+        {
+          "sourceRect": [
+            793,
+            298,
+            1,
+            1
+          ],
+          "rgbaSha256": "27c5e3b1a87ecdd6878d7dc803295dfb6099e023a4ee0310517855e20fd45a45"
+        }
+      ]
+    },
+    {
+      "frame": 11,
+      "original": "tmp_dragon/번개 속성/서있는 장면/서있는 장면 013.png",
+      "sha256": "04925381267fcdfbaf3eb12692460a416fac5b14859e3c384d8f4c8f4ad8dc90",
+      "bounds": [
+        150,
+        50,
+        870,
+        643
+      ],
+      "opaquePixels": 235213,
+      "partialPixels": 10549,
+      "restoredInteriorPixels": 81,
+      "opaqueSourcePatches": [
+        {
+          "sourceRect": [
+            735,
+            190,
+            25,
+            25
+          ],
+          "rgbaSha256": "6e047aa418bd2ce3cdd5feeea2a21ef47b75362135e56e5c8f54cf2a0cc0ce55"
+        },
+        {
+          "sourceRect": [
+            650,
+            400,
+            25,
+            25
+          ],
+          "rgbaSha256": "b26a0a47a20f6402f59272376e6548494e5640d1712c5788cf28893d3e0c7f44"
+        },
+        {
+          "sourceRect": [
+            430,
+            440,
+            25,
+            25
+          ],
+          "rgbaSha256": "aeae31fec763d20b36590da829d3313c156ed54526395fccff06e1e71f5021f0"
+        },
+        {
+          "sourceRect": [
+            781,
+            276,
+            1,
+            1
+          ],
+          "rgbaSha256": "bd35cd6c5ac7a9d5d07762d17db401feda53c230dd6dc8bc5c4ad2a8a3afc569"
+        },
+        {
+          "sourceRect": [
+            793,
+            298,
+            1,
+            1
+          ],
+          "rgbaSha256": "6040db2b13c48d21ca9b00e84d3501170737f7c5b3b253a002c8a71d2eb94e63"
+        }
+      ]
+    },
+    {
+      "frame": 12,
+      "original": "tmp_dragon/번개 속성/서있는 장면/서있는 장면 014.png",
+      "sha256": "696797fa31f140e5342956d14aacde52e575c46396d61b5b8f1ac6dd69560523",
+      "bounds": [
+        149,
+        49,
+        870,
+        643
+      ],
+      "opaquePixels": 235278,
+      "partialPixels": 10545,
+      "restoredInteriorPixels": 120,
+      "opaqueSourcePatches": [
+        {
+          "sourceRect": [
+            735,
+            190,
+            25,
+            25
+          ],
+          "rgbaSha256": "73dbfe21b4f60d2e9fe9b8536224c5750dc35ed0f1afa58e3fdaf22210ac19b4"
+        },
+        {
+          "sourceRect": [
+            650,
+            400,
+            25,
+            25
+          ],
+          "rgbaSha256": "9e1ae5b1c593c2e04765e90cfe7c5603ef085e634e30072e293e2c9142212d70"
+        },
+        {
+          "sourceRect": [
+            430,
+            440,
+            25,
+            25
+          ],
+          "rgbaSha256": "08ca555c59495c6061e10813c67fc439418b8109ed03b6d58f38b69370a8083c"
+        },
+        {
+          "sourceRect": [
+            781,
+            276,
+            1,
+            1
+          ],
+          "rgbaSha256": "afacb8f54a89dd3808b9b24f6dcc411c60e1e578629ca0526ec66ceae1caa25c"
+        },
+        {
+          "sourceRect": [
+            793,
+            298,
+            1,
+            1
+          ],
+          "rgbaSha256": "e23263f505c67b2e6556bc643cec1d6211a3cc19e078d0ed256d5589684936af"
+        }
+      ]
+    },
+    {
+      "frame": 13,
+      "original": "tmp_dragon/번개 속성/서있는 장면/서있는 장면 015.png",
+      "sha256": "bf6039bd8bc992cdf06a531f80e7c880f3c0bc8ae11ca184cf3b20ed96c506ce",
+      "bounds": [
+        149,
+        48,
+        870,
+        643
+      ],
+      "opaquePixels": 235298,
+      "partialPixels": 10482,
+      "restoredInteriorPixels": 123,
+      "opaqueSourcePatches": [
+        {
+          "sourceRect": [
+            735,
+            190,
+            25,
+            25
+          ],
+          "rgbaSha256": "33546f75f43909ecbd43bb76f295b54b7f1c165a875ff8f39104cda52df6827b"
+        },
+        {
+          "sourceRect": [
+            650,
+            400,
+            25,
+            25
+          ],
+          "rgbaSha256": "86678f374dea3c3fadf71ba76923406b4749c2d4d4ca8287b88576f357e6a5b5"
+        },
+        {
+          "sourceRect": [
+            430,
+            440,
+            25,
+            25
+          ],
+          "rgbaSha256": "5527708f44819c5196b32dccaddef19081c3e479d273d573745fb10318fd72f9"
+        },
+        {
+          "sourceRect": [
+            781,
+            276,
+            1,
+            1
+          ],
+          "rgbaSha256": "7482bde08d7437943e261fb6ce74e8d9bccb7ad6d47bf5a4cf0117167c71a796"
+        },
+        {
+          "sourceRect": [
+            793,
+            298,
+            1,
+            1
+          ],
+          "rgbaSha256": "217d17fb50e69ccb0d6a87f80abb3642def428422b820634fbc67d8b3eedffc1"
+        }
+      ]
+    },
+    {
+      "frame": 14,
+      "original": "tmp_dragon/번개 속성/서있는 장면/서있는 장면 016.png",
+      "sha256": "6a3bed8299c8f65ce5776229e57aad512a9fe6293a38644aa0a0e16f529c3b05",
+      "bounds": [
+        149,
+        46,
+        870,
+        643
+      ],
+      "opaquePixels": 235243,
+      "partialPixels": 10558,
+      "restoredInteriorPixels": 115,
+      "opaqueSourcePatches": [
+        {
+          "sourceRect": [
+            735,
+            190,
+            25,
+            25
+          ],
+          "rgbaSha256": "06c8fb06f0a10bc8f8cc7881eae2c8745df202568277941c1e813bf6de68f16d"
+        },
+        {
+          "sourceRect": [
+            650,
+            400,
+            25,
+            25
+          ],
+          "rgbaSha256": "6060cc6b877e732f2e31f41c0a663d3d45392e55e5c279948a4a6649bfbb03d0"
+        },
+        {
+          "sourceRect": [
+            430,
+            440,
+            25,
+            25
+          ],
+          "rgbaSha256": "8de15a7b3df7aa691db8c3118a08e5df3f1440f5ceef213feaad7dba5f15bc64"
+        },
+        {
+          "sourceRect": [
+            781,
+            276,
+            1,
+            1
+          ],
+          "rgbaSha256": "5c22b9f58ccdd7f8af5f40120447c0132b51accf422b1f44a61a5d207ba640e6"
+        },
+        {
+          "sourceRect": [
+            793,
+            298,
+            1,
+            1
+          ],
+          "rgbaSha256": "e23263f505c67b2e6556bc643cec1d6211a3cc19e078d0ed256d5589684936af"
+        }
+      ]
+    },
+    {
+      "frame": 15,
+      "original": "tmp_dragon/번개 속성/서있는 장면/서있는 장면 017.png",
+      "sha256": "34b05a36aba681a34fb6de2ac109e5d2ea9ce26324513e4b694bbb5eed4f4fec",
+      "bounds": [
+        149,
+        45,
+        870,
+        643
+      ],
+      "opaquePixels": 235233,
+      "partialPixels": 10580,
+      "restoredInteriorPixels": 129,
+      "opaqueSourcePatches": [
+        {
+          "sourceRect": [
+            735,
+            190,
+            25,
+            25
+          ],
+          "rgbaSha256": "8e14d351133884229da3ef8bfcffcb729e7c432e3e074b6d0cfed87f38e257f5"
+        },
+        {
+          "sourceRect": [
+            650,
+            400,
+            25,
+            25
+          ],
+          "rgbaSha256": "f02b496d3afbc2923db5ce12b61c12dd07233b26648735e9814a1ddbe26a63e7"
+        },
+        {
+          "sourceRect": [
+            430,
+            440,
+            25,
+            25
+          ],
+          "rgbaSha256": "eccaefe5f0a6999bae655b4a8caf6b2e3c6b3f97877ec04656260e237a070770"
+        },
+        {
+          "sourceRect": [
+            781,
+            276,
+            1,
+            1
+          ],
+          "rgbaSha256": "7033a0094f30ba71ec39711168b299c8373a56d33cdf0ba066fdd083817db1d9"
+        },
+        {
+          "sourceRect": [
+            793,
+            298,
+            1,
+            1
+          ],
+          "rgbaSha256": "e23263f505c67b2e6556bc643cec1d6211a3cc19e078d0ed256d5589684936af"
+        }
+      ]
+    },
+    {
+      "frame": 16,
+      "original": "tmp_dragon/번개 속성/서있는 장면/서있는 장면 018.png",
+      "sha256": "1c59a239c6643ef069a6cefe6dedf0a11128730047ff5ee68aa43e6912f31c94",
+      "bounds": [
+        150,
+        43,
+        870,
+        643
+      ],
+      "opaquePixels": 235089,
+      "partialPixels": 10596,
+      "restoredInteriorPixels": 141,
+      "opaqueSourcePatches": [
+        {
+          "sourceRect": [
+            735,
+            190,
+            25,
+            25
+          ],
+          "rgbaSha256": "fbb164c027e9d625ee6a574ba3ef8fb914669fb565e57d88e8b6e6c6477c6221"
+        },
+        {
+          "sourceRect": [
+            650,
+            400,
+            25,
+            25
+          ],
+          "rgbaSha256": "9a727ce825a06d8a74e3c4653edc84f540d12bc244305cbe7c6bd91ab06a3541"
+        },
+        {
+          "sourceRect": [
+            430,
+            440,
+            25,
+            25
+          ],
+          "rgbaSha256": "c53c4a68b9f66023661ff350495b1395bb3e8b6a659c423866376e3542a707a3"
+        },
+        {
+          "sourceRect": [
+            781,
+            276,
+            1,
+            1
+          ],
+          "rgbaSha256": "832be914a9e3a588e805af9d88307d090691866b4148ef8f65b8dada87e3d63f"
+        },
+        {
+          "sourceRect": [
+            793,
+            298,
+            1,
+            1
+          ],
+          "rgbaSha256": "fbd71c55ba4961f1bd4975297afe9d153b42ff7bbf495e28c57ea2a2fb3ead02"
+        }
+      ]
+    },
+    {
+      "frame": 17,
+      "original": "tmp_dragon/번개 속성/서있는 장면/서있는 장면 019.png",
+      "sha256": "b40bfc2c5e127a6349693d9f4b8ac6ae79479292f7a2e283e567851d61ec1d0a",
+      "bounds": [
+        151,
+        43,
+        870,
+        643
+      ],
+      "opaquePixels": 234915,
+      "partialPixels": 10637,
+      "restoredInteriorPixels": 109,
+      "opaqueSourcePatches": [
+        {
+          "sourceRect": [
+            735,
+            190,
+            25,
+            25
+          ],
+          "rgbaSha256": "e4182c47e999fec06078537fc7069f9179439c38b8da4e7b264d158e03d7953a"
+        },
+        {
+          "sourceRect": [
+            650,
+            400,
+            25,
+            25
+          ],
+          "rgbaSha256": "85cfd3bbd6340f6147a560285f75b7441cd7090209d41f56ee4dc521c249e5a2"
+        },
+        {
+          "sourceRect": [
+            430,
+            440,
+            25,
+            25
+          ],
+          "rgbaSha256": "fb066550e44712403c87fbdf669c7ed3cf64bcde1f38dbb870f6c4291088c32a"
+        },
+        {
+          "sourceRect": [
+            781,
+            276,
+            1,
+            1
+          ],
+          "rgbaSha256": "7cca9eb17c37c4f756867230d1d89cade8f50bc6b334122248715ba6d9fb386f"
+        },
+        {
+          "sourceRect": [
+            793,
+            298,
+            1,
+            1
+          ],
+          "rgbaSha256": "a531ccb04f93c38b81b72c11b1d788c37acc3e015f34f48c809c4976dd520a9f"
+        }
+      ]
+    },
+    {
+      "frame": 18,
+      "original": "tmp_dragon/번개 속성/서있는 장면/서있는 장면 020.png",
+      "sha256": "5a4a845e0a65bd8b3e84ac893f0acd865610735d8610c76d5163ffdbd4da7d1c",
+      "bounds": [
+        152,
+        42,
+        870,
+        643
+      ],
+      "opaquePixels": 234772,
+      "partialPixels": 10691,
+      "restoredInteriorPixels": 100,
+      "opaqueSourcePatches": [
+        {
+          "sourceRect": [
+            735,
+            190,
+            25,
+            25
+          ],
+          "rgbaSha256": "431c40705fdc1c03c5d6fd4c375488bfb9e70b7980de843f1ee562b982651f88"
+        },
+        {
+          "sourceRect": [
+            650,
+            400,
+            25,
+            25
+          ],
+          "rgbaSha256": "172a4e7b8a5534d4585813f15e1733ed8075f1913ad49df0d32d7daa0885d6a9"
+        },
+        {
+          "sourceRect": [
+            430,
+            440,
+            25,
+            25
+          ],
+          "rgbaSha256": "575cda37071cece35f0c4eeb4e38a10de98c552a2cb90aea8f9d274f77484449"
+        },
+        {
+          "sourceRect": [
+            781,
+            276,
+            1,
+            1
+          ],
+          "rgbaSha256": "7dd02fdffd9c9d99d9303040ec94d5a77a2fcd01ffdfe84acaec2556eec63ff8"
+        },
+        {
+          "sourceRect": [
+            793,
+            298,
+            1,
+            1
+          ],
+          "rgbaSha256": "b8efff07c2b6d7dd2100697534916d48af1a158710d72177c3619584f6bfa7f8"
+        }
+      ]
+    },
+    {
+      "frame": 19,
+      "original": "tmp_dragon/번개 속성/서있는 장면/서있는 장면 021.png",
+      "sha256": "23217e41664bc31f392eab8d9f7a302705fffc91ff8ea43e3713e222a8e82c39",
+      "bounds": [
+        153,
+        42,
+        870,
+        643
+      ],
+      "opaquePixels": 234579,
+      "partialPixels": 10728,
+      "restoredInteriorPixels": 140,
+      "opaqueSourcePatches": [
+        {
+          "sourceRect": [
+            735,
+            190,
+            25,
+            25
+          ],
+          "rgbaSha256": "6cd8c3e1a173ddb0a7f7d8302c5d336df061e67a5bccfbf0977e2bba71765d73"
+        },
+        {
+          "sourceRect": [
+            650,
+            400,
+            25,
+            25
+          ],
+          "rgbaSha256": "0076dae5dccf4bec7214d66ab96dd1239aa9c9106139e40570702f761aaf1ebe"
+        },
+        {
+          "sourceRect": [
+            430,
+            440,
+            25,
+            25
+          ],
+          "rgbaSha256": "ad46d159c460ee6e017a00b121304c7b805cce6f9d60da55f6365780a4c3ea27"
+        },
+        {
+          "sourceRect": [
+            781,
+            276,
+            1,
+            1
+          ],
+          "rgbaSha256": "1cd1b63743462c628a4ab3ad91489b20ada5c32b0f94fe4bf59dcff692455a14"
+        },
+        {
+          "sourceRect": [
+            793,
+            298,
+            1,
+            1
+          ],
+          "rgbaSha256": "bc6ca35ad7d9c4cf0cd30eace0623c099e74f99b270e2b38b3fb296e7c35c71f"
+        }
+      ]
+    },
+    {
+      "frame": 20,
+      "original": "tmp_dragon/번개 속성/서있는 장면/서있는 장면 022.png",
+      "sha256": "dd39d9bc0b6913b152b59e91de12ce28fcd8d2c8743abfd43f995325928730ad",
+      "bounds": [
+        155,
+        42,
+        870,
+        643
+      ],
+      "opaquePixels": 234471,
+      "partialPixels": 10733,
+      "restoredInteriorPixels": 147,
+      "opaqueSourcePatches": [
+        {
+          "sourceRect": [
+            735,
+            190,
+            25,
+            25
+          ],
+          "rgbaSha256": "5fcdb60883fb0a64b0fed8c94214bea40eac160fedc67588c9d36208f9d90646"
+        },
+        {
+          "sourceRect": [
+            650,
+            400,
+            25,
+            25
+          ],
+          "rgbaSha256": "ef930e7c4d509f69ccdd44ec0736cd5541cfc06ef9962b8f5d70aa229b0deaac"
+        },
+        {
+          "sourceRect": [
+            430,
+            440,
+            25,
+            25
+          ],
+          "rgbaSha256": "0a173aa8b83ba35d690ae0ef2d1641a92cc8b719ba9f0c1bfbf0480aa7c5eaba"
+        },
+        {
+          "sourceRect": [
+            781,
+            276,
+            1,
+            1
+          ],
+          "rgbaSha256": "03a109eed8983b6b075eac1e2e1e85fdd435b128587bba2f912ce1bbb8418293"
+        },
+        {
+          "sourceRect": [
+            793,
+            298,
+            1,
+            1
+          ],
+          "rgbaSha256": "4f47f324b58766456c46617b8a5c126f48e853d364bc7af8a6dcc0a2f91c3c28"
+        }
+      ]
+    },
+    {
+      "frame": 21,
+      "original": "tmp_dragon/번개 속성/서있는 장면/서있는 장면 023.png",
+      "sha256": "c835277ca9d367b196c8032cce8e8fd746fa28ded6a243f36e2dca367ada3325",
+      "bounds": [
+        157,
+        41,
+        870,
+        643
+      ],
+      "opaquePixels": 234211,
+      "partialPixels": 10621,
+      "restoredInteriorPixels": 147,
+      "opaqueSourcePatches": [
+        {
+          "sourceRect": [
+            735,
+            190,
+            25,
+            25
+          ],
+          "rgbaSha256": "e6e04cc82f47c2b6a410bcf6040796837eeb5c7256265bb1a66f6cdd54631d6e"
+        },
+        {
+          "sourceRect": [
+            650,
+            400,
+            25,
+            25
+          ],
+          "rgbaSha256": "cb95e95535a8a6b08563a17ae1f81979fa766bbe337487e0428e27ebd1baee24"
+        },
+        {
+          "sourceRect": [
+            430,
+            440,
+            25,
+            25
+          ],
+          "rgbaSha256": "5e1607d6d0c851e4d0a382f82a5d11897101ba5889a4bcbcfbe4fe010c0519c5"
+        },
+        {
+          "sourceRect": [
+            781,
+            276,
+            1,
+            1
+          ],
+          "rgbaSha256": "542c4fee26c0a5f06e22df183cca838853c648f01c720e96023fea048e7d68b9"
+        },
+        {
+          "sourceRect": [
+            793,
+            298,
+            1,
+            1
+          ],
+          "rgbaSha256": "8ab738a1fb33839a606a28907d73ef214a30fbceb4b9638f7933f0139564449f"
+        }
+      ]
+    },
+    {
+      "frame": 22,
+      "original": "tmp_dragon/번개 속성/서있는 장면/서있는 장면 024.png",
+      "sha256": "e56a8966a9097fe5a4e0f7e70837bbf499005a0ae3f62b9bd4ffcfaf9736eec2",
+      "bounds": [
+        158,
+        41,
+        870,
+        643
+      ],
+      "opaquePixels": 234030,
+      "partialPixels": 10648,
+      "restoredInteriorPixels": 161,
+      "opaqueSourcePatches": [
+        {
+          "sourceRect": [
+            735,
+            190,
+            25,
+            25
+          ],
+          "rgbaSha256": "605757918df931c5263dcfa9117c602ad7eaa621b603dfffc81bf6b13fb8a69e"
+        },
+        {
+          "sourceRect": [
+            650,
+            400,
+            25,
+            25
+          ],
+          "rgbaSha256": "bd856bec4384980909e91e6516aebc5622a1302dbba96d712f95c23f6984809b"
+        },
+        {
+          "sourceRect": [
+            430,
+            440,
+            25,
+            25
+          ],
+          "rgbaSha256": "b6767061022052c05237f73732a2840c9416d7a15e0ff18ade22933b5f124b7f"
+        },
+        {
+          "sourceRect": [
+            781,
+            276,
+            1,
+            1
+          ],
+          "rgbaSha256": "c9b4bcf7752a8e515bdb38b09dfd204dc12c2518482474a14a7b0bbc52cb2dfa"
+        },
+        {
+          "sourceRect": [
+            793,
+            298,
+            1,
+            1
+          ],
+          "rgbaSha256": "e23263f505c67b2e6556bc643cec1d6211a3cc19e078d0ed256d5589684936af"
+        }
+      ]
+    },
+    {
+      "frame": 23,
+      "original": "tmp_dragon/번개 속성/서있는 장면/서있는 장면 025.png",
+      "sha256": "6dc1029c3cc56f67b4454c6e3a92a5565455e4fdb9237824a9d16f594bc33bdb",
+      "bounds": [
+        159,
+        41,
+        870,
+        643
+      ],
+      "opaquePixels": 233888,
+      "partialPixels": 10665,
+      "restoredInteriorPixels": 152,
+      "opaqueSourcePatches": [
+        {
+          "sourceRect": [
+            735,
+            190,
+            25,
+            25
+          ],
+          "rgbaSha256": "fbeacbc7f1b6726117ba572e9f2ce03ef6842dee9c9e32ec6762db558de7b628"
+        },
+        {
+          "sourceRect": [
+            650,
+            400,
+            25,
+            25
+          ],
+          "rgbaSha256": "6895a39626f78c36ca0bbb4235e210c795be8701007d6d0e800b68cffd81e660"
+        },
+        {
+          "sourceRect": [
+            430,
+            440,
+            25,
+            25
+          ],
+          "rgbaSha256": "17428af17b2e4e0478a2580cf590994133a5a7b09fd49c9dc45b50fc9ce5fe14"
+        },
+        {
+          "sourceRect": [
+            781,
+            276,
+            1,
+            1
+          ],
+          "rgbaSha256": "542c4fee26c0a5f06e22df183cca838853c648f01c720e96023fea048e7d68b9"
+        },
+        {
+          "sourceRect": [
+            793,
+            298,
+            1,
+            1
+          ],
+          "rgbaSha256": "d517fc1e614cf8be416028cfe2cd1c776480735734c7e95f9df0b7191f750e7e"
+        }
+      ]
+    },
+    {
+      "frame": 24,
+      "original": "tmp_dragon/번개 속성/서있는 장면/서있는 장면 026.png",
+      "sha256": "619cbb26115557772c0410280fda7c91fecb49ebd896fed2e03b9bee4159e727",
+      "bounds": [
+        160,
+        41,
+        870,
+        643
+      ],
+      "opaquePixels": 233769,
+      "partialPixels": 10662,
+      "restoredInteriorPixels": 133,
+      "opaqueSourcePatches": [
+        {
+          "sourceRect": [
+            735,
+            190,
+            25,
+            25
+          ],
+          "rgbaSha256": "31034251120151b93407b321c1a4731ad10b143b57630a04399f1472534b59e1"
+        },
+        {
+          "sourceRect": [
+            650,
+            400,
+            25,
+            25
+          ],
+          "rgbaSha256": "f2bb497298dbb889cfda1a442f70fdb4712549dde09968eb9de5a05626ce425a"
+        },
+        {
+          "sourceRect": [
+            430,
+            440,
+            25,
+            25
+          ],
+          "rgbaSha256": "3b7247c2ed2aae61316db65907b8e56fdb08c03ec9299f4574ac0cf44a165745"
+        },
+        {
+          "sourceRect": [
+            781,
+            276,
+            1,
+            1
+          ],
+          "rgbaSha256": "e276a9fc8c6a782ddb6192145463ffb1ebee807faf6dd59cd65630a68e36b509"
+        },
+        {
+          "sourceRect": [
+            793,
+            298,
+            1,
+            1
+          ],
+          "rgbaSha256": "8b95b01e5bcde281b57fa6e8536f9512970de49a6041d13959fb8fe7f3828817"
+        }
+      ]
+    },
+    {
+      "frame": 25,
+      "original": "tmp_dragon/번개 속성/서있는 장면/서있는 장면 027.png",
+      "sha256": "b05017f8ffe99aabb4501cf150cc6bcdbd769b0e3d73461e16c49c366eb364d2",
+      "bounds": [
+        160,
+        42,
+        870,
+        643
+      ],
+      "opaquePixels": 233787,
+      "partialPixels": 10620,
+      "restoredInteriorPixels": 130,
+      "opaqueSourcePatches": [
+        {
+          "sourceRect": [
+            735,
+            190,
+            25,
+            25
+          ],
+          "rgbaSha256": "0ed7ddeaa71a4fe833b5b8b1887e9db7861ef2d8efb984737291f3e575be359e"
+        },
+        {
+          "sourceRect": [
+            650,
+            400,
+            25,
+            25
+          ],
+          "rgbaSha256": "b70a96ebfac7d26db0c29328ad69285bcd027aa5a3065634c314d0b20c53f6b9"
+        },
+        {
+          "sourceRect": [
+            430,
+            440,
+            25,
+            25
+          ],
+          "rgbaSha256": "38e21314bc63e82c4b433b7dcbe0a545e8a7d7b6b7beb30f0b395e851de5cf2b"
+        },
+        {
+          "sourceRect": [
+            781,
+            276,
+            1,
+            1
+          ],
+          "rgbaSha256": "bd3de5cfbdb64cf5e7530732efaa08cb1b135ecc2dd05ac5c8c4bd19ac73594a"
+        },
+        {
+          "sourceRect": [
+            793,
+            298,
+            1,
+            1
+          ],
+          "rgbaSha256": "95d162c42be7ac1a7c889f97a2373a07fa030e4899b253f56b07a2081d175bbb"
+        }
+      ]
+    },
+    {
+      "frame": 26,
+      "original": "tmp_dragon/번개 속성/서있는 장면/서있는 장면 028.png",
+      "sha256": "5bce0922564eda6ef6ebb89a924ce97c7b5ccf3a2c3f349afb80c934d2f448ec",
+      "bounds": [
+        158,
+        43,
+        870,
+        643
+      ],
+      "opaquePixels": 234138,
+      "partialPixels": 10640,
+      "restoredInteriorPixels": 117,
+      "opaqueSourcePatches": [
+        {
+          "sourceRect": [
+            735,
+            190,
+            25,
+            25
+          ],
+          "rgbaSha256": "6cf5a3c5542caf511438cf7916bca2b50567fedc57c9718f59800577b89d4ec3"
+        },
+        {
+          "sourceRect": [
+            650,
+            400,
+            25,
+            25
+          ],
+          "rgbaSha256": "ee26360000b4b2fdfaaaafeab2a5ac1074992b629f22e6c4ee1ab53889d9f087"
+        },
+        {
+          "sourceRect": [
+            430,
+            440,
+            25,
+            25
+          ],
+          "rgbaSha256": "3bbf9cba88f45e3e489b8ecd3fc1de1894be0a981df44e37684b40d94e9c61ad"
+        },
+        {
+          "sourceRect": [
+            781,
+            276,
+            1,
+            1
+          ],
+          "rgbaSha256": "02b99e41104f38cf1ae493d1605f22fb7a1dfc487cf190d23d084476a841b69b"
+        },
+        {
+          "sourceRect": [
+            793,
+            298,
+            1,
+            1
+          ],
+          "rgbaSha256": "11238f1a69ec45880606c89f47addda73059bda2f9b2f5625ac733ea808a6913"
+        }
+      ]
+    },
+    {
+      "frame": 27,
+      "original": "tmp_dragon/번개 속성/서있는 장면/서있는 장면 029.png",
+      "sha256": "b43299d643180c29ed164d3c9525986072cab32a52972d4084c2a944798fd87a",
+      "bounds": [
+        157,
+        43,
+        870,
+        643
+      ],
+      "opaquePixels": 234352,
+      "partialPixels": 10683,
+      "restoredInteriorPixels": 121,
+      "opaqueSourcePatches": [
+        {
+          "sourceRect": [
+            735,
+            190,
+            25,
+            25
+          ],
+          "rgbaSha256": "f8a3e100c0c7d281957e67c282523079ad28f44cc14db9c3555bec519672dd95"
+        },
+        {
+          "sourceRect": [
+            650,
+            400,
+            25,
+            25
+          ],
+          "rgbaSha256": "f23b047d8adb05d7e717872ae37bd1ab08503637552cdb081eccd6da53bc9153"
+        },
+        {
+          "sourceRect": [
+            430,
+            440,
+            25,
+            25
+          ],
+          "rgbaSha256": "271211e1f380d9e9e3fcd7b1b6e747913d37f6a21d1b83418b18b2ba3b28ccd7"
+        },
+        {
+          "sourceRect": [
+            781,
+            276,
+            1,
+            1
+          ],
+          "rgbaSha256": "a7eceb6a07bada0009ac8e3b35962a9adc9c0cdcf34323513cd37ef968d3865a"
+        },
+        {
+          "sourceRect": [
+            793,
+            298,
+            1,
+            1
+          ],
+          "rgbaSha256": "3551817db4e79fb29ecbe64770d0a8a23e2dccc27eb8a8612f82f4dff393498d"
+        }
+      ]
+    },
+    {
+      "frame": 28,
+      "original": "tmp_dragon/번개 속성/서있는 장면/서있는 장면 030.png",
+      "sha256": "5c6fa732c33fe91766f0df20ac28a8a034424c67e195ad1630aa2fafb9762ca5",
+      "bounds": [
+        155,
+        48,
+        870,
+        643
+      ],
+      "opaquePixels": 234325,
+      "partialPixels": 10606,
+      "restoredInteriorPixels": 146,
+      "opaqueSourcePatches": [
+        {
+          "sourceRect": [
+            735,
+            190,
+            25,
+            25
+          ],
+          "rgbaSha256": "b01522f10edd0afde4896f8eb021ed88712cf39c55846fca3c69d807054e3af7"
+        },
+        {
+          "sourceRect": [
+            650,
+            400,
+            25,
+            25
+          ],
+          "rgbaSha256": "86be7688347d1f9668220cece3890a70ad73861372e580ee6fd681bfb86b72f7"
+        },
+        {
+          "sourceRect": [
+            430,
+            440,
+            25,
+            25
+          ],
+          "rgbaSha256": "51c5709a0f806a15fb756bc7aa26db5cd17908004da92b729eb970ae57d9182d"
+        },
+        {
+          "sourceRect": [
+            781,
+            276,
+            1,
+            1
+          ],
+          "rgbaSha256": "7af7165a350cdcd6f9d5c006a4539bcbb95470f59761a9f1a032b7ec1f64e47e"
+        },
+        {
+          "sourceRect": [
+            793,
+            298,
+            1,
+            1
+          ],
+          "rgbaSha256": "5275c47d537f0f5de754f522892ff29629af77940314ad6e54417a5513464c43"
+        }
+      ]
+    },
+    {
+      "frame": 29,
+      "original": "tmp_dragon/번개 속성/서있는 장면/서있는 장면 031.png",
+      "sha256": "bb0b0766699203206bd5a7898ee2023b7080c05d67a6f020e4fbbf9018629714",
+      "bounds": [
+        156,
+        53,
+        870,
+        644
+      ],
+      "opaquePixels": 234151,
+      "partialPixels": 10527,
+      "restoredInteriorPixels": 158,
+      "opaqueSourcePatches": [
+        {
+          "sourceRect": [
+            735,
+            190,
+            25,
+            25
+          ],
+          "rgbaSha256": "4160a7cd388bad033917e265b23fc4f47f6d20c81d40b15a93f90b26a0759dd8"
+        },
+        {
+          "sourceRect": [
+            650,
+            400,
+            25,
+            25
+          ],
+          "rgbaSha256": "abf3a0dd8f90a5983981e313544d91334c33c1ae0dbc4c06d0cc5503c5697ee5"
+        },
+        {
+          "sourceRect": [
+            430,
+            440,
+            25,
+            25
+          ],
+          "rgbaSha256": "b98cbf33903572eaed406b29d3eb3bdc95ed01ffb1a61842b73d86822e5f91df"
+        },
+        {
+          "sourceRect": [
+            781,
+            276,
+            1,
+            1
+          ],
+          "rgbaSha256": "151a685cec60c369342d797311945011df4321d56df3ca8ebd8a1b7e73360778"
+        },
+        {
+          "sourceRect": [
+            793,
+            298,
+            1,
+            1
+          ],
+          "rgbaSha256": "08ec5e1bea14697a240661e6a632660ff33af4c1c585891d0b1b587fc369ab27"
+        }
+      ]
+    }
+  ]
+}

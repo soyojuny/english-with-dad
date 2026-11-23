@@ -18,6 +18,13 @@ const shell = [
   "/assets/dragons/props/ancient-dragon-relic.webp",
   "/assets/dragons/props/lava-crystal.webp",
   "/assets/dragons/adult-fire.webp",
+  "/assets/dragons/adult-thunder/stand.webp",
+  ...[1, 4, 7, 10, 13, 16, 19, 22, 25, 27, 30, 33, 36, 39, 41, 43, 45, 47].map(frame => `/assets/dragons/adult-thunder/move/${String(frame).padStart(3, "0")}.webp`),
+  ...[1, 4, ...Array.from({ length: 22 }, (_, i) => i + 6), 28, 30, 32, 33, 35, 37, 39, 41, 43, 44].map(frame => `/assets/dragons/adult-thunder/flight/${String(frame).padStart(3, "0")}.webp`),
+  ...Array.from({ length: 83 }, (_, frame) => `/assets/dragons/adult-thunder/breath/${String(frame + 1).padStart(3, "0")}.webp`),
+  "/assets/dragons/adult-fire/standing.webp",
+  ...Array.from({ length: 42 }, (_, frame) => `/assets/dragons/adult-fire/flight/${String(frame + 1).padStart(3, "0")}.webp`),
+  ...Array.from({ length: 76 }, (_, frame) => `/assets/dragons/adult-fire/breath/${String(frame + 1).padStart(3, "0")}.webp`),
   "/assets/dragons/baby/neutral.webp",
   "/assets/dragons/baby/flight-takeoff.webp",
   "/assets/dragons/baby/flight-move.webp",
@@ -61,7 +68,7 @@ const shell = [
   "/assets/covers/monthly-filled.jpg"
 ];
 
-function worker({ entries = [], keys = ['ewd-reading-v32'], failure, installFailure, openFailure } = {}) {
+function worker({ entries = [], keys = ['ewd-reading-v40'], failure, installFailure, openFailure } = {}) {
   const listeners = new Map();
   const cached = new Map(entries);
   const calls = { deleted: [], network: [], matches: [], added: [], opened: [], skipped: 0, claimed: 0 };
@@ -112,7 +119,7 @@ test('P01-N01: install은 현재 app shell 전체를 준비하고 새 worker를 
   await sw.dispatch('install');
   const response = await sw.dispatch('fetch', get('/assets/app-icon.svg'));
   // Then
-  assert.deepEqual(sw.calls.opened, ['ewd-reading-v32']);
+  assert.deepEqual(sw.calls.opened, ['ewd-reading-v40']);
   assert.deepEqual(sw.calls.added, shell);
   assert.equal(sw.calls.skipped, 1);
   assert.equal(response, 'shell:/assets/app-icon.svg');
@@ -121,7 +128,7 @@ test('P01-N01: install은 현재 app shell 전체를 준비하고 새 worker를 
 
 test('P01-E01: activate는 이전 cache만 삭제하고 client를 인계한다', async () => {
   // Given
-  const sw = worker({ keys: ['ewd-reading-v0', 'ewd-reading-v4', 'ewd-reading-v5', 'ewd-reading-v6', 'ewd-reading-v32', 'ewd-reading-older'] });
+  const sw = worker({ keys: ['ewd-reading-v0', 'ewd-reading-v4', 'ewd-reading-v5', 'ewd-reading-v6', 'ewd-reading-v40', 'ewd-reading-older'] });
   // When
   await sw.dispatch('activate');
   // Then

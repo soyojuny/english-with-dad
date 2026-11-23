@@ -1,5 +1,93 @@
 import { test, expect } from '../support/next-fixture.mjs';
 
+test('번개 성체 브레스 83장은 worker에 캐시되고 첫·최대·마지막 자세를 오프라인에 제공한다', async ({ context, page, nextApp }) => {
+  // Given
+  await openApp(context, page, nextApp);
+  await controlled(page);
+  // When
+  const cached = await page.evaluate(async () => {
+    const statuses = [];
+    for (let frame = 1; frame <= 83; frame++) {
+      const path = `/assets/dragons/adult-thunder/breath/${String(frame).padStart(3, '0')}.webp`;
+      statuses.push((await caches.match(path))?.status);
+    }
+    return statuses;
+  });
+  await context.setOffline(true);
+  const offline = await page.evaluate(async () => {
+    const frames = [];
+    for (const id of ['001', '060', '083']) {
+      const response = await fetch(`/assets/dragons/adult-thunder/breath/${id}.webp`);
+      const image = await createImageBitmap(await response.blob());
+      const canvas = document.createElement('canvas'); canvas.width = 1204; canvas.height = 679;
+      const drawing = canvas.getContext('2d'); drawing.drawImage(image, 0, 0);
+      frames.push({ status: response.status, size: [image.width, image.height],
+        chest: drawing.getImageData(550, 420, 1, 1).data[3], corner: drawing.getImageData(0, 0, 1, 1).data[3] });
+      image.close();
+    }
+    return frames;
+  });
+  // Then
+  expect(cached).toEqual(Array(83).fill(200));
+  expect(offline).toEqual(Array(3).fill({ status: 200, size: [1204, 679], chest: 255, corner: 0 }));
+});
+
+test('번개 성체 서기 시트는 실제 Next worker가 캐시하고 오프라인에도 제공한다', async ({ context, page, nextApp }) => {
+  // Given
+  await openApp(context, page, nextApp);
+  await controlled(page);
+  const path = '/assets/dragons/adult-thunder/stand.webp';
+  // When
+  const cached = await page.evaluate(async path => {
+    const response = await caches.match(path);
+    return { status: response?.status, bytes: response ? (await response.arrayBuffer()).byteLength : 0 };
+  }, path);
+  await context.setOffline(true);
+  const offline = await page.evaluate(async path => {
+    const response = await fetch(path);
+    const blob = await response.blob();
+    const image = await createImageBitmap(blob);
+    const canvas = document.createElement('canvas');
+    canvas.width = image.width; canvas.height = image.height;
+    const drawing = canvas.getContext('2d');
+    drawing.drawImage(image, 0, 0);
+    const chestAlpha = [];
+    for (let frame = 0; frame < 30; frame++) for (const [sx, sy] of [[781, 276], [793, 298]]) {
+      const x = frame % 5 * 762 + sx - 149 + 20;
+      const y = Math.floor(frame / 5) * 644 + sy - 41 + 20;
+      chestAlpha.push(drawing.getImageData(x, y, 1, 1).data[3]);
+    }
+    image.close();
+    return { status: response.status, bytes: blob.size, chestAlpha };
+  }, path);
+  // Then
+  expect(cached.status).toBe(200);
+  expect(cached.bytes).toBeGreaterThan(0);
+  expect(offline).toMatchObject(cached);
+  expect(offline.chestAlpha).toEqual(Array(60).fill(255));
+});
+
+test('불 성체 서기 시트는 실제 Next worker가 캐시하고 오프라인에도 제공한다', async ({ context, page, nextApp }) => {
+  // Given
+  await openApp(context, page, nextApp);
+  await controlled(page);
+  const path = '/assets/dragons/adult-fire/standing.webp';
+  // When
+  const cached = await page.evaluate(async path => {
+    const response = await caches.match(path);
+    return { status: response?.status, bytes: response ? (await response.arrayBuffer()).byteLength : 0 };
+  }, path);
+  await context.setOffline(true);
+  const offline = await page.evaluate(async path => {
+    const response = await fetch(path);
+    return { status: response.status, bytes: (await response.arrayBuffer()).byteLength };
+  }, path);
+  // Then
+  expect(cached.status).toBe(200);
+  expect(cached.bytes).toBeGreaterThan(0);
+  expect(offline).toEqual(cached);
+});
+
 async function openApp(context, page, nextApp) {
   await context.addCookies([nextApp.auth.sessionCookie(nextApp.origin)]);
   await page.goto(nextApp.origin);
@@ -50,7 +138,7 @@ test('P01-B02: 앱 등록 worker가 shell 자산을 준비하고 온라인 navig
   // When
   const state = await page.evaluate(async () => {
     const registration = await navigator.serviceWorker.getRegistration();
-    const cache = await caches.open('ewd-reading-v30');
+    const cache = await caches.open('ewd-reading-v40');
     return { script: registration.active.scriptURL, scope: registration.scope,
       paths: (await cache.keys()).map(request => new URL(request.url).pathname).sort() };
   });
@@ -71,6 +159,17 @@ test('P01-B02: 앱 등록 worker가 shell 자산을 준비하고 온라인 navig
     '/assets/dragons/props/ancient-dragon-relic.webp',
     '/assets/dragons/props/lava-crystal.webp',
     '/assets/dragons/adult-fire.webp',
+    '/assets/dragons/adult-fire/standing.webp',
+    ...Array.from({ length: 76 }, (_, frame) => `/assets/dragons/adult-fire/breath/${String(frame + 1).padStart(3, '0')}.webp`),
+    '/assets/dragons/adult-thunder/stand.webp',
+    ...[1, 4, ...Array.from({ length: 22 }, (_, i) => i + 6), 28, 30, 32, 33, 35, 37, 39, 41, 43, 44].map(frame => `/assets/dragons/adult-thunder/flight/${String(frame).padStart(3, '0')}.webp`),
+    ...[1, 4, 7, 10, 13, 16, 19, 22, 25, 27, 30, 33, 36, 39, 41, 43, 45, 47].map(frame => `/assets/dragons/adult-thunder/move/${String(frame).padStart(3, '0')}.webp`),
+    ...Array.from({ length: 42 }, (_, frame) => `/assets/dragons/adult-fire/flight/${String(frame + 1).padStart(3, '0')}.webp`),
+    ...Array.from({ length: 83 }, (_, frame) => `/assets/dragons/adult-thunder/breath/${String(frame + 1).padStart(3, '0')}.webp`),
+    '/assets/dragons/baby/fire-eat.webp',
+    '/assets/dragons/baby/thunder-eat.webp',
+    '/assets/dragons/food/basic.webp',
+    '/assets/dragons/food/magic.webp',
     '/assets/dragons/baby/neutral.webp',
     '/assets/dragons/baby/flight-takeoff.webp',
     '/assets/dragons/baby/flight-move.webp',
@@ -124,6 +223,10 @@ test('P01-B03: offline navigation은 cached root 문서를 반환하고 캐시 i
     const response = await fetch(`/assets/dragons/baby/${name}.webp`);
     return { status: response.status, type: response.headers.get('content-type'), bytes: (await response.arrayBuffer()).byteLength };
   })));
+  const thunderFlightAssets = await page.evaluate(async () => Promise.all([1, 4, 7, 10, 13, 16, 19, 22, 25, 27, 30, 33, 36, 39, 41, 43, 45, 47].map(async frame => {
+    const response = await fetch(`/assets/dragons/adult-thunder/move/${String(frame).padStart(3, '0')}.webp`);
+    return { status: response.status, type: response.headers.get('content-type'), bytes: (await response.arrayBuffer()).byteLength };
+  })));
   // Then
   expect(response.fromServiceWorker()).toBe(true);
   expect(response.status()).toBe(200);
@@ -132,7 +235,7 @@ test('P01-B03: offline navigation은 cached root 문서를 반환하고 캐시 i
   expect(html).not.toContain('인증 링크를 다시 확인해 주세요');
   expect(icon.status).toBe(200);
   expect(icon.text).toContain('<svg');
-  for (const asset of motionAssets) {
+  for (const asset of [...motionAssets, ...thunderFlightAssets]) {
     expect(asset.status).toBe(200);
     expect(asset.type).toContain('image/webp');
     expect(asset.bytes).toBeGreaterThan(0);

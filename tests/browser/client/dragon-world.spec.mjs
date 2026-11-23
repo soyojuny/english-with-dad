@@ -1,5 +1,47 @@
 import { test, expect } from '../support/client-fixture.mjs';
 
+for (const width of [390, 1280]) {
+  test(`번개 성체 서기 ${width}px: 30자세·반복 연결·장면 경계·움직임 줄이기`, async ({ childCompletion: f }) => {
+    // Given
+    const { page } = f;
+    await page.setViewportSize({ width, height: 950 });
+    await dragonFixture(page, { dragons: [{ id: 'dragon-1', egg: 0, days: 18, selectedDate: '2026-10-01', element: 'thunder', decor: decor(), skills: [], version: 0 }] });
+    await openChild(page);
+    await page.getByRole('button', { name: '드래곤', exact: true }).click();
+    const sprite = page.getByRole('img', { name: '번개 성체 드래곤' });
+    await expect(sprite).toBeVisible();
+    // When: sample every displayed frame and the first frame of the next loop.
+    const animation = await sprite.evaluate(node => {
+      const animation = node.getAnimations()[0];
+      animation.pause();
+      const positions = [];
+      for (let frame = 0; frame <= 30; frame++) {
+        animation.currentTime = frame * 100 + 20;
+        positions.push(getComputedStyle(node).backgroundPosition.split(' ').map(parseFloat));
+      }
+      const style = getComputedStyle(node);
+      return { positions, duration: animation.effect.getTiming().duration, image: style.backgroundImage, size: style.backgroundSize };
+    });
+    // Then
+    expect(animation.duration).toBe(3000);
+    expect(animation.image).toContain('/assets/dragons/adult-thunder/stand.webp');
+    expect(animation.size).toBe('500% 600%');
+    animation.positions.forEach((position, index) => expect(position).toEqual([(index % 30) % 5 * 25, Math.floor((index % 30) / 5) * 20]));
+    const bounds = await sprite.boundingBox();
+    const scene = await page.locator('.dragon-scene').boundingBox();
+    expect(bounds.width / bounds.height).toBeCloseTo(762 / 644, 2);
+    expect(bounds.x).toBeGreaterThanOrEqual(scene.x);
+    expect(bounds.y).toBeGreaterThanOrEqual(scene.y);
+    expect(bounds.x + bounds.width).toBeLessThanOrEqual(scene.x + scene.width);
+    expect(bounds.y + bounds.height).toBeLessThanOrEqual(scene.y + scene.height);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+    // When
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    // Then
+    expect(await sprite.evaluate(node => ({ animation: getComputedStyle(node).animationName, position: getComputedStyle(node).backgroundPosition }))).toEqual({ animation: 'none', position: '0% 0%' });
+  });
+}
+
 function decor() { return { background: { itemId: 'lava-open-foreground', x: 50, y: 50 }, left: { itemId: 'ancient-dragon-relic', x: 82, y: 60 }, right: { itemId: 'lava-crystal', x: 15, y: 82 } }; }
 async function dragonFixture(page, options = {}) {
   const freeItems = [
@@ -754,5 +796,340 @@ for (const width of [390, 1280]) {
     await screen.getByRole('button', { name: '반점 무늬 알', exact: true }).click();
     expect(fixture.state.dragons[0].upgradedSkills).toEqual(['breath']);
     expect(fixture.state.dragons[1]).toMatchObject({ days: 0, skills: [] });
+  });
+}
+
+for (const width of [390, 1280]) {
+  test(`불 성체 서기 ${width}px: 28자세 반복·투명 시트·움직임 줄이기`, async ({ childCompletion: f }) => {
+    // Given
+    const { page } = f;
+    await page.setViewportSize({ width, height: 950 });
+    await dragonFixture(page, { dragons: [{ id: 'dragon-1', egg: 0, days: 18, selectedDate: '2026-10-01', element: 'fire', decor: decor(), skills: [], version: 0 }] });
+    await openChild(page);
+    await page.getByRole('button', { name: '드래곤', exact: true }).click();
+    const sprite = page.locator('.dragon-resident .dragon-adult-standing');
+    await expect(sprite).toBeVisible();
+    // When
+    const animation = await sprite.evaluate(node => {
+      const animation = node.getAnimations()[0];
+      animation.pause();
+      const duration = Number(animation.effect.getTiming().duration);
+      const positions = [];
+      for (const frame of [0, 1, 3, 4, 27, 28]) {
+        animation.currentTime = duration * (frame + .1) / 28;
+        positions.push(getComputedStyle(node).backgroundPosition.split(' ').map(parseFloat));
+      }
+      return { positions, duration, size: getComputedStyle(node).backgroundSize, image: getComputedStyle(node).backgroundImage };
+    });
+    // Then
+    expect(animation.duration).toBeCloseTo(2333.333333, 3);
+    expect(animation.size).toBe('400% 700%');
+    expect(animation.image).toContain('/assets/dragons/adult-fire/standing.webp');
+    const positions = [[0, 0], [100 / 3, 0], [100, 0], [0, 100 / 6], [100, 100], [0, 0]];
+    animation.positions.forEach((actual, index) => actual.forEach((value, axis) => expect(value).toBeCloseTo(positions[index][axis], 3)));
+    const bounds = await sprite.boundingBox();
+    const scene = await page.locator('.dragon-scene').boundingBox();
+    expect(bounds.width / bounds.height).toBeCloseTo(1.25, 2);
+    expect(bounds.x).toBeGreaterThanOrEqual(scene.x);
+    expect(bounds.x + bounds.width).toBeLessThanOrEqual(scene.x + scene.width);
+    expect(bounds.y).toBeGreaterThanOrEqual(scene.y);
+    expect(bounds.y + bounds.height).toBeLessThanOrEqual(scene.y + scene.height);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    const reduced = await sprite.evaluate(node => ({ name: getComputedStyle(node).animationName, position: getComputedStyle(node).backgroundPosition }));
+    expect(reduced).toEqual({ name: 'none', position: '0% 0%' });
+  });
+}
+
+for (const width of [390, 1280]) {
+  test(`번개 성체 브레스 ${width}px: 업그레이드 후 83장 재생·서기 복귀·움직임 줄이기`, async ({ childCompletion: f }) => {
+    // Given
+    const { page } = f;
+    await page.setViewportSize({ width, height: 950 });
+    const fixture = await dragonFixture(page, { totalDays: 18, credits: 1, dragons: [{ id: 'dragon-1', egg: 0, days: 18, selectedDate: '2026-10-01', element: 'thunder', decor: decor(), skills: ['breath'], upgradedSkills: [], version: 0 }] });
+    await openChild(page);
+    await page.getByRole('button', { name: '드래곤', exact: true }).click();
+    await expect(page.getByRole('button', { name: '브레스', exact: true })).toHaveCount(0);
+    // When
+    await page.getByRole('button', { name: '브레스 업그레이드 · 기회 1개' }).click();
+    await page.reload();
+    await page.getByRole('button', { name: '드래곤', exact: true }).click();
+    const idle = page.getByRole('img', { name: '번개 성체 드래곤', exact: true });
+    await idle.evaluate(node => { const animation = node.getAnimations()[0]; animation.pause(); animation.currentTime = 0; });
+    const documentBounds = node => { const b = node.getBoundingClientRect(); return { x: b.x + scrollX, y: b.y + scrollY, width: b.width, height: b.height }; };
+    const idleBounds = await idle.evaluate(documentBounds);
+    const idleArtwork = await idle.evaluate(node => getComputedStyle(node).backgroundImage);
+    await page.getByRole('button', { name: '브레스', exact: true }).click();
+    // Then
+    const image = page.locator('.dragon-adult-thunder-breath img');
+    for (let frame = 1; frame <= 83; frame++) {
+      if (frame === 1) {
+        const entry = page.locator('.dragon-adult-thunder-breath .dragon-adult-standing');
+        await expect(entry).toBeVisible();
+        expect(await entry.evaluate(documentBounds)).toEqual(idleBounds);
+        expect(await entry.evaluate(node => ({ image: getComputedStyle(node).backgroundImage, animation: getComputedStyle(node).animationName }))).toEqual({ image: idleArtwork, animation: 'none' });
+        await expect(image).toHaveCount(0);
+      } else {
+        await expect(image).toHaveAttribute('src', `/assets/dragons/adult-thunder/breath/${String(frame).padStart(3, '0')}.webp`);
+        if (frame === 2) {
+          await expect.poll(() => image.evaluate(el => el.complete && el.naturalWidth === 1204)).toBe(true);
+          const bounds = await image.evaluate(documentBounds);
+          // The native second pose uses the same front-toe anchor as the idle cell.
+          const toe = { x: bounds.x + bounds.width * 640 / 1204, y: bounds.y + bounds.height * 616 / 679 };
+          expect(Math.abs(toe.x - (idleBounds.x + idleBounds.width * 741 / 762))).toBeLessThan(1);
+          expect(Math.abs(toe.y - (idleBounds.y + idleBounds.height * 623 / 644))).toBeLessThan(1);
+        }
+      }
+      await expect(page.getByRole('button', { name: '브레스 중', exact: true })).toBeDisabled();
+      await page.clock.runFor(84);
+    }
+    await expect(image).toHaveCount(0);
+    await expect(page.getByRole('img', { name: '번개 성체 드래곤', exact: true })).toBeVisible();
+    expect(fixture.state.credits).toBe(0);
+    expect(fixture.state.dragons[0].upgradedSkills).toEqual(['breath']);
+    // When
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.getByRole('button', { name: '브레스', exact: true }).click();
+    // Then
+    await expect(image).toHaveAttribute('src', '/assets/dragons/adult-thunder/breath/060.webp');
+    await page.clock.runFor(300);
+    await expect(image).toHaveCount(0);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+  });
+}
+
+for (const width of [390, 1280]) {
+  test(`불 성체 브레스 ${width}px: 업그레이드 조건·76자세·원본 해상도·일회 재생`, async ({ childCompletion: f }) => {
+    // Given
+    const { page } = f;
+    await page.setViewportSize({ width, height: 950 });
+    const fixture = await dragonFixture(page, { totalDays: 18, dragons: [{ id: 'dragon-1', egg: 0, days: 18, selectedDate: '2026-10-01', element: 'fire', decor: decor(), skills: ['breath'], upgradedSkills: [], version: 0 }] });
+    await openChild(page);
+    await page.getByRole('button', { name: '드래곤', exact: true }).click();
+    await expect(page.getByRole('button', { name: '브레스', exact: true })).toHaveCount(0);
+    const credits = fixture.state.credits;
+    // When
+    await page.getByRole('button', { name: '브레스 업그레이드 · 기회 1개' }).click();
+    await page.clock.pauseAt(new Date('2026-10-18T15:01:00Z'));
+    const standingBounds = await page.locator('.dragon-adult-standing').boundingBox();
+    const standingScene = await page.locator('.dragon-scene').boundingBox();
+    await page.getByRole('button', { name: '브레스', exact: true }).click();
+    // Then
+    const image = page.locator('.dragon-adult-fire-breath img');
+    const resident = page.locator('.dragon-resident');
+    const position = await resident.getAttribute('style');
+    for (let frame = 1; frame <= 76; frame++) {
+      await expect(image).toHaveAttribute('src', `/assets/dragons/adult-fire/breath/${String(frame).padStart(3, '0')}.webp`);
+      await expect.poll(() => image.evaluate(node => node.complete && node.naturalWidth === 1204 && node.naturalHeight === 679)).toBe(true);
+      if (frame === 1) {
+        const bounds = await image.boundingBox();
+        const scene = await page.locator('.dragon-scene').boundingBox();
+        // The first grounded forefoot shares the standing cell's native pixel scale and anchor.
+        expect(bounds.width / 1204).toBeCloseTo(standingBounds.width / 800, 4);
+        const standingFoot = { x: standingBounds.x - standingScene.x + standingBounds.width * 616.82 / 800, y: standingBounds.y - standingScene.y + standingBounds.height * 621 / 640 };
+        const breathFoot = { x: bounds.x - scene.x + bounds.width * 624.05 / 1204, y: bounds.y - scene.y + bounds.height * 638 / 679 };
+        expect(Math.hypot(breathFoot.x - standingFoot.x, breathFoot.y - standingFoot.y)).toBeLessThan(.1);
+        const feet = bounds.y + bounds.height * 640 / 679;
+        expect(feet).toBeGreaterThan(scene.y + scene.height * .9);
+        expect(feet).toBeLessThan(scene.y + scene.height * .98);
+      }
+      await expect(page.getByRole('button', { name: '브레스 중' })).toBeDisabled();
+      expect(await resident.getAttribute('style')).toBe(position);
+      await page.clock.runFor(84);
+    }
+    await expect(image).toHaveCount(0);
+    await expect(page.locator('.dragon-adult-standing')).toBeVisible();
+    expect(fixture.state.credits).toBe(credits - 1);
+    expect(fixture.state.dragons[0].upgradedSkills).toEqual(['breath']);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+    // When: reduced motion shows a single peak pose then returns to standing.
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.getByRole('button', { name: '브레스', exact: true }).click();
+    // Then
+    await expect(image).toHaveAttribute('src', '/assets/dragons/adult-fire/breath/040.webp');
+    await page.clock.runFor(300);
+    await expect(image).toHaveCount(0);
+  });
+}
+
+for (const width of [390, 1280]) {
+  test(`번개 성체 날기 ${width}px: 업그레이드·이륙·날갯짓·역순 착지`, async ({ childCompletion: f }) => {
+    // Given
+    const { page } = f;
+    await page.setViewportSize({ width, height: 950 });
+    const fixture = await dragonFixture(page, { totalDays: 18, credits: 1, dragons: [{ id: 'dragon-1', egg: 0, days: 18, selectedDate: '2026-10-01', element: 'thunder', decor: decor(), skills: ['fly', 'breath'], upgradedSkills: ['breath'], version: 0 }] });
+    await openChild(page);
+    await page.getByRole('button', { name: '드래곤', exact: true }).click();
+    await expect(page.getByRole('button', { name: '날기', exact: true })).toHaveCount(0);
+    // When
+    await page.getByRole('button', { name: '날기 업그레이드 · 기회 1개' }).click();
+    await page.reload();
+    await page.getByRole('button', { name: '드래곤', exact: true }).click();
+    await page.getByRole('button', { name: '날기', exact: true }).click();
+    // Then
+    const image = page.locator('.dragon-adult-thunder-flight img');
+    const takeoff = [1, 4, ...Array.from({ length: 22 }, (_, i) => i + 6), 28, 30, 32];
+    const hover = [33, 35, 37, 39, 41, 43, 44, 43, 41, 39, 37, 35];
+    const check = async frame => {
+      const motion = typeof frame === "number" ? "flight" : "move";
+      const number = typeof frame === "number" ? frame : frame.slice(5);
+      await expect(image).toHaveAttribute('src', `/assets/dragons/adult-thunder/${motion}/${String(number).padStart(3, '0')}.webp`);
+      await expect.poll(() => image.evaluate(el => el.complete && el.naturalWidth === 1204 && el.naturalHeight === 679)).toBe(true);
+      await expect(page.getByRole('button', { name: '브레스', exact: true })).toBeDisabled();
+      const bounds = await image.boundingBox();
+      const scene = await page.locator('.dragon-scene').boundingBox();
+      // Check visible artwork bounds, including the highest wing and lowest tail.
+      const visible = motion === "move" ? ({ 1: [136,115,825,582], 4: [138,90,825,580], 7: [132,31,826,588], 10: [125,1,844,599], 13: [123,2,873,610], 16: [133,123,903,609], 19: [142,230,924,589], 22: [141,207,935,572], 25: [134,175,938,564], 27: [126,139,941,572], 30: [120,33,943,583], 33: [121,1,943,584], 36: [128,1,943,577], 39: [144,141,943,573], 41: [152,228,943,566], 43: [153,240,942,553], 45: [147,213,943,567], 47: [137,157,944,561] }[number]) : { 1: [236, 126, 815, 604], 13: [178, 1, 823, 602], 23: [183, 86, 821, 671], 44: [136, 100, 821, 647] }[number];
+      if (visible) {
+        const [sourceLeft, top, sourceRight, bottom] = visible;
+        const mirrored = await image.evaluate(el => getComputedStyle(el.closest('.dragon-resident')).transform.startsWith('matrix(-'));
+        const left = mirrored ? 1204 - sourceRight : sourceLeft;
+        const right = mirrored ? 1204 - sourceLeft : sourceRight;
+        expect(bounds.x + left / 1204 * bounds.width).toBeGreaterThanOrEqual(scene.x);
+        expect(bounds.x + right / 1204 * bounds.width).toBeLessThanOrEqual(scene.x + scene.width);
+        expect(bounds.y + top / 679 * bounds.height).toBeGreaterThanOrEqual(scene.y);
+        expect(bounds.y + bottom / 679 * bounds.height).toBeLessThanOrEqual(scene.y + scene.height);
+      }
+      if (number === 1) {
+        const feet = bounds.y + 604 / 679 * bounds.height;
+        expect(feet).toBeGreaterThan(scene.y + scene.height * .9);
+        expect(feet).toBeLessThan(scene.y + scene.height * .97);
+      }
+      await page.clock.runFor(84);
+    };
+    for (const number of takeoff) await check(number);
+    for (let loop = 0; loop < 3; loop++) for (const number of hover) await check(number);
+    await expect(image).toHaveAttribute('src', /flight\/033.webp$/);
+    // When: horizontal flight starts only after an actual mouse drag.
+    const sceneNode = page.locator('.dragon-scene');
+    await sceneNode.scrollIntoViewIfNeeded();
+    const area = await sceneNode.boundingBox();
+    const resident = page.locator('.dragon-resident');
+    const initialLeft = await resident.evaluate(el => parseFloat(el.style.left));
+    await page.mouse.move(area.x + area.width / 2, area.y + area.height / 2);
+    await page.mouse.down();
+    await page.mouse.move(area.x + area.width / 2 + 44, area.y + area.height / 2);
+    for (const number of hover) await check(number);
+    const transition = [1, 4, 7, 10, 13, 16, 19, 22, 25];
+    for (const number of transition) await check(`move-${number}`);
+    const loop = [27, 30, 33, 36, 39, 41, 43, 45, 47];
+    // Then: three cycles include the final-to-first seam and right scene edge.
+    for (let cycle = 0; cycle < 3; cycle++) for (const number of loop) await check(`move-${number}`);
+    expect(await resident.evaluate(el => parseFloat(el.style.left))).toBeGreaterThan(initialLeft);
+    await expect(resident).toHaveCSS('transform', 'matrix(1, 0, 0, 1, 0, 0)');
+    // When: reverse the same drag; verify mirrored artwork also stays in the scene.
+    await page.mouse.move(area.x + area.width / 2 - 44, area.y + area.height / 2);
+    const right = await resident.evaluate(el => parseFloat(el.style.left));
+    for (let cycle = 0; cycle < 3; cycle++) for (const number of loop) await check(`move-${number}`);
+    expect(await resident.evaluate(el => parseFloat(el.style.left))).toBeLessThan(right);
+    await expect(resident).toHaveCSS('transform', 'matrix(-1, 0, 0, 1, 0, 0)');
+    // When: stop dragging, complete this wingbeat, and reverse into hover.
+    await page.mouse.up();
+    const stopped = await resident.evaluate(el => el.style.left);
+    for (const number of loop) await check(`move-${number}`);
+    for (const number of [...transition].reverse()) await check(`move-${number}`);
+    await expect(image).toHaveAttribute('src', /flight\/033.webp$/);
+    expect(await resident.evaluate(el => el.style.left)).toBe(stopped);
+    // When
+    await page.getByRole('button', { name: '날기', exact: true }).click();
+    // Then
+    for (const number of hover) await check(number);
+    for (const number of [...takeoff].reverse()) await check(number);
+    await expect(image).toHaveCount(0);
+    await expect(page.getByRole('img', { name: '번개 성체 드래곤', exact: true })).toBeVisible();
+    await expect(page.getByRole('button', { name: '브레스', exact: true })).toBeEnabled();
+    expect(fixture.state.credits).toBe(0);
+    expect(fixture.state.dragons[0].upgradedSkills).toEqual(['breath', 'fly']);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+    // When
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.getByRole('button', { name: '날기', exact: true }).click();
+    // Then
+    await expect(image).toHaveAttribute('src', /flight\/033.webp$/);
+    await page.getByRole('button', { name: '날기', exact: true }).click();
+    await expect(image).toHaveCount(0);
+  });
+}
+
+for (const width of [390, 1280]) {
+  test(`불 성체 비행 ${width}px: 대기·드래그 양방향 비행·역순 착륙`, async ({ childCompletion: f }) => {
+    // Given
+    const { page } = f;
+    await page.setViewportSize({ width, height: 950 });
+    await dragonFixture(page, { dragons: [{ id: 'dragon-1', egg: 0, days: 18, selectedDate: '2026-10-01', element: 'fire', decor: decor(), skills: ['fly', 'breath'], upgradedSkills: ['fly', 'breath'], version: 0 }] });
+    await openChild(page);
+    await page.getByRole('button', { name: '드래곤', exact: true }).click();
+    // When
+    await page.getByRole('button', { name: '날기', exact: true }).click();
+    const image = page.locator('.dragon-adult-fire-flight img');
+    const move = [26, 27, 28, 29, 30, 31, 32, 33, 32, 31, 30, 29, 28, 27];
+    const hover = [34, 35, 36, 37, 38, 39, 40, 41, 42];
+    const check = async (number, ms) => {
+      // Then: verify decoded native artwork, including visible wing/tail bounds.
+      await expect(image).toHaveAttribute('src', `/assets/dragons/adult-fire/flight/${String(number).padStart(3, '0')}.webp`);
+      await expect.poll(() => image.evaluate(el => el.complete && el.naturalWidth === 1204 && el.naturalHeight === 679)).toBe(true);
+      const visible = await image.evaluate(el => {
+        const canvas = document.createElement('canvas'); canvas.width = 1204; canvas.height = 679;
+        const ctx = canvas.getContext('2d'); ctx.drawImage(el, 0, 0);
+        const data = ctx.getImageData(0, 0, 1204, 679).data;
+        let left = 1204, top = 679, right = 0, bottom = 0;
+        for (let y = 0; y < 679; y++) for (let x = 0; x < 1204; x++) if (data[(y * 1204 + x) * 4 + 3] > 32) {
+          left = Math.min(left, x); top = Math.min(top, y); right = Math.max(right, x); bottom = Math.max(bottom, y);
+        }
+        return { left, top, right, bottom };
+      });
+      const bounds = await image.boundingBox();
+      const scene = await page.locator('.dragon-scene').boundingBox();
+      const facingLeft = await page.locator('.dragon-resident').evaluate(el => getComputedStyle(el).transform.startsWith('matrix(-1'));
+      const left = facingLeft ? 1204 - visible.right : visible.left;
+      const right = facingLeft ? 1204 - visible.left : visible.right;
+      expect(bounds.x + left / 1204 * bounds.width).toBeGreaterThanOrEqual(scene.x);
+      expect(bounds.x + right / 1204 * bounds.width).toBeLessThanOrEqual(scene.x + scene.width);
+      expect(bounds.y + visible.top / 679 * bounds.height).toBeGreaterThanOrEqual(scene.y);
+      expect(bounds.y + visible.bottom / 679 * bounds.height).toBeLessThanOrEqual(scene.y + scene.height);
+      await expect(page.getByRole('button', { name: '브레스', exact: true })).toBeDisabled();
+      await page.clock.runFor(ms);
+    };
+    for (let number = 1; number <= 25; number++) await check(number, 84);
+    for (const number of hover) await check(number, 160);
+    await expect(image).toHaveAttribute('src', /034.webp$/);
+    const resident = page.locator('.dragon-resident');
+    const scene = await page.locator('.dragon-scene').boundingBox();
+    const origin = { x: scene.x + scene.width * .5, y: scene.y + scene.height * .4 };
+    const initialLeft = await resident.evaluate(el => parseFloat(el.style.left));
+    await page.mouse.move(origin.x, origin.y);
+    await page.mouse.down();
+    await page.mouse.move(origin.x + 60, origin.y);
+    await expect(image).toHaveAttribute('src', /026.webp$/);
+    for (let loop = 0; loop < 3; loop++) for (const number of move) await check(number, 100);
+    expect(await resident.evaluate(el => parseFloat(el.style.left))).toBeGreaterThan(initialLeft);
+    await expect(resident).toHaveCSS('transform', 'matrix(1, 0, 0, 1, 0, 0)');
+    await page.mouse.move(origin.x - 60, origin.y);
+    for (const number of move) await check(number, 100);
+    expect(await resident.evaluate(el => parseFloat(el.style.left))).toBeLessThan(22);
+    await expect(resident).toHaveCSS('transform', 'matrix(-1, 0, 0, 1, 0, 0)');
+    await page.mouse.up();
+    await expect(image).toHaveAttribute('src', /034.webp$/);
+    const stopped = await resident.evaluate(el => el.style.left);
+    for (const number of hover) await check(number, 160);
+    expect(await resident.evaluate(el => el.style.left)).toBe(stopped);
+    await expect(image).toHaveAttribute('src', /034.webp$/);
+    // When
+    await page.getByRole('button', { name: '내려앉기', exact: true }).click();
+    // Then: finish the wing cycle before reversing every takeoff pose.
+    for (const number of hover) await check(number, 160);
+    for (let number = 25; number >= 1; number--) await check(number, 84);
+    await expect(image).toHaveCount(0);
+    await expect(page.getByRole('button', { name: '브레스', exact: true })).toBeEnabled();
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+    // When
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.getByRole('button', { name: '날기', exact: true }).click();
+    await page.clock.runFor(84);
+    // Then
+    await expect(image).toHaveAttribute('src', /025.webp$/);
+    await page.clock.runFor(1);
+    await page.getByRole('button', { name: '내려앉기', exact: true }).click();
+    await expect(image).toHaveCount(0);
   });
 }
