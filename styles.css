@@ -1979,6 +1979,9 @@ label > textarea {
 .dragon-feeding { display: block; position: relative; aspect-ratio: 1; }
 .dragon-feeding.is-finished { position: absolute; inset: 0; }
 .dragon-feeding-art { position: absolute; width: 100%; height: auto; aspect-ratio: 960 / 800; left: 5%; top: 2.6%; overflow: visible; }
+.is-adult-fire .dragon-feeding { aspect-ratio: 5 / 4; }
+.is-adult-thunder .dragon-feeding { aspect-ratio: 762 / 644; }
+.is-adult-fire .dragon-feeding-art, .is-adult-thunder .dragon-feeding-art { left: 0; top: auto; bottom: 0; }
 .dragon-feeding-controls label { display: grid; gap: 4px; min-width: 140px; }
 .dragon-food-options { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
 .dragon-food-options button { min-width: 0; }

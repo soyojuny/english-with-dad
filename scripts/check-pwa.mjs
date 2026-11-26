@@ -37,7 +37,7 @@ for (const icon of manifest.icons ?? []) {
 }
 
 const sw = await readFile(serviceWorkerPath, "utf8");
-if (!sw.includes('const cacheName = "ewd-reading-v40";')) fail("adult dragon flight requires the v40 cache");
+if (!sw.includes('const cacheName = "ewd-reading-v41";')) fail("adult dragon feeding requires the v41 cache");
 const appShellMatch = sw.match(/const appShell = \[([\s\S]*?)\];/);
 if (!appShellMatch) fail("service worker appShell array not found");
 
@@ -207,6 +207,8 @@ const dragonArtwork = [
   "/assets/dragons/baby/thunder-breath.webp",
   "/assets/dragons/baby/fire-eat.webp",
   "/assets/dragons/baby/thunder-eat.webp",
+  "/assets/dragons/adult-fire/feed-eat.webp",
+  "/assets/dragons/adult-thunder/feed-eat.webp",
   "/assets/dragons/food/basic.webp",
   "/assets/dragons/food/magic.webp",
   "/assets/dragons/baby/walk-bde.webp",

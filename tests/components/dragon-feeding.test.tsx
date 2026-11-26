@@ -74,7 +74,7 @@ test("미보유 먹이와 미지원 성장·속성에는 먹기 조작을 제공
   const view = render(<DragonScene dragon={base} decor={decor} catalog={[]} ownedFoods={[]} />);
   // When / Then
   expect(screen.queryByRole("button", { name: "먹이 주기" })).toBeNull();
-  for (const dragon of [{ ...base, days: 0 }, { ...base, days: 18 }, { ...base, element: "ice" as const }, { ...base, element: null }]) {
+  for (const dragon of [{ ...base, days: 0 }, { ...base, element: "ice" as const }, { ...base, element: null }]) {
     view.rerender(<DragonScene dragon={dragon} decor={decor} catalog={[]} ownedFoods={dragonFoods.map(food => food.id)} />);
     expect(screen.queryByRole("button", { name: "먹이 주기" })).toBeNull();
   }

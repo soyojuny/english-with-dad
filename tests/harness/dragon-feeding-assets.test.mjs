@@ -23,14 +23,14 @@ test('불 먹기 혀 날름 자세의 이마 밖 흰 조각이 투명하다', as
   assert.equal(data[(y * info.width + x) * 4 + 3], 0);
 });
 
-for (const name of ['baby/fire-eat', 'baby/thunder-eat', 'food/basic', 'food/magic']) {
+for (const name of ['baby/fire-eat', 'baby/thunder-eat', 'adult-fire/feed-eat', 'adult-thunder/feed-eat', 'food/basic', 'food/magic']) {
   test(`${name} 배포는 추가 축소 없이 원본 크기·알파·보이는 RGB를 보존한다`, async () => {
     // Given
     const png = await sharp(`assets/dragons/source/${name}.png`).ensureAlpha().raw().toBuffer({ resolveWithObject: true });
     // When
     const webp = await sharp(`public/assets/dragons/${name}.webp`).ensureAlpha().raw().toBuffer({ resolveWithObject: true });
     // Then
-    const size = name.startsWith('food/') ? [4608, 3072] : [2880, 2400];
+    const size = name.startsWith('food/') ? [4608, 3072] : name.startsWith('adult-') ? [1536, 1024] : [2880, 2400];
     assert.deepEqual([png.info.width, png.info.height], size);
     assert.deepEqual([webp.info.width, webp.info.height], size);
     let alphaDifferences = 0, visibleRgbDifferences = 0;

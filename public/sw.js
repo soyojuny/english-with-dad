@@ -1,4 +1,4 @@
-const cacheName = "ewd-reading-v40";
+const cacheName = "ewd-reading-v41";
 const appShell = [
   "/",
   "/manifest.webmanifest",
@@ -282,6 +282,8 @@ const appShell = [
   "/assets/dragons/baby/thunder-breath.webp",
   "/assets/dragons/baby/fire-eat.webp",
   "/assets/dragons/baby/thunder-eat.webp",
+  "/assets/dragons/adult-fire/feed-eat.webp",
+  "/assets/dragons/adult-thunder/feed-eat.webp",
   "/assets/dragons/food/basic.webp",
   "/assets/dragons/food/magic.webp",
   "/assets/dragons/baby/walk-bde.webp",

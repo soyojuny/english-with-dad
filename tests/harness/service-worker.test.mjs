@@ -39,6 +39,8 @@ const shell = [
   "/assets/dragons/baby/thunder-breath.webp",
   "/assets/dragons/baby/fire-eat.webp",
   "/assets/dragons/baby/thunder-eat.webp",
+  "/assets/dragons/adult-fire/feed-eat.webp",
+  "/assets/dragons/adult-thunder/feed-eat.webp",
   "/assets/dragons/food/basic.webp",
   "/assets/dragons/food/magic.webp",
   "/assets/dragons/baby/walk-bde.webp",
@@ -68,7 +70,7 @@ const shell = [
   "/assets/covers/monthly-filled.jpg"
 ];
 
-function worker({ entries = [], keys = ['ewd-reading-v40'], failure, installFailure, openFailure } = {}) {
+function worker({ entries = [], keys = ['ewd-reading-v41'], failure, installFailure, openFailure } = {}) {
   const listeners = new Map();
   const cached = new Map(entries);
   const calls = { deleted: [], network: [], matches: [], added: [], opened: [], skipped: 0, claimed: 0 };
@@ -119,7 +121,7 @@ test('P01-N01: install은 현재 app shell 전체를 준비하고 새 worker를 
   await sw.dispatch('install');
   const response = await sw.dispatch('fetch', get('/assets/app-icon.svg'));
   // Then
-  assert.deepEqual(sw.calls.opened, ['ewd-reading-v40']);
+  assert.deepEqual(sw.calls.opened, ['ewd-reading-v41']);
   assert.deepEqual(sw.calls.added, shell);
   assert.equal(sw.calls.skipped, 1);
   assert.equal(response, 'shell:/assets/app-icon.svg');
@@ -128,7 +130,7 @@ test('P01-N01: install은 현재 app shell 전체를 준비하고 새 worker를 
 
 test('P01-E01: activate는 이전 cache만 삭제하고 client를 인계한다', async () => {
   // Given
-  const sw = worker({ keys: ['ewd-reading-v0', 'ewd-reading-v4', 'ewd-reading-v5', 'ewd-reading-v6', 'ewd-reading-v40', 'ewd-reading-older'] });
+  const sw = worker({ keys: ['ewd-reading-v0', 'ewd-reading-v4', 'ewd-reading-v5', 'ewd-reading-v6', 'ewd-reading-v41', 'ewd-reading-older'] });
   // When
   await sw.dispatch('activate');
   // Then

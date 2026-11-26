@@ -76,7 +76,7 @@ for (const element of ['fire', 'thunder']) for (const viewport of [{ width: 390,
     // Given
     const { page } = f;
     await page.setViewportSize(viewport);
-    const fixture = await dragonFixture(page, { dragons: [{ id: 'dragon-1', egg: 0, days: 6, selectedDate: '2026-10-01', element, decor: decor(), skills: ['fly', 'tail-attack', 'breath', 'clone'], version: 0 }] });
+    const fixture = await dragonFixture(page, { dragons: [{ id: 'dragon-1', egg: 0, days: 17, selectedDate: '2026-10-01', element, decor: decor(), skills: ['fly', 'tail-attack', 'breath', 'clone'], version: 0 }] });
     fixture.state.catalog.push(...[
       ['lava-apple', '용암 열매'], ['thunder-grapes', '번개 포도'],
     ].map(([id, name]) => ({ id, name, art: id, kind: 'food', free: false })));
@@ -109,6 +109,79 @@ for (const element of ['fire', 'thunder']) for (const viewport of [{ width: 390,
     const bounds = await screen.locator('.dragon-feeding-art').boundingBox();
     expect(bounds.width).toBeGreaterThan(70);
     expect(bounds.height).toBeGreaterThan(60);
+
+    // When: the same dragon grows up with its existing food and no skill upgrades.
+    fixture.state.dragons[0].days = 18;
+    await page.reload();
+    await page.getByRole('button', { name: '드래곤', exact: true }).click();
+    await screen.getByRole('combobox', { name: '먹이 고르기' }).selectOption('thunder-grapes');
+    await screen.getByRole('button', { name: '먹이 주기' }).click();
+    // Then
+    await expect(screen.getByRole('img', { name: '번개 포도 먹는 성체 드래곤' })).toBeVisible();
+    await expect(screen.getByRole('button', { name: /번개 포도.*받았어요/ })).toBeDisabled();
+    await expect(screen.getByRole('region', { name: '성체 스킬 업그레이드' })).not.toContainText('먹이');
+    expect(fixture.state.credits).toBe(0);
+  });
+}
+
+for (const element of ['fire', 'thunder']) for (const width of [390, 1280]) {
+  test(`성체 먹이 ${element} ${width}px: 세 번 씹기·지상 동작 잠금·서기 복귀`, async ({ childCompletion: f }) => {
+    // Given
+    const { page } = f;
+    await page.setViewportSize({ width, height: 950 });
+    const fixture = await dragonFixture(page, {
+      credits: 0, owned: ['thunder-grapes'],
+      dragons: [{ id: 'dragon-1', egg: 0, days: 18, selectedDate: '2026-10-01', element, decor: decor(), skills: ['fly', 'breath'], upgradedSkills: ['fly', 'breath'], version: 0 }],
+    });
+    await openChild(page);
+    await page.getByRole('button', { name: '드래곤', exact: true }).click();
+    const feed = page.getByRole('button', { name: '먹이 주기' });
+    const fly = page.getByRole('button', { name: '날기', exact: true });
+    const breath = page.getByRole('button', { name: '브레스', exact: true });
+    const eating = page.getByRole('img', { name: '번개 포도 먹는 성체 드래곤' });
+    const habitat = page.locator('.dragon-scene');
+    const standingHabitat = await habitat.boundingBox();
+    const standing = await page.locator('.dragon-idle').boundingBox();
+
+    // When
+    await feed.click();
+
+    // Then
+    await expect(eating).toBeVisible();
+    await expect(fly).toBeDisabled();
+    await expect(breath).toBeDisabled();
+    const artwork = await eating.locator('image').first().getAttribute('href');
+    expect(artwork).toBe(`/assets/dragons/adult-${element}/feed-eat.webp`);
+    expect(await page.evaluate(async url => {
+      const img = new Image();
+      img.src = url;
+      await img.decode();
+      return [img.naturalWidth, img.naturalHeight];
+    }, artwork)).toEqual([1536, 1024]);
+    const resident = await page.locator('.dragon-resident').boundingBox();
+    const scene = await habitat.boundingBox();
+    expect(resident.x - scene.x).toBeCloseTo(standing.x - standingHabitat.x, 1);
+    expect(resident.y - scene.y).toBeCloseTo(standing.y - standingHabitat.y, 1);
+    expect(resident.width).toBeCloseTo(standing.width, 1);
+    expect(resident.height).toBeCloseTo(standing.height, 1);
+    const bowlCorner = await eating.locator('[data-role=bowl]').evaluate(bowl => {
+      const { x, y, width, height, ownerSVGElement } = bowl;
+      // Project the clipped sprite viewport, since getBoundingClientRect includes the source atlas.
+      const point = new DOMPoint(x.baseVal.value + width.baseVal.value, y.baseVal.value + height.baseVal.value);
+      return point.matrixTransform(ownerSVGElement.getScreenCTM()).toJSON();
+    });
+    expect(bowlCorner.x).toBeLessThan(scene.x + scene.width);
+    expect(bowlCorner.y).toBeLessThan(scene.y + scene.height);
+    await page.clock.runFor(1400);
+    await expect(eating.locator('[data-role=food]')).toHaveAttribute('data-state', 'grapeHalf');
+    await page.clock.runFor(4500);
+    await expect(eating).toHaveCount(0);
+    await expect(page.locator('.dragon-idle')).toBeVisible();
+    await expect(page.locator('.dragon-feeding [data-role=bunch]')).toHaveAttribute('data-state', 'grapesAfterOne');
+    expect(fixture.state.credits).toBe(0);
+    await fly.click();
+    await expect(feed).toBeDisabled();
+    await expect(page.locator('.dragon-feeding')).toHaveCount(0);
   });
 }
 

@@ -30,6 +30,7 @@ const images = [
   ["baby/thunder-breath", "baby/thunder-breath", 3280],
   ["baby/fire-eat", "baby/fire-eat", 2880],
   ["baby/thunder-eat", "baby/thunder-eat", 2880],
+  ...["fire", "thunder"].map(element => [`adult-${element}/feed-eat`, `adult-${element}/feed-eat`, 1536]),
   ["food/basic", "food/basic", 4608],
   ["food/magic", "food/magic", 4608],
   ["baby/lightning", "baby/thunder", 1024],

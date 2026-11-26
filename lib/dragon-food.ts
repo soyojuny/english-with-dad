@@ -1,7 +1,7 @@
 import type { Dragon, DragonFoodId, DragonItem } from "./dragon-types";
 
 export function supportsDragonFeeding(dragon: Pick<Dragon, "days" | "element">) {
-  return dragon.days > 0 && dragon.days < 18 && (dragon.element === "fire" || dragon.element === "thunder");
+  return dragon.days > 0 && (dragon.element === "fire" || dragon.element === "thunder");
 }
 export function availableDragonFoods(catalog: DragonItem[]) {
   return dragonFoods.filter(food => catalog.some(item => item.id === food.id && item.art === food.id && item.kind === "food" && !item.free));
@@ -14,24 +14,49 @@ export function feedingDurations(element: "fire" | "thunder") {
   return [500, element === "fire" ? 300 : 220, 420, 220, 180, 220, 180, 220, 180, 260, 300, 900, 600, 500];
 }
 export type FeedingSprite = { key: string; role: "bowl" | "bunch" | "food"; x: number; bottom: number; scale: number };
-export function feedingSprites(food: FoodDefinition, step: number, progress: number, element: "fire" | "thunder"): FeedingSprite[] {
+export function feedingArtwork(element: "fire" | "thunder", adult: boolean) {
+  return adult ? `/assets/dragons/adult-${element}/feed-eat.webp` : `/assets/dragons/baby/${element}-eat.webp`;
+}
+
+// Map the shared eating sequence to the six adult sheet cells.
+export const adultFeedingFrames = [0, 1, 2, 2, 3, 3, 4, 5, 5];
+const adultMouths = {
+  fire: [[906, 431], [892, 543], [915, 393], [907, 328], [900, 264], [891, 286]],
+  thunder: [[857, 488], [873, 587], [887, 384], [881, 334], [870, 278], [869, 318]],
+};
+
+export function feedingSprites(food: FoodDefinition, step: number, progress: number, element: "fire" | "thunder", adult = false): FeedingSprite[] {
   const grape = food.id === "thunder-grapes", meat = food.id === "bone-meat";
   const state = step === 0 ? null : step === 1 ? food.states[0] : step === 2 ? food.states[grape ? 1 : 0] : step < 7 ? food.states[grape ? 2 : 1] : meat ? "bone" : null;
   const base = dragonFoodFrames[food.states[0]].contentRect;
-  const scale = Math.min(100 / base[2], 100 / base[3]);
-  const sprites: FeedingSprite[] = [{ key: step === 0 ? food.bowl : food.bowlAfter, role: "bowl", x: 825, bottom: 777, scale: .23 }];
-  if (grape && step >= 2) sprites.push({ key: step >= 3 ? food.bunchAfterOne! : food.states[0], role: "bunch", x: 675, bottom: 777, scale });
+  const scale = (adult ? 79 : 100) / Math.max(base[2], base[3]);
+  const bowlX = adult ? 950 : 825;
+  const ground = adult ? 787 : 777;
+  const sprites: FeedingSprite[] = [{ key: step === 0 ? food.bowl : food.bowlAfter, role: "bowl", x: bowlX, bottom: ground, scale: adult ? .15 : .23 }];
+  if (grape && step >= 2) sprites.push({ key: step >= 3 ? food.bunchAfterOne! : food.states[0], role: "bunch", x: adult ? 850 : 675, bottom: ground, scale });
   if (!state) return sprites;
   const mouths = element === "fire" ? [[750,350],[750,530],[710,620],[700,320],[705,320],[680,310],[700,290],[720,295],[660,305]] : [[752,345],[755,440],[745,375],[725,353],[705,353],[680,335],[695,270],[715,310],[740,330]];
-  const [mx, my] = mouths[feedingFrames[step]];
+  const frame = feedingFrames[step];
+  const [mx, my] = adult ? adultMouths[element][adultFeedingFrames[frame]] : mouths[frame];
   const item = dragonFoodFrames[state].contentRect;
-  let x = mx + 32, bottom = my + item[3] * scale / 2 + 10;
+  const biteOffset = adult ? 8 : 32;
+  let x = mx + biteOffset, bottom = my + item[3] * scale / 2 + 10;
   if (step === 1) {
     const t = progress * progress * (3 - 2 * progress);
-    x = 825 + (mx + 45 - 825) * t; bottom = 660 + (my + item[3] * scale / 2 + 10 - 660) * t;
+    const bowlTop = adult ? 708 : 660;
+    x = bowlX + (mx + (adult ? biteOffset : 45) - bowlX) * t;
+    bottom = bowlTop + (bottom - bowlTop) * t;
   }
-  if (state === "bone" && step >= 9) { x = 737; bottom = 350 + 418 * (step === 9 ? progress : 1); }
-  if (step >= 3 && step < 7) x = mx + (step % 2 === 1 ? 45 : 72) + Math.sin(progress * Math.PI) * 8;
+  if (state === "bone" && step >= 9) {
+    const dropStart = adult ? adultMouths[element][3][1] : 350;
+    const dropEnd = adult ? ground - 9 : 768;
+    x = adult ? 920 : 737;
+    bottom = dropStart + (dropEnd - dropStart) * (step === 9 ? progress : 1);
+  }
+  if (step >= 3 && step < 7) {
+    const chewOffset = step % 2 === 1 ? 45 : 72;
+    x = mx + (adult ? chewOffset / 4 : chewOffset) + Math.sin(progress * Math.PI) * 8;
+  }
   sprites.push({ key: state, role: "food", x, bottom, scale });
   return sprites;
 }

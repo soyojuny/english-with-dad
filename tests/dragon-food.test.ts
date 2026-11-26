@@ -10,7 +10,7 @@ for (const element of [null, "fire", "thunder", "ice"] as const) for (const days
     // When
     const supported = supportsDragonFeeding(dragon);
     // Then
-    assert.equal(supported, days > 0 && days < 18 && (element === "fire" || element === "thunder"));
+    assert.equal(supported, days > 0 && (element === "fire" || element === "thunder"));
   });
 }
 

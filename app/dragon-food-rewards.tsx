@@ -6,8 +6,8 @@ export function DragonFoodRewards({ controller }: { controller: DragonController
   const foods = availableDragonFoods(world.catalog);
   if (!foods.length) return null;
   return <section className="dragon-food-rewards" aria-label="먹이 보상 선택"><h4>드래곤 먹이</h4>
-    <p>3일 달성마다 받는 선택 기회 1개로 먹이 하나를 골라요. 한 번 고르면 계속 줄 수 있어요.</p>
-    <p>불·번개 아기 드래곤에게 먹이를 줄 수 있어요. 기능과 같은 선택 기회를 사용해요.</p>
+    <p>3일 달성마다 받는 선택 기회 1개로 먹이 하나를 받아요.</p>
+    <p>받은 먹이는 불·번개 드래곤에게 아기 때부터 성체가 된 뒤까지 계속 줄 수 있어요.</p>
     <div className="dragon-food-options">{foods.map(food => {
       const frame = dragonFoodFrames[food.states[0]], [rx, ry] = frame.rect, [x, y, w, h] = frame.contentRect;
       return <button key={food.id} type="button" disabled={controller.pending || world.owned.includes(food.id) || world.credits < 1}
