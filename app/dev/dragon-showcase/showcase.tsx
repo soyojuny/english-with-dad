@@ -29,7 +29,8 @@ function Panel({ title, background }: { title: string; background: string }) {
   const [clone, setClone] = useState(false);
   const [food, setFood] = useState(false);
   const decor = { ...defaultDragonDecor(), background: { ...defaultDragonDecor().background, itemId: background } };
-  const dragon: Dragon = { id: title, egg, days, element: element === "neutral" ? null : element, selectedDate: "", decor, version: 0, upgradedSkills: days >= 18 ? [...(breath ? ["breath" as const] : []), ...(flight ? ["fly" as const] : []), ...(tailAttack ? ["tail-attack" as const] : [])] : [], skills: [...(flight ? ["fly" as const] : []), ...(tailAttack ? ["tail-attack" as const] : []), ...(clone ? ["clone" as const] : []), ...(breath ? ["breath" as const] : [])] };
+  const skills: Dragon["skills"] = [...(flight ? ["fly" as const] : []), ...(tailAttack ? ["tail-attack" as const] : []), ...(clone ? ["clone" as const] : []), ...(breath ? ["breath" as const] : [])];
+  const dragon: Dragon = { id: title, egg, days, element: element === "neutral" ? null : element, selectedDate: "", decor, version: 0, upgradedSkills: days >= 18 ? skills : [], skills };
   return <section className="showcase-panel dragon-screen">
     <h2>{title}</h2>
     <div className="showcase-controls">
@@ -40,7 +41,7 @@ function Panel({ title, background }: { title: string; background: string }) {
       {days > 0 && ((days < 18 && (element === "neutral" || element === "fire" || element === "thunder")) || (days >= 18 && (element === "fire" || element === "thunder"))) && <label><input type="checkbox" checked={flight} onChange={(event) => setFlight(event.target.checked)} />{days >= 18 ? "날기 업그레이드 완료" : "날기 획득"}</label>}
       {days > 0 && (element === "fire" || element === "thunder") && <label><input type="checkbox" checked={tailAttack} onChange={(event) => setTailAttack(event.target.checked)} />{days >= 18 ? "꼬리 공격 업그레이드 완료" : "꼬리 공격 획득"}</label>}
       {days > 0 && ((days < 18 && (element === "fire" || element === "thunder")) || (days >= 18 && (element === "fire" || element === "thunder"))) && <label><input type="checkbox" checked={breath} onChange={(event) => setBreath(event.target.checked)} />{days >= 18 ? "브레스 업그레이드 완료" : "브레스 획득"}</label>}
-      {days > 0 && days < 18 && (element === "fire" || element === "thunder") && <label><input type="checkbox" checked={clone} onChange={(event) => setClone(event.target.checked)} />분신 획득</label>}
+      {days > 0 && (element === "fire" || element === "thunder") && <label><input type="checkbox" checked={clone} onChange={(event) => setClone(event.target.checked)} />{days >= 18 ? "분신 업그레이드 완료" : "분신 획득"}</label>}
       {supportsDragonFeeding(dragon) && <label><input type="checkbox" checked={food} onChange={(event) => setFood(event.target.checked)} />먹이 6종 획득</label>}
     </div>
     {days >= 18 && element === "fire" && <p>브레스 업그레이드 완료 → 브레스 · 76자세를 12fps로 한 번 재생 후 서기 · 일시정지는 현재 자세 유지</p>}

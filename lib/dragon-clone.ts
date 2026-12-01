@@ -1,7 +1,7 @@
 import { dragonFlightAnimations, dragonTailAttackAnimation, fireTailAttackAnimation, fireBreathAnimation, thunderBreathAnimation } from "./dragon-art";
 import type { DragonSkill } from "./dragon-types";
 
-export type CloneAction = "stand" | "blink" | "sit" | "walk" | "fly" | "tail-attack" | "breath";
+export type CloneAction = "stand" | "blink" | "sit" | "walk" | "turn" | "fly" | "tail-attack" | "breath";
 export type CloneStep = { action: CloneAction; facing: "left" | "right" };
 export type ClonePattern = { real: boolean; steps: CloneStep[] };
 export type ClonePosition = { x: number; y: number };
@@ -27,19 +27,19 @@ export const cloneClueMs = 9000;
 export const cloneMagicMs = 600;
 export const cloneSuccessMs = 1200;
 
-export function clonePlayback(elapsed: number) {
-  if (elapsed < cloneClueMs) return { phase: "clue" as const, elapsed };
-  if (elapsed < cloneClueMs + cloneMagicMs) return { phase: "vanish" as const, elapsed: elapsed - cloneClueMs };
-  if (elapsed < cloneClueMs + cloneMagicMs * 2) return { phase: "emerge" as const, elapsed: elapsed - cloneClueMs - cloneMagicMs };
-  return { phase: "observe" as const, elapsed: (elapsed - cloneClueMs - cloneMagicMs * 2) % cloneCycleMs };
+export function clonePlayback(elapsed: number, clueMs = cloneClueMs) {
+  if (elapsed < clueMs) return { phase: "clue" as const, elapsed };
+  if (elapsed < clueMs + cloneMagicMs) return { phase: "vanish" as const, elapsed: elapsed - clueMs };
+  if (elapsed < clueMs + cloneMagicMs * 2) return { phase: "emerge" as const, elapsed: elapsed - clueMs - cloneMagicMs };
+  return { phase: "observe" as const, elapsed: (elapsed - clueMs - cloneMagicMs * 2) % (clueMs + cloneMagicMs * 2) };
 }
 
-export function createRandomCloneGame(random = Math.random, skills: readonly DragonSkill[] = []) {
-  return { round: createCloneRound(skills, random), positions: createClonePositions(random) };
+export function createRandomCloneGame(random = Math.random, skills: readonly DragonSkill[] = [], adult = false) {
+  return { round: createCloneRound(skills, random, adult), positions: createClonePositions(random) };
 }
 
-export function createCloneRound(skills: readonly DragonSkill[], random = Math.random): ClonePattern[] {
-  const actions: CloneAction[] = ["stand", "blink", "sit", "walk"];
+export function createCloneRound(skills: readonly DragonSkill[], random = Math.random, adult = false): ClonePattern[] {
+  const actions: CloneAction[] = adult ? ["stand", "walk", "turn"] : ["stand", "blink", "sit", "walk"];
   for (const skill of ["fly", "tail-attack", "breath"] as const) if (skills.includes(skill)) actions.push(skill);
   const available = [...actions];
   const steps: CloneStep[] = Array.from({ length: 3 }, () => ({

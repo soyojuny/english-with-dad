@@ -343,6 +343,70 @@ for (const viewport of [{ width: 390, height: 844 }, { width: 1280, height: 950 
 }
 }
 
+for (const [element, width] of [['fire', 390], ['thunder', 1280]]) {
+  test(`성체 분신 ${element} ${width}px: 업그레이드·기본 단서·브레스 추가와 장면 배치`, async ({ childCompletion: f }) => {
+    // Given: clone and breath were learned as a baby. The fixed draw selects breath when available.
+    const { page } = f;
+    await page.setViewportSize({ width, height: 950 });
+    const fixture = await dragonFixture(page, { totalDays: 18, dragons: [
+      { id: 'dragon-1', egg: 0, days: 18, selectedDate: '2026-10-01', element, decor: decor(), skills: ['clone', 'breath'], version: 0 },
+    ] });
+    await openChild(page);
+    await page.getByRole('button', { name: '드래곤', exact: true }).click();
+    const screen = page.getByRole('region', { name: '드래곤 키우기' });
+    const play = screen.getByRole('button', { name: '분신 놀이', exact: true });
+    const scene = screen.getByLabel('드래곤의 공간', { exact: true });
+    const teacher = scene.locator('.clone-teacher .clone-adult');
+    await expect(play).toHaveCount(0);
+    // When: upgrade clone and sample the three basic actions.
+    await screen.getByRole('button', { name: '분신 업그레이드 · 기회 1개' }).click();
+    await page.evaluate(() => { Math.random = () => .999; });
+    await play.click();
+    // Then: the adult turns, walks and stands with the original habitat still visible.
+    await expect(teacher).toHaveCSS('transform', 'matrix(1, 0, 0, 1, 0, 0)');
+    await page.clock.runFor(1600);
+    await expect(teacher).toHaveCSS('transform', 'matrix(-1, 0, 0, 1, 0, 0)');
+    await page.clock.runFor(1700);
+    await expect(teacher.locator(`.dragon-adult-${element}-walk`)).toBeVisible();
+    await page.clock.runFor(3000);
+    await expect(teacher.locator('.dragon-adult-standing')).toBeVisible();
+    await page.clock.runFor(4200);
+    const choices = scene.locator('.clone-candidate');
+    await expect(choices).toHaveCount(3);
+    const bounds = await scene.boundingBox();
+    const candidates = await Promise.all((await choices.all()).map(choice => choice.boundingBox()));
+    for (const [index, { x, y, width, height }] of candidates.entries()) {
+      expect(x).toBeGreaterThanOrEqual(bounds.x);
+      expect(y).toBeGreaterThanOrEqual(bounds.y);
+      expect(x + width).toBeLessThanOrEqual(bounds.x + bounds.width);
+      expect(y + height).toBeLessThanOrEqual(bounds.y + bounds.height);
+      for (const other of candidates.slice(index + 1)) {
+        expect(x + width <= other.x || other.x + other.width <= x || y + height <= other.y || other.y + other.height <= y).toBe(true);
+      }
+    }
+    await choices.first().click();
+    await page.clock.runFor(1300);
+    await expect(scene.locator('.dragon-idle')).toBeVisible();
+    expect(fixture.state.credits).toBe(1);
+
+    // When: upgrade breath on the same dragon and start another round.
+    await screen.getByRole('button', { name: '브레스 업그레이드 · 기회 1개' }).click();
+    await expect(screen.getByText('브레스 · 성체 업그레이드 완료')).toBeVisible();
+    await play.click();
+    await page.clock.runFor(3600);
+    // Then: the same draw now selects an adult breath frame beyond the usual 3-second slot.
+    const breath = teacher.locator(`.dragon-adult-${element}-breath img`);
+    await expect(breath).toHaveAttribute('src', new RegExp(`/adult-${element}/breath/`));
+    await expect.poll(() => breath.evaluate(image => image.naturalWidth)).toBe(1204);
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await screen.getByRole('button', { name: '새로 놀기' }).click();
+    await expect(breath).toHaveAttribute('src', `/assets/dragons/adult-${element}/breath/${element === 'fire' ? '040' : '060'}.webp`);
+    await page.clock.runFor(1250);
+    await expect(teacher.locator('.dragon-adult-standing')).toBeVisible();
+    expect(fixture.state.credits).toBe(0);
+  });
+}
+
 test('무속성 아기: 서기·호흡·깜빡임·걷기·앉기 시작의 날개 틈은 투명하다', async ({ childCompletion: f }) => {
   // Given: the production WebP assets loaded from the actual app origin.
   const samples = [

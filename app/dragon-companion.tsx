@@ -57,7 +57,7 @@ function DragonWorldScreen({ controller }: { controller: DragonController }) {
       {canChooseEgg && <div className="dragon-options"><button type="button" onClick={() => setKeepingAdult(true)}>성체 드래곤 계속 키우기</button><button type="button" onClick={() => { setEggRequest(crypto.randomUUID()); setChoosing(true); setKeepingAdult(false); }}>다음 알 만나기</button></div>}
       {canChooseEgg && keepingAdult && <p role="status">이 친구와 계속 함께해요. 3일 보상은 계속 쌓이고, 다음 알은 나중에 골라도 돼요.</p>}
       {dragon.days >= 18 && dragon.days < 30 && <p>30일 달성까지 성체로 함께해요. 30일 이후에는 계속 키우거나 새 알을 고를 수 있어요.</p>}
-      {dragon.days >= 18 && <section aria-label="성체 스킬 업그레이드"><h4>성체 스킬 업그레이드</h4><p>{(dragon.element === "fire" || dragon.element === "thunder") ? "불·번개 성체는 업그레이드한 날기와 브레스를 사용할 수 있어요. 다른 성체 스킬 동작은 준비 중이에요." : "성체 스킬 동작은 준비 중이에요. 업그레이드 기록은 저장되고, 동작이 준비되면 사용할 수 있어요."}</p><p>아기 때 배운 스킬을 기회 1개로 업그레이드해요. 3일 달성마다 기회 1개를 받아요.</p>
+      {dragon.days >= 18 && <section aria-label="성체 스킬 업그레이드"><h4>성체 스킬 업그레이드</h4><p>{(dragon.element === "fire" || dragon.element === "thunder") ? "불·번개 성체는 업그레이드한 날기, 꼬리 공격, 분신, 브레스를 사용할 수 있어요." : "성체 스킬 동작은 준비 중이에요. 업그레이드 기록은 저장되고, 동작이 준비되면 사용할 수 있어요."}</p><p>아기 때 배운 스킬을 기회 1개로 업그레이드해요. 3일 달성마다 기회 1개를 받아요.</p>
         {dragon.skills.length === 0 && <p>아기 때 배운 스킬이 없어요.</p>}
         {dragon.skills.map(skill => <div key={skill}>{upgradedSkills.includes(skill) ? <p>{dragonSkillLabels[skill]} · 성체 업그레이드 완료</p> : <button type="button" disabled={controller.pending || world.credits < 1} onClick={() => void controller.run({ action: "upgrade", id: dragon.id, skill })}>{dragonSkillLabels[skill]} 업그레이드 · 기회 1개</button>}</div>)}
         {dragon.skills.some(skill => !upgradedSkills.includes(skill)) && world.credits < 1 && <p>다음 3일 보상을 모으면 업그레이드할 수 있어요.</p>}

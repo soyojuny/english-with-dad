@@ -1,6 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { cloneCycleMs, clonePose, createCloneRound, createClonePositions, createRandomCloneGame, clonePlayback, type ClonePattern } from "../lib/dragon-clone";
+import { adultClonePose, adultCloneStepDurations } from "../lib/dragon-adult-clone";
 import { supportsDragonClone } from "../lib/dragon-data";
 
 test("모든 행동과 좌우 조합을 추첨하고 정답은 항상 하나다", () => {
@@ -41,12 +42,49 @@ test("빈 스킬 목록에서는 기본 행동만 쓰며 새 놀이는 패턴·�
 
 test("세 동작을 끝까지 보여준 뒤 소멸·생성하고 관찰을 반복한다", () => {
   // Given / When
-  const states = [8999, 9000, 9599, 9600, 10199, 10200, 20400].map(clonePlayback);
+  const states = [8999, 9000, 9599, 9600, 10199, 10200, 20400].map(elapsed => clonePlayback(elapsed));
   // Then
   assert.deepEqual(states.map(state => state.phase), ["clue", "vanish", "vanish", "emerge", "emerge", "observe", "observe"]);
   assert.equal(states[5].elapsed, 0);
   assert.equal(states[6].elapsed, 0);
 });
+
+test("성체는 기본 행동 세 종류를 사용하고 전달된 업그레이드 스킬을 추첨한다", () => {
+  // Given
+  const realActions = (skills: ("clone" | "breath")[]) => createCloneRound(skills, () => .999, true)[0].steps.map(step => step.action);
+  // When
+  const basic = realActions(["clone"]);
+  const upgraded = realActions(["clone", "breath"]);
+  // Then
+  assert.deepEqual(basic, ["turn", "walk", "stand"]);
+  assert.deepEqual(upgraded, ["breath", "turn", "walk"]);
+});
+
+for (const element of ["fire", "thunder"] as const) {
+  test(`${element} 성체의 비행·공격·브레스는 같은 단서 구간을 공유하고 마지막 자세까지 재생한다`, () => {
+    // Given
+    const real: ClonePattern = { real: true, steps: [{ action: "turn", facing: "right" }, { action: "walk", facing: "left" }, { action: "stand", facing: "right" }] };
+    const fake: ClonePattern = { real: false, steps: [{ action: "fly", facing: "right" }, { action: "tail-attack", facing: "left" }, { action: "breath", facing: "right" }] };
+    const durations = adultCloneStepDurations(element, [real, fake]);
+    const breathStart = durations[0] + durations[1];
+    const end = breathStart + durations[2];
+    const pose = (pattern: ClonePattern, elapsed: number, reduced = false) => adultClonePose(element, pattern, elapsed, durations, reduced);
+    // When / Then
+    assert.equal(pose(real, 1499).facing, "right");
+    assert.equal(pose(real, 1500).facing, "left");
+    assert.match(pose(fake, 2500).artwork!, new RegExp(`adult-${element}/flight/`));
+    assert.match(pose(fake, durations[0] + 1000).artwork!, new RegExp(`adult-${element}/tail-attack/`));
+    assert.equal(pose(real, durations[0] - 1).action, "turn");
+    assert.equal(pose(real, durations[0]).action, "walk");
+    assert.equal(pose(real, durations[0] + 1500, true).stepped, true);
+    assert.equal(pose(real, breathStart).action, "stand");
+    assert.match(pose(fake, end - 40).artwork!, element === "fire" ? /breath\/076\.webp$/ : /breath\/083\.webp$/);
+    assert.match(pose(fake, breathStart, true).artwork!, element === "fire" ? /breath\/040\.webp$/ : /breath\/060\.webp$/);
+    assert.equal(pose(fake, end).artwork, null);
+    assert.equal(clonePlayback(end - 1, end).phase, "clue");
+    assert.equal(clonePlayback(end + 1200, end).phase, "observe");
+  });
+}
 
 test("무작위 배치는 세 마리를 장면 안에 유지하고 서로의 터치 영역을 겹치지 않는다", () => {
   // Given: reproducible samples across many layouts, including constant randomness.

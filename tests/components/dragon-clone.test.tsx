@@ -191,12 +191,28 @@ test("날기와 공격 중에는 분신을 시작할 수 없고 선택·꾸미�
 
 test.each([
   { ...dragon, skills: [] }, { ...dragon, days: 0 }, { ...dragon, days: 18 },
+  { ...dragon, days: 18, skills: [], upgradedSkills: ["clone" as const] },
+  { ...dragon, days: 18, element: "ice" as const, upgradedSkills: ["clone" as const] },
   { ...dragon, element: null }, { ...dragon, element: "ice" as const },
 ])("획득하지 않았거나 지원하지 않는 $element/$days 드래곤에는 진입 버튼이 없다", entry => {
   // Given / When
   render(<DragonScene dragon={entry} decor={decor} catalog={[]} />);
   // Then
   expect(screen.queryByRole("button", { name: "분신 놀이" })).toBeNull();
+});
+
+test("성체 분신을 업그레이드해도 이륙 중에는 시작할 수 없다", () => {
+  // Given
+  vi.stubGlobal("Image", class { src = ""; decode() { return Promise.resolve(); } });
+  const adult: Dragon = { ...dragon, days: 18, upgradedSkills: ["clone", "fly"] };
+  render(<DragonScene dragon={adult} decor={decor} catalog={[]} />);
+  const clone = screen.getByRole<HTMLButtonElement>("button", { name: "분신 놀이" });
+  expect(clone.disabled).toBe(false);
+  // When
+  fireEvent.click(screen.getByRole("button", { name: "날기" }));
+  // Then
+  expect(clone.disabled).toBe(true);
+  expect(screen.getByText("착륙한 뒤 분신 놀이를 할 수 있어요.")).toBeTruthy();
 });
 
 });

@@ -1,12 +1,14 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
-import { cloneCycleMs, cloneClueMs, cloneMagicMs, cloneSuccessMs, clonePlayback, clonePose, createRandomCloneGame, type ClonePattern, type ClonePosition } from "../lib/dragon-clone";
+import { cloneClueMs, cloneMagicMs, cloneSuccessMs, clonePlayback, clonePose, createRandomCloneGame, type ClonePattern, type ClonePosition } from "../lib/dragon-clone";
+import { adultCloneStepDurations, adultCloneTickMs } from "../lib/dragon-adult-clone";
 import { dragonFlightAnimations, dragonTailAttackAnimation, fireTailAttackAnimation, fireBreathAnimation, thunderBreathAnimation } from "../lib/dragon-art";
 import type { DragonSkill } from "../lib/dragon-types";
 import { DragonTailAttackSprite } from "./dragon-tail-attack";
 import { DragonBreathSprite } from "./dragon-breath";
+import { DragonAdultCloneSprite } from "./dragon-adult-clone-sprite";
 
 const artwork = "/assets/dragons/baby/";
 
@@ -24,18 +26,21 @@ function CloneSprite({ element, pattern, elapsed, reducedMotion }: { element: "f
   </span>;
 }
 
-export function DragonCloneGame({ element, skills, scene, origin, onClose, paused = false }: { element: "fire" | "thunder"; skills: readonly DragonSkill[]; scene: HTMLElement; origin: ClonePosition; onClose: () => void; paused?: boolean }) {
-  const [game, setGame] = useState(() => createRandomCloneGame(Math.random, skills));
+export function DragonCloneGame({ element, skills, scene, origin, onClose, adult, paused = false }: { element: "fire" | "thunder"; skills: readonly DragonSkill[]; scene: HTMLElement; origin: ClonePosition; onClose: () => void; adult: boolean; paused?: boolean }) {
+  const [game, setGame] = useState(() => createRandomCloneGame(Math.random, skills, adult));
   const { round, positions } = game;
+  const stepDurations = useMemo(() => adult ? adultCloneStepDurations(element, round) : null, [adult, element, round]);
+  const clueMs = stepDurations?.reduce((total, duration) => total + duration, 0) ?? cloneClueMs;
+  const tickMs = adult ? adultCloneTickMs : 100;
   const [wonAt, setWonAt] = useState<number | null>(null);
   const [dismissed, setDismissed] = useState<number[]>([]);
   const [elapsed, setElapsed] = useState(0);
   const [hidden, setHidden] = useState(false);
   const [reducedMotion, setReducedMotion] = useState(false);
   const [message, setMessage] = useState("");
-  const playback = clonePlayback(elapsed);
+  const playback = clonePlayback(elapsed, clueMs);
   const phase = wonAt === null ? playback.phase : "won";
-  const poseElapsed = wonAt === null ? playback.elapsed : clonePlayback(wonAt).elapsed;
+  const poseElapsed = wonAt === null ? playback.elapsed : clonePlayback(wonAt, clueMs).elapsed;
   const progress = wonAt !== null ? Math.min(1, (elapsed - wonAt) / cloneSuccessMs) : Math.min(1, playback.elapsed / cloneMagicMs);
   const heading = useRef<HTMLHeadingElement>(null);
   const choices = useRef<HTMLDivElement>(null);
@@ -54,12 +59,12 @@ export function DragonCloneGame({ element, skills, scene, origin, onClose, pause
   useEffect(() => {
     if (paused || hidden) return;
     const timer = window.setInterval(() => setElapsed(current => {
-      const next = current + 100;
-      const start = cloneClueMs + cloneMagicMs * 2;
-      return wonAt === null && next >= start + cloneCycleMs ? start : next;
-    }), 100);
+      const next = current + tickMs;
+      const start = clueMs + cloneMagicMs * 2;
+      return wonAt === null && next >= start * 2 ? start : next;
+    }), tickMs);
     return () => window.clearInterval(timer);
-  }, [paused, hidden, wonAt]);
+  }, [paused, hidden, wonAt, clueMs, tickMs]);
   useEffect(() => {
     if (wonAt !== null && elapsed - wonAt >= cloneSuccessMs) onClose();
   }, [wonAt, elapsed, onClose]);
@@ -71,7 +76,11 @@ export function DragonCloneGame({ element, skills, scene, origin, onClose, pause
   }, [phase, round, scene]);
 
   function newRound() {
-    setGame(createRandomCloneGame(Math.random, skills)); setWonAt(null); setDismissed([]); setElapsed(0); setMessage("");
+    setGame(createRandomCloneGame(Math.random, skills, adult)); setWonAt(null); setDismissed([]); setElapsed(0); setMessage("");
+  }
+  function sprite(pattern: ClonePattern, at: number) {
+    const props = { element, pattern, elapsed: at, reducedMotion };
+    return stepDurations ? <DragonAdultCloneSprite {...props} stepDurations={stepDurations} /> : <CloneSprite {...props} />;
   }
   function showClue() { setElapsed(0); setMessage(""); }
   function choose(index: number) {
@@ -83,7 +92,7 @@ export function DragonCloneGame({ element, skills, scene, origin, onClose, pause
     {createPortal(<div className="clone-stage" data-phase={phase}>
       {phase === "clue" || phase === "vanish" ? <div className="clone-teacher" style={{ left: `${Math.max(14, Math.min(86, origin.x))}%`, top: `${Math.max(24, Math.min(76, origin.y))}%` }}>
         <span className="clone-magic-body" style={{ opacity: phase === "vanish" ? 1 - progress : 1, transform: `scale(${phase === "vanish" && !reducedMotion ? 1 - progress * .3 : 1})` }}>
-          <CloneSprite element={element} pattern={round.find(pattern => pattern.real)!} elapsed={phase === "vanish" ? cloneClueMs : poseElapsed} reducedMotion={reducedMotion} />
+          {sprite(round.find(pattern => pattern.real)!, phase === "vanish" ? clueMs : poseElapsed)}
         </span>
         {phase === "vanish" && <span className="clone-magic-burst" style={{ opacity: Math.sin(progress * Math.PI), transform: `scale(${reducedMotion ? 1 : .4 + progress * .6})` }} />}
       </div> : <div ref={choices} className="clone-choices">{round.map((pattern, index) => <button type="button" key={index}
@@ -91,7 +100,7 @@ export function DragonCloneGame({ element, skills, scene, origin, onClose, pause
         className={`clone-candidate${dismissed.includes(index) ? " is-dismissed" : ""}${phase === "won" && pattern.real ? " is-real" : ""}`}
         aria-label={`${index + 1}번 드래곤 선택`} disabled={phase !== "observe" || paused || dismissed.includes(index)} onClick={() => choose(index)}>
         <span className="clone-magic-body" style={{ opacity: phase === "emerge" ? progress : phase === "won" && !pattern.real ? 1 - progress : 1, transform: `scale(${phase === "emerge" && !reducedMotion ? .7 + progress * .3 : 1})` }}>
-          <CloneSprite element={element} pattern={pattern} elapsed={phase === "emerge" ? 0 : poseElapsed} reducedMotion={reducedMotion} />
+          {sprite(pattern, phase === "emerge" ? 0 : poseElapsed)}
         </span>
         {phase === "emerge" && <span className="clone-magic-burst" style={{ opacity: Math.sin(progress * Math.PI), transform: `scale(${reducedMotion ? 1 : .4 + progress * .6})` }} />}
         {phase === "won" && pattern.real && <span className="clone-success-sparkle" style={{ opacity: Math.sin(progress * Math.PI), transform: `scale(${reducedMotion ? 1 : .6 + progress * .4})` }} />}
