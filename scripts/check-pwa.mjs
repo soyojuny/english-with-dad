@@ -37,7 +37,7 @@ for (const icon of manifest.icons ?? []) {
 }
 
 const sw = await readFile(serviceWorkerPath, "utf8");
-if (!sw.includes('const cacheName = "ewd-reading-v44";')) fail("adult fire tail attack requires the v44 cache");
+if (!sw.includes('const cacheName = "ewd-reading-v45";')) fail("adult fire and thunder walking require the v45 cache");
 const appShellMatch = sw.match(/const appShell = \[([\s\S]*?)\];/);
 if (!appShellMatch) fail("service worker appShell array not found");
 
@@ -55,6 +55,7 @@ const dragonArtwork = [
   "/assets/dragons/props/lava-crystal.webp",
   "/assets/dragons/adult-fire.webp",
   "/assets/dragons/adult-thunder/stand.webp",
+  "/assets/dragons/adult-thunder/walk.webp",
   ...Array.from({ length: 55 }, (_, frame) => `/assets/dragons/adult-thunder/tail-attack/${String(frame + 1).padStart(3, "0")}.webp`),
   ...Array.from({ length: 62 }, (_, frame) => `/assets/dragons/adult-fire/tail-attack/${String(frame + 1).padStart(3, "0")}.webp`),
   "/assets/dragons/adult-thunder/move/001.webp",
@@ -193,6 +194,7 @@ const dragonArtwork = [
   "/assets/dragons/adult-thunder/breath/082.webp",
   "/assets/dragons/adult-thunder/breath/083.webp",
   "/assets/dragons/adult-fire/standing.webp",
+  "/assets/dragons/adult-fire/walk.webp",
   ...Array.from({ length: 42 }, (_, frame) => `/assets/dragons/adult-fire/flight/${String(frame + 1).padStart(3, "0")}.webp`),
   ...Array.from({ length: 76 }, (_, frame) => `/assets/dragons/adult-fire/breath/${String(frame + 1).padStart(3, "0")}.webp`),
   "/assets/dragons/baby/neutral.webp",

@@ -1,0 +1,241 @@
+{
+  "columns": 4,
+  "rows": 4,
+  "frames": 13,
+  "cellWidth": 868,
+  "cellHeight": 643,
+  "margin": 20,
+  "sourceCrop": [
+    72,
+    24,
+    868,
+    643
+  ],
+  "loop": [
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17
+  ],
+  "frameDurationsMs": [
+    83,
+    83,
+    84,
+    83,
+    83,
+    84,
+    83,
+    83,
+    84,
+    83,
+    83,
+    84,
+    83
+  ],
+  "loopDurationMs": 1083,
+  "standingAlignment": {
+    "reference": "stand.png, first cell",
+    "scale": 1,
+    "walkCellOffsetFromStandingCell": [
+      -57,
+      3
+    ],
+    "groundYInWalkingCell": 619,
+    "groundYInStandingCell": 622
+  },
+  "processing": "Common native-resolution crop, no resizing or frame-specific translation. Largest connected dragon silhouette; enclosed beige backdrop holes removed and other enclosed colors retained. Estimated boundary alpha and color against RGB [197,192,182]. Fully opaque RGB remains identical to the capture.",
+  "decodedRgbaSha256": "5bef9e53d53e84b7c6eb43a966b6373301542724b23885055c31390fb72e6f36",
+  "sources": [
+    {
+      "frame": 0,
+      "number": 5,
+      "original": "tmp_dragon/번개 속성/걷기/걷기 005.png",
+      "sha256": "3c25e1256ef5ce6dd89fb451450acfeb6af8db06d42c734b03a6f9fa9b9db8b5",
+      "bounds": [
+        94,
+        76,
+        892,
+        642
+      ],
+      "opaquePixels": 238416,
+      "partialPixels": 14223
+    },
+    {
+      "frame": 1,
+      "number": 6,
+      "original": "tmp_dragon/번개 속성/걷기/걷기 006.png",
+      "sha256": "7e8906a9dfd991051cc4ada72b5816ab76bee780d29a0919cd3c1e1198e95006",
+      "bounds": [
+        92,
+        73,
+        872,
+        639
+      ],
+      "opaquePixels": 236838,
+      "partialPixels": 14113
+    },
+    {
+      "frame": 2,
+      "number": 7,
+      "original": "tmp_dragon/번개 속성/걷기/걷기 007.png",
+      "sha256": "4caa5f023b710701605317c0fcad095c3d577e2ddb87e04f6979747f7c602b50",
+      "bounds": [
+        100,
+        58,
+        857,
+        635
+      ],
+      "opaquePixels": 233271,
+      "partialPixels": 14423
+    },
+    {
+      "frame": 3,
+      "number": 8,
+      "original": "tmp_dragon/번개 속성/걷기/걷기 008.png",
+      "sha256": "b420f82c09a428c680f5e586f66252550bdf0b2d5b33c9727ee65777bfe45b5f",
+      "bounds": [
+        111,
+        47,
+        854,
+        630
+      ],
+      "opaquePixels": 236191,
+      "partialPixels": 15059
+    },
+    {
+      "frame": 4,
+      "number": 9,
+      "original": "tmp_dragon/번개 속성/걷기/걷기 009.png",
+      "sha256": "7c23d3d9f78bfb72cb2ee50a81917f99a43fc7c5e54041920431ba4ea77ced5e",
+      "bounds": [
+        119,
+        47,
+        846,
+        640
+      ],
+      "opaquePixels": 232167,
+      "partialPixels": 14688
+    },
+    {
+      "frame": 5,
+      "number": 10,
+      "original": "tmp_dragon/번개 속성/걷기/걷기 010.png",
+      "sha256": "a142e4eb7614f1e119d4d704e50b901bb692e41a400e7f7400af46d5df69fcb1",
+      "bounds": [
+        116,
+        57,
+        845,
+        639
+      ],
+      "opaquePixels": 233511,
+      "partialPixels": 14745
+    },
+    {
+      "frame": 6,
+      "number": 11,
+      "original": "tmp_dragon/번개 속성/걷기/걷기 011.png",
+      "sha256": "1523bffb3cc5e45058ac1009adc9e7a5ec96b2e99cce1ffd94b92e81e5f3d42e",
+      "bounds": [
+        104,
+        69,
+        860,
+        637
+      ],
+      "opaquePixels": 232720,
+      "partialPixels": 14511
+    },
+    {
+      "frame": 7,
+      "number": 12,
+      "original": "tmp_dragon/번개 속성/걷기/걷기 012.png",
+      "sha256": "c61939dbcb200a6a660353a94bbd51c15ac652871a00bf2ee6feceef7eb38d4f",
+      "bounds": [
+        98,
+        69,
+        858,
+        646
+      ],
+      "opaquePixels": 234165,
+      "partialPixels": 14277
+    },
+    {
+      "frame": 8,
+      "number": 13,
+      "original": "tmp_dragon/번개 속성/걷기/걷기 013.png",
+      "sha256": "67ca787192c2c1ea2b7dd28b5913a115dec407d5703d8924221079ee2b05f2ba",
+      "bounds": [
+        106,
+        55,
+        857,
+        645
+      ],
+      "opaquePixels": 234101,
+      "partialPixels": 14454
+    },
+    {
+      "frame": 9,
+      "number": 14,
+      "original": "tmp_dragon/번개 속성/걷기/걷기 014.png",
+      "sha256": "fe08e1cbfc845169c0c2caebde1e18fc0dc4f5ada8fea1be8bb48b0ddc9c81ce",
+      "bounds": [
+        114,
+        47,
+        852,
+        645
+      ],
+      "opaquePixels": 236323,
+      "partialPixels": 14532
+    },
+    {
+      "frame": 10,
+      "number": 15,
+      "original": "tmp_dragon/번개 속성/걷기/걷기 015.png",
+      "sha256": "78137cb9e91f6f48739aeb5530c6e46ef60d518d4b2a0ef86d4f42a265bbf39d",
+      "bounds": [
+        122,
+        44,
+        844,
+        644
+      ],
+      "opaquePixels": 239558,
+      "partialPixels": 15307
+    },
+    {
+      "frame": 11,
+      "number": 16,
+      "original": "tmp_dragon/번개 속성/걷기/걷기 016.png",
+      "sha256": "e35f90174830292b51d59729045f8a6d1bfda10c620248cefb38b0cb2af5a497",
+      "bounds": [
+        112,
+        52,
+        894,
+        644
+      ],
+      "opaquePixels": 241062,
+      "partialPixels": 15225
+    },
+    {
+      "frame": 12,
+      "number": 17,
+      "original": "tmp_dragon/번개 속성/걷기/걷기 017.png",
+      "sha256": "684d048552cf0a8911694178305cf7bfbe80f4ae4740e4df46de34c95b9e45f0",
+      "bounds": [
+        95,
+        69,
+        919,
+        643
+      ],
+      "opaquePixels": 242941,
+      "partialPixels": 14952
+    }
+  ]
+}

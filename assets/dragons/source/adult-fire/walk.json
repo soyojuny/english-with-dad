@@ -1,0 +1,177 @@
+{
+  "columns": 4,
+  "rows": 4,
+  "frames": 16,
+  "cell": [
+    800,
+    640
+  ],
+  "fps": 12,
+  "order": [
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23
+  ],
+  "source": "tmp_dragon/불 속성/걷기",
+  "method": "U²-Net small silhouette prior refined with GrabCut using neutral backdrop and manually reviewed rear-leg guides. Feathered edges and warm ember opacity are estimated. Opaque pixels retain original RGB. Native-scale frames are translated into the standing atlas cell using a 621px ground baseline.",
+  "modelSha256": "309c8469258dda742793dce0ebea8e6dd393174f89934733ecc8b14c76f4ddd8",
+  "sources": [
+    {
+      "source": "걷기 008.png",
+      "sha256": "10ac8d8905eeaff9e45579be54ddaf0b39f72a21423dfbba6370d0e66e496aef",
+      "offset": [
+        -88,
+        2
+      ],
+      "groundRow": 619
+    },
+    {
+      "source": "걷기 009.png",
+      "sha256": "4b5af5b49c34dc243246c03dd886eb7a41eac179dcb6d2d9b994010bf8ffd609",
+      "offset": [
+        -88,
+        -8
+      ],
+      "groundRow": 629
+    },
+    {
+      "source": "걷기 010.png",
+      "sha256": "638eec15c032caa37f5e1be8f1a0d91b9b984a01a688d92ae413bd7c4c445bec",
+      "offset": [
+        -88,
+        -9
+      ],
+      "groundRow": 630
+    },
+    {
+      "source": "걷기 011.png",
+      "sha256": "a2297c0450a99484cf722e62ec3a0bd1fabafeebe69c0d65145d1498f29b5e41",
+      "offset": [
+        -88,
+        -8
+      ],
+      "groundRow": 629
+    },
+    {
+      "source": "걷기 012.png",
+      "sha256": "590a3dfcbcb4b1c743d1667589e5118f9e6c358fd4f99e8f08b0a7a95693c20d",
+      "offset": [
+        -88,
+        -9
+      ],
+      "groundRow": 630
+    },
+    {
+      "source": "걷기 013.png",
+      "sha256": "6e860b471da0a8e2f82ad22ba34d5b1dcf43b8e1f7d558d292ea3ca828615e6b",
+      "offset": [
+        -88,
+        -10
+      ],
+      "groundRow": 631
+    },
+    {
+      "source": "걷기 014.png",
+      "sha256": "208bda844375fb271ee37ceb254dfa902a46436df7896320c6200193c5dcda19",
+      "offset": [
+        -88,
+        -10
+      ],
+      "groundRow": 631
+    },
+    {
+      "source": "걷기 015.png",
+      "sha256": "05c1ead93b06a2e35d117f20ea21ab6d1e4ab5c3b0b0693b7ba5d677e4418194",
+      "offset": [
+        -88,
+        -9
+      ],
+      "groundRow": 630
+    },
+    {
+      "source": "걷기 016.png",
+      "sha256": "9bf318c828db8b922af793dab6882d9c2921b88038018954c90bc75983599979",
+      "offset": [
+        -88,
+        -11
+      ],
+      "groundRow": 632
+    },
+    {
+      "source": "걷기 017.png",
+      "sha256": "e3d1f53eeba10ad26cbf97137328d3cf0454fb04da298737695827c15a8739e2",
+      "offset": [
+        -88,
+        -10
+      ],
+      "groundRow": 631
+    },
+    {
+      "source": "걷기 018.png",
+      "sha256": "ebaf283c70334adfb37d938bbfb41bdc96de92f325bc0fd2a6726583a2bb99de",
+      "offset": [
+        -88,
+        -9
+      ],
+      "groundRow": 630
+    },
+    {
+      "source": "걷기 019.png",
+      "sha256": "1aa5c8ee7b77c754c7da566e1df50febc319eb41bf86fd889c3a3f958bb18ebb",
+      "offset": [
+        -88,
+        -8
+      ],
+      "groundRow": 629
+    },
+    {
+      "source": "걷기 020.png",
+      "sha256": "a640e7047346f9afe9ed977329e437c0be942138731853afd63b1af4ff7ebe7c",
+      "offset": [
+        -88,
+        0
+      ],
+      "groundRow": 621
+    },
+    {
+      "source": "걷기 021.png",
+      "sha256": "8ea63ec012d4f01de1eac4e10d884ca9e493f6df63afa1733fe92c9a8b1c4d46",
+      "offset": [
+        -88,
+        -6
+      ],
+      "groundRow": 627
+    },
+    {
+      "source": "걷기 022.png",
+      "sha256": "afebf99ab7e4ca3383d462a89b5651b6c385fc944116321c65e856647a6bbf65",
+      "offset": [
+        -88,
+        -8
+      ],
+      "groundRow": 629
+    },
+    {
+      "source": "걷기 023.png",
+      "sha256": "739cbe908ae7710a33c5384e71b1d6414e107080a3c3bbcf444e680e0474843f",
+      "offset": [
+        -88,
+        -7
+      ],
+      "groundRow": 628
+    }
+  ]
+}

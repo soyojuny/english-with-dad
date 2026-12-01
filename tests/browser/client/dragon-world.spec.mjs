@@ -42,6 +42,94 @@ for (const width of [390, 1280]) {
   });
 }
 
+for (const width of [390, 1280]) {
+  test(`번개 성체 걷기 ${width}px: 지상 드래그·13장 반복·서기 복귀`, async ({ childCompletion: f }) => {
+    // Given
+    const { page } = f;
+    await page.setViewportSize({ width, height: 950 });
+    await dragonFixture(page, { dragons: [{ id: 'dragon-1', egg: 0, days: 18, selectedDate: '2026-10-01', element: 'thunder', decor: decor(), skills: [], version: 0 }] });
+    await openChild(page);
+    await page.getByRole('button', { name: '드래곤', exact: true }).click();
+    const scene = page.getByLabel('드래곤의 공간');
+    await scene.scrollIntoViewIfNeeded();
+    const resident = scene.locator('.dragon-resident');
+    const walk = scene.locator('.dragon-adult-thunder-walk');
+    const idle = scene.getByRole('img', { name: '번개 성체 드래곤', exact: true });
+    const left = () => resident.evaluate(el => parseFloat(el.style.left));
+    const initialLeft = await left();
+    const { x, y, width: sceneWidth, height: sceneHeight } = await scene.boundingBox();
+    const startX = x + sceneWidth / 2;
+    const startY = y + sceneHeight / 2;
+    const touch = width === 390 ? await page.context().newCDPSession(page) : null;
+    const start = async () => {
+      if (touch) await touch.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x: startX, y: startY }] });
+      else { await page.mouse.move(startX, startY); await page.mouse.down(); }
+    };
+    const move = dx => touch
+      ? touch.send('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: [{ x: startX + dx, y: startY }] })
+      : page.mouse.move(startX + dx, startY);
+    const release = () => touch
+      ? touch.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] })
+      : page.mouse.up();
+
+    // When
+    await start();
+    await move(50);
+    await expect(walk).toBeVisible();
+    await page.clock.runFor(250);
+
+    // Then
+    expect(await left()).toBeGreaterThan(initialLeft);
+    await expect(idle).toBeHidden();
+    const playback = await walk.evaluate(node => {
+      const [animation] = node.getAnimations();
+      animation.pause();
+      const duration = animation.effect.getTiming().duration;
+      const poses = Array.from({ length: 27 }, (_, index) => {
+        animation.currentTime = (index + .5) * duration / 13;
+        return getComputedStyle(node).backgroundPosition.split(' ').map(value => Math.round(parseFloat(value) * 3 / 100));
+      });
+      animation.play();
+      return { duration, poses };
+    });
+    expect(playback.duration).toBe(1083);
+    expect(playback.poses).toEqual(Array.from({ length: 27 }, (_, index) => [index % 13 % 4, Math.floor(index % 13 / 4)]));
+    const anchorDelta = await walk.evaluate(node => {
+      const walk = node.getBoundingClientRect();
+      const stand = node.parentElement.querySelector('.dragon-idle').getBoundingClientRect();
+      return walk.top + walk.height * 619 / 643 - stand.top - stand.height * 622 / 644;
+    });
+    expect(Math.abs(anchorDelta)).toBeLessThan(1);
+
+    // When: release mid-stride, then drag in reverse and reduce motion.
+    await release();
+    await expect(walk).toHaveCount(0);
+    await expect(idle).toBeVisible();
+    const stopped = await left();
+    await page.clock.runFor(250);
+    expect(await left()).toBe(stopped);
+    await start();
+    await move(-50);
+    await expect(resident).toHaveCSS('transform', 'matrix(-1, 0, 0, 1, 0, 0)');
+    await page.clock.runFor(250);
+    expect(await left()).toBeLessThan(stopped);
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await expect(walk).toBeHidden();
+    await expect(idle).toBeVisible();
+    const beforeReducedMove = await left();
+    await page.clock.runFor(1200);
+    // Then
+    expect(await left()).toBeLessThan(beforeReducedMove);
+    expect(await left()).toBe(4.5);
+    await expect(walk).toHaveCount(0);
+    await release();
+    await expect(scene.locator('.dragon-stick')).toHaveCount(0);
+    await expect(idle).toBeVisible();
+    await page.clock.runFor(250);
+    expect(await left()).toBe(4.5);
+  });
+}
+
 function decor() { return { background: { itemId: 'lava-open-foreground', x: 50, y: 50 }, left: { itemId: 'ancient-dragon-relic', x: 82, y: 60 }, right: { itemId: 'lava-crystal', x: 15, y: 82 } }; }
 async function dragonFixture(page, options = {}) {
   const freeItems = [
@@ -1313,5 +1401,101 @@ for (const width of [390, 1280]) {
     await expect(idle).toBeVisible();
     await page.getByRole('button', { name: '날기', exact: true }).click();
     await expect(attack).toBeDisabled();
+  });
+}
+
+for (const width of [390, 1280]) {
+  test(`불 성체 걷기 ${width}px: 좌우 드래그·경계·서기 복귀`, async ({ childCompletion: { page } }) => {
+    // Given
+    await page.setViewportSize({ width, height: 950 });
+    await dragonFixture(page, { dragons: [
+      { id: 'dragon-1', egg: 0, days: 18, selectedDate: '2026-10-01', element: 'fire', decor: decor(), skills: [], version: 0 },
+    ] });
+    await openChild(page);
+    await page.getByRole('button', { name: '드래곤', exact: true }).click();
+    const scene = page.getByLabel('드래곤의 공간');
+    await scene.scrollIntoViewIfNeeded();
+    const bounds = await scene.boundingBox();
+    const x = Math.round(bounds.x + bounds.width * .5);
+    const y = Math.round(bounds.y + bounds.height * .45);
+    const cdp = width === 390 ? await page.context().newCDPSession(page) : null;
+    if (cdp) await cdp.send('Emulation.setTouchEmulationEnabled', { enabled: true });
+    const touch = (type, points) => cdp.send('Input.dispatchTouchEvent', { type, touchPoints: points });
+    const start = async () => {
+      if (cdp) await touch('touchStart', [{ x, y }]);
+      else {
+        await page.mouse.move(x, y);
+        await page.mouse.down();
+      }
+    };
+    const move = (dx, dy = 0) => cdp ? touch('touchMove', [{ x: x + dx, y: y + dy }]) : page.mouse.move(x + dx, y + dy);
+    const end = () => cdp ? touch('touchEnd', []) : page.mouse.up();
+    const resident = scene.locator('.dragon-resident');
+    const walk = scene.getByRole('img', { name: '걷는 불 성체 드래곤' });
+    const idle = scene.getByRole('img', { name: '성체', exact: true });
+    const left = () => resident.evaluate(node => parseFloat(node.style.left));
+    const initial = await left();
+
+    // When
+    await start();
+    await move(0, 40);
+    await page.clock.runFor(250);
+
+    // Then
+    expect(await left()).toBe(initial);
+    await expect(walk).toHaveCount(0);
+
+    // When
+    await move(55);
+    await expect(walk).toBeVisible();
+    await page.clock.runFor(250);
+
+    // Then
+    expect(await left()).toBeGreaterThan(initial);
+    await expect(idle).toBeHidden();
+    const frames = await walk.evaluate(node => {
+      const animations = node.getAnimations();
+      for (const animation of animations) animation.pause();
+      return Array.from({ length: 17 }, (_, frame) => {
+        for (const animation of animations) animation.currentTime = (frame + .5) * 1000 / 12;
+        const css = getComputedStyle(node);
+        return [css.backgroundPositionX, css.backgroundPositionY].map(value => Math.round(parseFloat(value) * .03));
+      });
+    });
+    expect(frames).toEqual(Array.from({ length: 17 }, (_, frame) => [frame % 4, Math.floor(frame / 4) % 4]));
+
+    // When
+    await page.clock.runFor(1000);
+
+    // Then
+    expect(await left()).toBe(22);
+    await expect(idle).toBeVisible();
+    await expect(walk).toHaveCount(0);
+
+    // When
+    await move(-55);
+    await page.clock.runFor(250);
+    await expect(walk).toBeVisible();
+    await end();
+    const released = await left();
+    await page.clock.runFor(250);
+
+    // Then
+    expect(released).toBeLessThan(22);
+    expect(await left()).toBe(released);
+    await expect(idle).toBeVisible();
+    await expect(resident).toHaveCSS('transform', 'matrix(-1, 0, 0, 1, 0, 0)');
+
+    // When
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await start();
+    await move(-55);
+    await page.clock.runFor(250);
+
+    // Then
+    expect(await left()).toBeLessThan(released);
+    await expect(idle).toBeVisible();
+    await expect(walk).toBeHidden();
+    await end();
   });
 }

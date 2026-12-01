@@ -1943,7 +1943,52 @@ label > textarea {
 /* Native 1204px canvas against the 800×640 standing cell; align the first forefoot. */
 .dragon-adult-fire-breath img { position: absolute; display: block; width: 150.5%; max-width: none; height: auto; left: -.90375%; top: -2.65625%; }
 .dragon-resident.is-adult-fire { width: 67%; left: 5%; bottom: 4%; }
+.is-adult-fire-walking .dragon-idle { display: none; }
+.dragon-adult-fire-walk {
+  --walk-cycle: 1.333333333s;
+  aspect-ratio: 5 / 4;
+  background: url('/assets/dragons/adult-fire/walk.webp') no-repeat 0 0 / 400% 400%;
+  animation: dragon-adult-fire-walk-column calc(var(--walk-cycle) / 4) steps(4, jump-none) infinite,
+    dragon-adult-fire-walk-row var(--walk-cycle) steps(4, jump-none) infinite;
+}
+@keyframes dragon-adult-fire-walk-column { to { background-position-x: 100%; } }
+@keyframes dragon-adult-fire-walk-row { to { background-position-y: 100%; } }
+@media (prefers-reduced-motion: reduce) {
+  .is-adult-fire-walking .dragon-idle { display: block; }
+  .dragon-adult-fire-walk { display: none; }
+}
 .dragon-resident.is-adult-thunder { width: 60%; left: 17%; bottom: 4%; }
+.is-adult-thunder-walking .dragon-idle { visibility: hidden; }
+.dragon-adult-thunder-walk {
+  position: absolute;
+  /* Register walk.json's 868×643 cell at (-57, 3) in the 762×644 standing cell. */
+  width: 113.9107612%;
+  aspect-ratio: 868 / 643;
+  left: -7.480315%;
+  top: .4658385%;
+  background-repeat: no-repeat;
+  background-size: 400% 400%;
+  animation: dragon-adult-thunder-walk 1083ms step-end infinite;
+}
+@keyframes dragon-adult-thunder-walk {
+  0% { background-position: 0% 0%; }
+  7.663897% { background-position: 33.333333% 0%; }
+  15.327793% { background-position: 66.666667% 0%; }
+  23.084026% { background-position: 100% 0%; }
+  30.747922% { background-position: 0% 33.333333%; }
+  38.411819% { background-position: 33.333333% 33.333333%; }
+  46.168052% { background-position: 66.666667% 33.333333%; }
+  53.831948% { background-position: 100% 33.333333%; }
+  61.495845% { background-position: 0% 66.666667%; }
+  69.252078% { background-position: 33.333333% 66.666667%; }
+  76.915974% { background-position: 66.666667% 66.666667%; }
+  84.579871% { background-position: 100% 66.666667%; }
+  92.336103% { background-position: 0% 100%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .is-adult-thunder-walking .dragon-idle { visibility: visible; }
+  .dragon-adult-thunder-walk { display: none; animation: none; }
+}
 .dragon-screen .dragon-prop { position: absolute; transform: translate(-50%, -50%); width: 16%; aspect-ratio: 1; padding: 0; border: 2px solid transparent; background: transparent; min-height: 0; border-radius: 12px; user-select: none; z-index: 3; font-size: clamp(24px, 7vw, 52px); }
 .dragon-screen .dragon-prop:disabled { opacity: 1; }
 .dragon-screen .dragon-prop.is-selected { border: 2px dashed #5f7551; }

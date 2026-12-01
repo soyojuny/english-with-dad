@@ -67,6 +67,27 @@ test('번개 성체 서기 시트는 실제 Next worker가 캐시하고 오프�
   expect(offline.chestAlpha).toEqual(Array(60).fill(255));
 });
 
+for (const [element, label, width, height] of [['fire', '불', 3200, 2560], ['thunder', '번개', 3472, 2572]]) {
+  test(`${label} 성체 걷기 시트는 오프라인에서 전체 크기로 디코딩된다`, async ({ context, page, nextApp }) => {
+    // Given
+    await openApp(context, page, nextApp);
+    await controlled(page);
+    await context.setOffline(true);
+
+    // When
+    const size = await page.evaluate(async path => {
+      const response = await fetch(path);
+      const image = await createImageBitmap(await response.blob());
+      const result = [response.status, image.width, image.height];
+      image.close();
+      return result;
+    }, `/assets/dragons/adult-${element}/walk.webp`);
+
+    // Then
+    expect(size).toEqual([200, width, height]);
+  });
+}
+
 test('불 성체 서기 시트는 실제 Next worker가 캐시하고 오프라인에도 제공한다', async ({ context, page, nextApp }) => {
   // Given
   await openApp(context, page, nextApp);
@@ -138,7 +159,7 @@ test('P01-B02: 앱 등록 worker가 shell 자산을 준비하고 온라인 navig
   // When
   const state = await page.evaluate(async () => {
     const registration = await navigator.serviceWorker.getRegistration();
-    const cache = await caches.open('ewd-reading-v44');
+    const cache = await caches.open('ewd-reading-v45');
     return { script: registration.active.scriptURL, scope: registration.scope,
       paths: (await cache.keys()).map(request => new URL(request.url).pathname).sort() };
   });
@@ -160,9 +181,11 @@ test('P01-B02: 앱 등록 worker가 shell 자산을 준비하고 온라인 navig
     '/assets/dragons/props/lava-crystal.webp',
     '/assets/dragons/adult-fire.webp',
     '/assets/dragons/adult-fire/standing.webp',
+    '/assets/dragons/adult-fire/walk.webp',
     ...Array.from({ length: 76 }, (_, frame) => `/assets/dragons/adult-fire/breath/${String(frame + 1).padStart(3, '0')}.webp`),
     ...Array.from({ length: 62 }, (_, frame) => `/assets/dragons/adult-fire/tail-attack/${String(frame + 1).padStart(3, '0')}.webp`),
     '/assets/dragons/adult-thunder/stand.webp',
+    '/assets/dragons/adult-thunder/walk.webp',
     ...Array.from({ length: 55 }, (_, frame) => `/assets/dragons/adult-thunder/tail-attack/${String(frame + 1).padStart(3, '0')}.webp`),
     ...[1, 4, ...Array.from({ length: 22 }, (_, i) => i + 6), 28, 30, 32, 33, 35, 37, 39, 41, 43, 44].map(frame => `/assets/dragons/adult-thunder/flight/${String(frame).padStart(3, '0')}.webp`),
     ...[1, 4, 7, 10, 13, 16, 19, 22, 25, 27, 30, 33, 36, 39, 41, 43, 45, 47].map(frame => `/assets/dragons/adult-thunder/move/${String(frame).padStart(3, '0')}.webp`),

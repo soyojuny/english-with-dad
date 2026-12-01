@@ -249,13 +249,17 @@ test.each(["pointerCancel", "lostPointerCapture"] as const)("%s 시 전환 중�
 test("지상·오른쪽 클릭·미세한 드래그·세로 드래그는 수평 비행을 시작하지 않는다", async () => {
   // Given
   render(<DragonScene dragon={dragon} decor={decor} catalog={[]} />);
-  const scene = screen.getByLabelText("드래곤의 공간"); scene.setPointerCapture = vi.fn();
-  // When: ground input is ignored.
+  const scene = screen.getByLabelText("드래곤의 공간");
+  const capturePointer = vi.fn();
+  scene.setPointerCapture = capturePointer;
+  // When: drag on the ground and release before takeoff.
   fireEvent.pointerDown(scene, { pointerId: 1, button: 0, clientX: 100, clientY: 100 });
   fireEvent.pointerMove(scene, { pointerId: 1, clientX: 140, clientY: 100 });
+  fireEvent.pointerUp(scene, { pointerId: 1 });
   // Then
   expect(image()).toBeNull();
-  expect(scene.setPointerCapture).not.toHaveBeenCalled();
+  expect(capturePointer).toHaveBeenCalledExactlyOnceWith(1);
+  capturePointer.mockClear();
   await act(async () => fireEvent.click(screen.getByRole("button", { name: "날기" })));
   for (let i = 0; i < takeoff.length; i++) await tick();
   // When

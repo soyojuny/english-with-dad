@@ -5,4 +5,24 @@
 .showcase label { display: inline-grid; gap: 4px; }
 .showcase select { min-height: 44px; padding: 6px 10px; font: inherit; }
 .showcase-paused .dragon-motion-layer, .showcase-paused .is-walking, .showcase-paused .dragon-walk, .showcase-paused .dragon-walk-frame, .showcase-paused .dragon-adult-standing { animation-play-state: paused; }
+.showcase-walk { max-width: 900px; margin-top: 24px; }
+.showcase-walk-sprite {
+  aspect-ratio: 1204 / 679;
+  margin-top: 12px;
+  background: url("./thunder-walk.webp") no-repeat 0 0 / 1300% 100%;
+  animation: showcase-thunder-walk 1083ms steps(13, jump-none) infinite;
+}
+@keyframes showcase-thunder-walk {
+  to { background-position-x: 100%; }
+}
+.showcase-fire-walk {
+  --walk-cycle: 1.333333333s;
+  aspect-ratio: 1200 / 605;
+  background: url("./fire-walk.webp") no-repeat 0 0 / 400% 400%;
+  animation: showcase-fire-walk-column calc(var(--walk-cycle) / 4) steps(4, jump-none) infinite,
+    showcase-fire-walk-row var(--walk-cycle) steps(4, jump-none) infinite;
+}
+@keyframes showcase-fire-walk-column { to { background-position-x: 100%; } }
+@keyframes showcase-fire-walk-row { to { background-position-y: 100%; } }
+@media (prefers-reduced-motion: reduce) { .showcase-fire-walk { animation: none; } }
 @media (max-width: 1100px) { .showcase { padding: 12px; } .showcase-grid { grid-template-columns: 1fr; } }

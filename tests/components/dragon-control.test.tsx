@@ -186,11 +186,13 @@ test("앉은 무속성 아기가 불 속성을 선택하면 서기로 초기화�
 test.each([
   { name: "불 알", days: 0, element: "fire" as const, editing: false, enabled: false },
   { name: "불 아기 마지막 날", days: 17, element: "fire" as const, editing: false, enabled: true },
-  { name: "불 성체 첫날", days: 18, element: "fire" as const, editing: false, enabled: false },
+  { name: "불 성체 첫날", days: 18, element: "fire" as const, editing: false, enabled: true },
+  { name: "꾸미는 중인 불 성체", days: 18, element: "fire" as const, editing: true, enabled: false },
   { name: "번개 알", days: 0, element: "thunder" as const, editing: false, enabled: false },
   { name: "번개 아기", days: 6, element: "thunder" as const, editing: false, enabled: true },
   { name: "번개 아기 마지막 날", days: 17, element: "thunder" as const, editing: false, enabled: true },
-  { name: "번개 성체 첫날", days: 18, element: "thunder" as const, editing: false, enabled: false },
+  { name: "번개 성체 첫날", days: 18, element: "thunder" as const, editing: false, enabled: true },
+  { name: "꾸미는 중인 번개 성체", days: 18, element: "thunder" as const, editing: true, enabled: false },
   { name: "꾸미는 중인 번개 아기", days: 6, element: "thunder" as const, editing: true, enabled: false },
   { name: "얼음 알", days: 0, element: "ice" as const, editing: false, enabled: false },
   { name: "얼음 아기", days: 6, element: "ice" as const, editing: false, enabled: true },
@@ -206,7 +208,7 @@ test.each([
   act(() => vi.advanceTimersByTime(10000));
   // Then
   expect(screen.getByLabelText("드래곤의 공간").className.includes("is-controllable")).toBe(enabled);
-  expect(!!screen.queryByLabelText("쉬는 아기 드래곤")).toBe(enabled && (element === "fire" || element === "thunder" || element === "ice"));
+  expect(!!screen.queryByLabelText("쉬는 아기 드래곤")).toBe(enabled && days < 18 && (element === "fire" || element === "thunder" || element === "ice"));
 });
 
 for (const element of ["thunder", "ice"] as const) {
