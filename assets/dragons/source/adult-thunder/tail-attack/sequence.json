@@ -1,0 +1,446 @@
+{
+  "width": 1204,
+  "height": 679,
+  "frames": [
+    {
+      "file": "001.png",
+      "originalFile": "tmp_dragon/번개 속성/꼬리 공격/꼬리공격 001.png",
+      "originalSha256": "2f83737379440ca32b0cb8612b0ed8e5abf79f565132d62781baa2ce5af9cd62",
+      "rgbaSha256": "98d19eec4d47036eee5e7d114bcb54f5e4ed092be372a3ef0158346a43370da8",
+      "opaque": 238665,
+      "translucent": 2949
+    },
+    {
+      "file": "002.png",
+      "originalFile": "tmp_dragon/번개 속성/꼬리 공격/꼬리공격 002.png",
+      "originalSha256": "a10f8a07337716f407a530584cb11fff6099f01b538ad6c408b8f9e89f9a251d",
+      "rgbaSha256": "c554843ad85870fab495e8aba07154391ca1cd98425ca2d1b255a3e2b6014f8a",
+      "opaque": 237222,
+      "translucent": 3472
+    },
+    {
+      "file": "003.png",
+      "originalFile": "tmp_dragon/번개 속성/꼬리 공격/꼬리공격 003.png",
+      "originalSha256": "29af3ece69fa6b15adcfc89b14da11c89ad49c352e57b45974440b3579655714",
+      "rgbaSha256": "c97c882b9425c28f48dc8b2916f22104fda37767b12ecadc8248fd8973393a94",
+      "opaque": 234842,
+      "translucent": 3401
+    },
+    {
+      "file": "004.png",
+      "originalFile": "tmp_dragon/번개 속성/꼬리 공격/꼬리공격 004.png",
+      "originalSha256": "560962816909d09250888e4f85036cd8dd845781c1112509ed86e020c0b90fbf",
+      "rgbaSha256": "53e0763fbccd31d64877a5f7628779db057b7a755c2e6f5c68fb2c3d9a96198f",
+      "opaque": 232502,
+      "translucent": 3477
+    },
+    {
+      "file": "005.png",
+      "originalFile": "tmp_dragon/번개 속성/꼬리 공격/꼬리공격 005.png",
+      "originalSha256": "3bb4e949aa5750a1bc6b60aa2066c157fc4224463b82656b6d6a7a3607c7c8f4",
+      "rgbaSha256": "ef77c0aa3564a1585e5bc3b02b1e2e98a8e913e99b986942182972b64bac15ca",
+      "opaque": 228873,
+      "translucent": 3397
+    },
+    {
+      "file": "006.png",
+      "originalFile": "tmp_dragon/번개 속성/꼬리 공격/꼬리공격 006.png",
+      "originalSha256": "31357c54e6dfab463b8cdd61d402f348c0a2cce9253263f55475bc6ef4810903",
+      "rgbaSha256": "24b9475e4d89881449bdb00276dc5458949bba743c21439caf2ddc7fcf3bf140",
+      "opaque": 227287,
+      "translucent": 3400
+    },
+    {
+      "file": "007.png",
+      "originalFile": "tmp_dragon/번개 속성/꼬리 공격/꼬리공격 007.png",
+      "originalSha256": "9a2211eeb0f6a7650ab4a9a6e890059a45f672d9080db4336152c229680566ff",
+      "rgbaSha256": "ecda2bdcf4b76e7019ee845ad81970369f21c4b667de4b9bcec0268cf450214d",
+      "opaque": 224836,
+      "translucent": 6889
+    },
+    {
+      "file": "008.png",
+      "originalFile": "tmp_dragon/번개 속성/꼬리 공격/꼬리공격 008.png",
+      "originalSha256": "baa4d1458e4c5e3e94551327cc1b2017811bc475ba52e4c5fc27274c47ffc3d3",
+      "rgbaSha256": "b4b932619f9e9438cd9668be68fe56bd58cd533a844b14b781c732a608953264",
+      "opaque": 222833,
+      "translucent": 13701
+    },
+    {
+      "file": "009.png",
+      "originalFile": "tmp_dragon/번개 속성/꼬리 공격/꼬리공격 009.png",
+      "originalSha256": "edc71c9749459c230863fb7ba435b3e087a44705c8a13774287e999ad9837e76",
+      "rgbaSha256": "fe0a3ebea5457d21079044950ce7e5b8d14b2568b9242f115ff7a4f08635df72",
+      "opaque": 221601,
+      "translucent": 17678
+    },
+    {
+      "file": "010.png",
+      "originalFile": "tmp_dragon/번개 속성/꼬리 공격/꼬리공격 010.png",
+      "originalSha256": "3e3da221f9c16fc0e38aa7d9b5e160b6b79fdac7d400cfb2727422899722d15b",
+      "rgbaSha256": "3a8ccf4b159931ab1c4c78250fc4a6f4f173481ac6d7b85cf2ed699784b7bda2",
+      "opaque": 221067,
+      "translucent": 23211
+    },
+    {
+      "file": "011.png",
+      "originalFile": "tmp_dragon/번개 속성/꼬리 공격/꼬리공격 011.png",
+      "originalSha256": "7e3b93220e3529837f81d16c12858ca60abcfd59d8ce1d91ddd9214d7ef571ab",
+      "rgbaSha256": "df4fa57e43336b61c1acded35689929bd4c33c94aa95e8c7e27a0621bfaedbc2",
+      "opaque": 221423,
+      "translucent": 16974
+    },
+    {
+      "file": "012.png",
+      "originalFile": "tmp_dragon/번개 속성/꼬리 공격/꼬리공격 012.png",
+      "originalSha256": "1e542a1518a96c195869bd8da54a22294649a59c8d91e32822aa8829980cc423",
+      "rgbaSha256": "64fe86f7da5df235b2fb44056918eecab3a8efbfb89b40c6304ea137d1697272",
+      "opaque": 222298,
+      "translucent": 33347
+    },
+    {
+      "file": "013.png",
+      "originalFile": "tmp_dragon/번개 속성/꼬리 공격/꼬리공격 013.png",
+      "originalSha256": "8a0a207168f0289ef48dc31e025df105a41dfd08d2d1873cdf8d2d56fb6d8648",
+      "rgbaSha256": "2e0accfe58432df9518a6b2cdf8d4eafb2a922b376728cd924f0fe3ebfe08a37",
+      "opaque": 226402,
+      "translucent": 52159
+    },
+    {
+      "file": "014.png",
+      "originalFile": "tmp_dragon/번개 속성/꼬리 공격/꼬리공격 014.png",
+      "originalSha256": "f0ffbc91a254b56b0cf172fe522f62763fad91b0805ff635161201488203c03c",
+      "rgbaSha256": "9c9541627ac0f53cdd802ae7051e2fb9785203154eab28a9f8d5c505448ee510",
+      "opaque": 231125,
+      "translucent": 51602
+    },
+    {
+      "file": "015.png",
+      "originalFile": "tmp_dragon/번개 속성/꼬리 공격/꼬리공격 015.png",
+      "originalSha256": "cd7569327d2bcf2a482c8777eb7ce548eceeadcd01f751203d8346bb8c7d1344",
+      "rgbaSha256": "79471d1d71d6e0a6660ac770acea9ed3cb26802b660b45ec99a8a93671580c9d",
+      "opaque": 224877,
+      "translucent": 47252
+    },
+    {
+      "file": "016.png",
+      "originalFile": "tmp_dragon/번개 속성/꼬리 공격/꼬리공격 016.png",
+      "originalSha256": "a067dbda9f52502a34467bfbdc4a6512b02c9f2074911eb980e307f377f4641e",
+      "rgbaSha256": "7b667af261db2bedd6c661b9390d39333bfccfd334f3abdf43f1e39484002eaa",
+      "opaque": 194633,
+      "translucent": 78962
+    },
+    {
+      "file": "017.png",
+      "originalFile": "tmp_dragon/번개 속성/꼬리 공격/꼬리공격 017.png",
+      "originalSha256": "307b3b74da07f1526e72c377e8901dd8e4c0c438de6d18e90b413d8b68ef22e5",
+      "rgbaSha256": "55a90eb8856f7fca401043770ff41721c22bd5295d0ef69763650a78f23d0502",
+      "opaque": 192905,
+      "translucent": 81287
+    },
+    {
+      "file": "018.png",
+      "originalFile": "tmp_dragon/번개 속성/꼬리 공격/꼬리공격 018.png",
+      "originalSha256": "bdacab6ddbbb75a84982640d57406c5df662aef5e55d65423e59b30d89795079",
+      "rgbaSha256": "f83b25e8bedb7a702eed4cd66302d384ced643fd92ce6b068098b1b1569fa85e",
+      "opaque": 218627,
+      "translucent": 84839
+    },
+    {
+      "file": "019.png",
+      "originalFile": "tmp_dragon/번개 속성/꼬리 공격/꼬리공격 019.png",
+      "originalSha256": "b0eea192f9ebbc799093011403d0ec6bbc60e164de890b3857b2faaafa410bd5",
+      "rgbaSha256": "3f85147d7a21dd93d7bb6d899ca60ae6784cff3e75e668b4c8429380486ab34e",
+      "opaque": 233190,
+      "translucent": 118811
+    },
+    {
+      "file": "020.png",
+      "originalFile": "tmp_dragon/번개 속성/꼬리 공격/꼬리공격 020.png",
+      "originalSha256": "689d40f99efc135a652e74103759f667fe7534379a177a680393f837b146d467",
+      "rgbaSha256": "b18cefa50927cc48b77ceb4837e9870d74e38276e5c18332c489d583cbf4b305",
+      "opaque": 255324,
+      "translucent": 195983
+    },
+    {
+      "file": "021.png",
+      "originalFile": "tmp_dragon/번개 속성/꼬리 공격/꼬리공격 021.png",
+      "originalSha256": "c71137b70fa14cfe4fa9e6905b6c2986109924622a7eb347f38bc14f823578af",
+      "rgbaSha256": "37f2e3faf42915f359449dd3c3e229c9357be43a3353745b74e94252c30dec46",
+      "opaque": 269342,
+      "translucent": 244568
+    },
+    {
+      "file": "022.png",
+      "originalFile": "tmp_dragon/번개 속성/꼬리 공격/꼬리공격 022.png",
+      "originalSha256": "a61537fe35b51c447ee2db252e5d1c51a16ef845af3c4a3ce20082c220b7fce2",
+      "rgbaSha256": "f94f6d7c9a04837d299b4b820cc2ad496dc952c1811cf59c0907ff60f31de8af",
+      "opaque": 287053,
+      "translucent": 287177
+    },
+    {
+      "file": "023.png",
+      "originalFile": "tmp_dragon/번개 속성/꼬리 공격/꼬리공격 023.png",
+      "originalSha256": "2c1facb383e59607b663389366a9f52dc6d489ac0dc8d492edf3236b9d608950",
+      "rgbaSha256": "3a1b36e2c03dd0340a2f25e1abefec862f9ef93bb772f3d635087b889f38dde0",
+      "opaque": 283290,
+      "translucent": 261086
+    },
+    {
+      "file": "024.png",
+      "originalFile": "tmp_dragon/번개 속성/꼬리 공격/꼬리공격 024.png",
+      "originalSha256": "d50856e6702ebbd182dca800643773435f9a96cd9db5d27c832d6c2bed0b0db8",
+      "rgbaSha256": "2221eef28e213ded8135c42ca98378aac2c26cb4e61adc6ea3423ee8888e6d43",
+      "opaque": 252799,
+      "translucent": 265909
+    },
+    {
+      "file": "025.png",
+      "originalFile": "tmp_dragon/번개 속성/꼬리 공격/꼬리공격 025.png",
+      "originalSha256": "697ff9f738c95cf8483b4c9019319a4ac3c5e5441d071270e4ddfd9005db322a",
+      "rgbaSha256": "0989992d4c2f9fe33737a8ab7739d6157691c7f41e8db774d132e3500f4ab704",
+      "opaque": 228541,
+      "translucent": 242806
+    },
+    {
+      "file": "026.png",
+      "originalFile": "tmp_dragon/번개 속성/꼬리 공격/꼬리공격 026.png",
+      "originalSha256": "abfc8ed20ffe59714a2c0cb529f5862f616a93c0cd0f0dde5be28d981051b6c7",
+      "rgbaSha256": "070d7b6fdb841f337be2458f0c692e952d4b199a9f5ab06e2d76e6cecd7bd5f1",
+      "opaque": 227407,
+      "translucent": 157738
+    },
+    {
+      "file": "027.png",
+      "originalFile": "tmp_dragon/번개 속성/꼬리 공격/꼬리공격 027.png",
+      "originalSha256": "b67bffe7c81ce63dabaa1fe99f618f9d14ffddbf20b32a0238929e8afccddae6",
+      "rgbaSha256": "558f82480bff8326c7965fc41de95ded337aa9d5fb33be21d02bcde5f2af538b",
+      "opaque": 234923,
+      "translucent": 113379
+    },
+    {
+      "file": "028.png",
+      "originalFile": "tmp_dragon/번개 속성/꼬리 공격/꼬리공격 028.png",
+      "originalSha256": "6ab24f5e441ab009454d7eab87e9c0602ab084737bfc6714f0e78a9296a92388",
+      "rgbaSha256": "9396180f6b987783b2ad53e25d1d9aea1598efd473dd10196c9ab403f9143535",
+      "opaque": 261226,
+      "translucent": 80585
+    },
+    {
+      "file": "029.png",
+      "originalFile": "tmp_dragon/번개 속성/꼬리 공격/꼬리공격 029.png",
+      "originalSha256": "8285f0268f48b07434943b2b36bc6c7a7833a198fd3333fc54eb56d210277447",
+      "rgbaSha256": "90c24f08b1bce882d244a3697aafed04d3d468aef477f1e3bc7fbb16b51e38d0",
+      "opaque": 272518,
+      "translucent": 95386
+    },
+    {
+      "file": "030.png",
+      "originalFile": "tmp_dragon/번개 속성/꼬리 공격/꼬리공격 030.png",
+      "originalSha256": "9996a17767781b2bf262cd0ef69c25996a24439535baa075d958fa224c1930f9",
+      "rgbaSha256": "d4d5f3741225aa328d2338bbec5bcf48fc003184a4bea08e17e5de7c7e086891",
+      "opaque": 267638,
+      "translucent": 82836
+    },
+    {
+      "file": "031.png",
+      "originalFile": "tmp_dragon/번개 속성/꼬리 공격/꼬리공격 031.png",
+      "originalSha256": "3e3af93d9b9e28eedf95b71a78364b1458ee597e5cc6bb536e5149e5b792577a",
+      "rgbaSha256": "a417da6e7f2bedc019f8f748ab5bbdc6049d2334b0b371c94cee940acff65232",
+      "opaque": 273334,
+      "translucent": 75859
+    },
+    {
+      "file": "032.png",
+      "originalFile": "tmp_dragon/번개 속성/꼬리 공격/꼬리공격 032.png",
+      "originalSha256": "9318f25238be5e81efb72cc92ba8573a150daf524ea15b0dc389ce6a3e17e4a2",
+      "rgbaSha256": "5238a03c99f988adee38278db8f5574e1c37721ea85e419900c1845e6e4267b3",
+      "opaque": 269818,
+      "translucent": 64612
+    },
+    {
+      "file": "033.png",
+      "originalFile": "tmp_dragon/번개 속성/꼬리 공격/꼬리공격 033.png",
+      "originalSha256": "b97c0d10e4593f991b41b111cbb64d80c6e306d9d94ade19a3ebc3f1cc8325e1",
+      "rgbaSha256": "2f3b405c51333ec7a96c12e5f2818e32305dd31f11884b7f8a29c6ac656c0e01",
+      "opaque": 261081,
+      "translucent": 36196
+    },
+    {
+      "file": "034.png",
+      "originalFile": "tmp_dragon/번개 속성/꼬리 공격/꼬리공격 034.png",
+      "originalSha256": "e0f8ed768f4445e7ac6a36516fe33f3452bdde82f9493f812e12b1c2149eabb9",
+      "rgbaSha256": "6d80908205b9aa97071c93b047e1daec4aaae0a36724cda61a3befd10d38f770",
+      "opaque": 248259,
+      "translucent": 25676
+    },
+    {
+      "file": "035.png",
+      "originalFile": "tmp_dragon/번개 속성/꼬리 공격/꼬리공격 035.png",
+      "originalSha256": "de4f9c3ec549e29dac6cd232f48492a4ed9fb4542862881d96f5080cad732a78",
+      "rgbaSha256": "fee927f513b68b7ec690ac7f83b712c2d8dfd54b9a8d479570350a6d09ad5ba4",
+      "opaque": 237031,
+      "translucent": 15648
+    },
+    {
+      "file": "036.png",
+      "originalFile": "tmp_dragon/번개 속성/꼬리 공격/꼬리공격 036.png",
+      "originalSha256": "6eaeaf75c6adc850011b39a179037613e026f740b67010ae8b291a5d7b78e458",
+      "rgbaSha256": "164c8ab18c248011c82e1aa5904a3761b5312ecd8286286d3df00358ffd938ca",
+      "opaque": 231664,
+      "translucent": 13219
+    },
+    {
+      "file": "037.png",
+      "originalFile": "tmp_dragon/번개 속성/꼬리 공격/꼬리공격 037.png",
+      "originalSha256": "b6a302c6bfc8199311e0d13261fa65910bb349231c62f2d7483ca484c6446247",
+      "rgbaSha256": "bfa69c25bb35d078259d4daa760445cae5fd618f531cbafdb2de70509b2a58be",
+      "opaque": 227395,
+      "translucent": 11856
+    },
+    {
+      "file": "038.png",
+      "originalFile": "tmp_dragon/번개 속성/꼬리 공격/꼬리공격 038.png",
+      "originalSha256": "375bec0a686e4460a1594056f9e1abda1453dd9ed75e7bf57f8f5caac9849a3c",
+      "rgbaSha256": "a62a5aff0eb6fc081df03f2eccd0d4fa87b1805b53491dd54f44cdcb770e854c",
+      "opaque": 226370,
+      "translucent": 9623
+    },
+    {
+      "file": "039.png",
+      "originalFile": "tmp_dragon/번개 속성/꼬리 공격/꼬리공격 039.png",
+      "originalSha256": "041b63d4b97cca1538eb88edc133739ebbde7e1f5e71efda6282d870395157d1",
+      "rgbaSha256": "20bf4bfcc6e1d90e9470ea033baa7f62b896a7421c009caace8de43ce98e8ad4",
+      "opaque": 224767,
+      "translucent": 8571
+    },
+    {
+      "file": "040.png",
+      "originalFile": "tmp_dragon/번개 속성/꼬리 공격/꼬리공격 040.png",
+      "originalSha256": "dea623e74a286f34f55fed8eccebfa56e669216e9f124862537288ea58db5360",
+      "rgbaSha256": "d221514bfc233ef7be749fc7667e8b999b34f0c29bf15316496bc01dfde5dc63",
+      "opaque": 227060,
+      "translucent": 7725
+    },
+    {
+      "file": "041.png",
+      "originalFile": "tmp_dragon/번개 속성/꼬리 공격/꼬리공격 041.png",
+      "originalSha256": "44fa89aed3876270853ca38d50523f978cc746ec49474c263b531152d3dfc33f",
+      "rgbaSha256": "9b67d1eac979a660aeb83adc762cfd9a736c2bae135012e06e4a2a7c0d8743df",
+      "opaque": 230334,
+      "translucent": 7928
+    },
+    {
+      "file": "042.png",
+      "originalFile": "tmp_dragon/번개 속성/꼬리 공격/꼬리공격 042.png",
+      "originalSha256": "f0126c5b4d0e0027a43bfcf962119f046c9e008a21072bd697d0599ed56a08ee",
+      "rgbaSha256": "59800df7a8c6f8c02e91313f614b2cd78768d6126a5d812241231ad7e642867d",
+      "opaque": 232600,
+      "translucent": 22631
+    },
+    {
+      "file": "043.png",
+      "originalFile": "tmp_dragon/번개 속성/꼬리 공격/꼬리공격 043.png",
+      "originalSha256": "bb4917503c5d505d1c005f17994ce1781c0e176cef57d35fbb394fa77fda8213",
+      "rgbaSha256": "e4bb0ef5ef6ec4bc555fb5b9298535667bee60f5ab4d4bb094cf1bfcc522b340",
+      "opaque": 234068,
+      "translucent": 11474
+    },
+    {
+      "file": "044.png",
+      "originalFile": "tmp_dragon/번개 속성/꼬리 공격/꼬리공격 044.png",
+      "originalSha256": "2a5eb2ec0ea47600d0239e0d7ef888ae47e4815c29a740a4f3f1feeddff8644a",
+      "rgbaSha256": "a46eebf582592835345c1d06d3a365906e6623b6cdecad9ed1b6261e24a162b7",
+      "opaque": 235964,
+      "translucent": 12832
+    },
+    {
+      "file": "045.png",
+      "originalFile": "tmp_dragon/번개 속성/꼬리 공격/꼬리공격 045.png",
+      "originalSha256": "164c0aaf7cacbc2f3667260c56e5f8f48da38f11a0594c647b6bf5e189161be2",
+      "rgbaSha256": "7736281e1256d971f5f100040c1d8f785ab3fa032cd132de7297372902c09641",
+      "opaque": 236378,
+      "translucent": 8954
+    },
+    {
+      "file": "046.png",
+      "originalFile": "tmp_dragon/번개 속성/꼬리 공격/꼬리공격 046.png",
+      "originalSha256": "9a6945b5259f000256a8a9e5ddc143a83c5b709c25e6444bef61fa16bd93941c",
+      "rgbaSha256": "67219dce55af5cfdef48fe47d0f4b95931ee526d5ba9acb4f4bff625e071bede",
+      "opaque": 236036,
+      "translucent": 9889
+    },
+    {
+      "file": "047.png",
+      "originalFile": "tmp_dragon/번개 속성/꼬리 공격/꼬리공격 047.png",
+      "originalSha256": "bfb519b25562e33b135a9f66f59d418d4c5d839c2e20588df15e4cb28973eb15",
+      "rgbaSha256": "7ed7f82bd2c1e5409c4a0125200f26c47a91432adf78d6df3efd65da21ef3ca1",
+      "opaque": 234064,
+      "translucent": 8284
+    },
+    {
+      "file": "048.png",
+      "originalFile": "tmp_dragon/번개 속성/꼬리 공격/꼬리공격 048.png",
+      "originalSha256": "72ec7867d5d25abef4e482c60d3407066f4571e06b0dce0bd332a825d010a99b",
+      "rgbaSha256": "40111fb547e5b8a9fe3dbcd9af6d6fbd919e8d59839fbb1871bbe08a34a91e70",
+      "opaque": 227065,
+      "translucent": 8338
+    },
+    {
+      "file": "049.png",
+      "originalFile": "tmp_dragon/번개 속성/꼬리 공격/꼬리공격 049.png",
+      "originalSha256": "b18d786bcbed58097a24080d9ed9fe43636cca159c6bbc2858ee6cfe1b9347f8",
+      "rgbaSha256": "675497856addf1a7122d077527a3de9656be343d9797e29cb511723612bc6090",
+      "opaque": 224811,
+      "translucent": 3375
+    },
+    {
+      "file": "050.png",
+      "originalFile": "tmp_dragon/번개 속성/꼬리 공격/꼬리공격 050.png",
+      "originalSha256": "9e7666918c3c8a1c87378c53ae93d2b71b42c265c2395e69ef437f0153af19fb",
+      "rgbaSha256": "5a16f205567b55c535c8ef16255c21f0c1b57c2614868ea93c41c95c277928c9",
+      "opaque": 224733,
+      "translucent": 3237
+    },
+    {
+      "file": "051.png",
+      "originalFile": "tmp_dragon/번개 속성/꼬리 공격/꼬리공격 051.png",
+      "originalSha256": "b5d11295a8f80f4e7b6103712d2acd5d42d5690b6cd61a38830474ffaca7039e",
+      "rgbaSha256": "48a7eaf6623b21b79175b77b10dffa5cc50a192c07b9fd517f7e6db0558731a3",
+      "opaque": 225752,
+      "translucent": 3077
+    },
+    {
+      "file": "052.png",
+      "originalFile": "tmp_dragon/번개 속성/꼬리 공격/꼬리공격 052.png",
+      "originalSha256": "633db70ef20c20a26270d852b317286936ccff4dc2a318b55b2cb51dd875d22c",
+      "rgbaSha256": "4bb8bf5da04bc296d7c1b566e92ba789484198f92cf1b0d49c0ac683047ebcfa",
+      "opaque": 229902,
+      "translucent": 3568
+    },
+    {
+      "file": "053.png",
+      "originalFile": "tmp_dragon/번개 속성/꼬리 공격/꼬리공격 053.png",
+      "originalSha256": "de05b29ac941c2f25cf2a14359f4aa1ad87307feb48d106c680d5e6277f5030b",
+      "rgbaSha256": "c9597e4caa8be30b1ab85eb37ca4b3b573f526ca3db6454dc91132b0f876662e",
+      "opaque": 233144,
+      "translucent": 3659
+    },
+    {
+      "file": "054.png",
+      "originalFile": "tmp_dragon/번개 속성/꼬리 공격/꼬리공격 054.png",
+      "originalSha256": "103f5010009270c125f3ec33d28f08f17a8ff1651bef9c9c9157db8818340ee8",
+      "rgbaSha256": "f8bbb91731db317d1968add1512ddb0edfffc05844f529c83da5bf7e129db843",
+      "opaque": 235525,
+      "translucent": 3453
+    },
+    {
+      "file": "055.png",
+      "originalFile": "tmp_dragon/번개 속성/꼬리 공격/꼬리공격 055.png",
+      "originalSha256": "a41ae1d209890462f3a1527bb043465c9952d7010cbde6e65036b057f6e2bb19",
+      "rgbaSha256": "a178d59d9c5bd0dcc30451f549176016b81c95c54686be47d6dd2b4688170580",
+      "opaque": 236741,
+      "translucent": 3266
+    }
+  ]
+}

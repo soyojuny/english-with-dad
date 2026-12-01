@@ -1,6 +1,7 @@
 import { act, renderHook } from "@testing-library/react";
 import { beforeEach, expect, test, vi } from "vitest";
-import { useAdultFireBreath } from "../../app/use-adult-fire-breath";
+import { adultFireBreath } from "../../lib/dragon-adult-breath";
+import { useAdultDragonSequence } from "../../app/use-adult-dragon-sequence";
 const decode = vi.fn();
 beforeEach(() => {
   vi.useFakeTimers();
@@ -11,7 +12,7 @@ beforeEach(() => {
 
 test("76개 자세를 순서대로 한 번 표시하고 서기로 돌아온다", async () => {
   // Given
-  const { result, unmount } = renderHook(() => useAdultFireBreath(true, "fire", false));
+  const { result, unmount } = renderHook(() => useAdultDragonSequence(true, "fire", false, adultFireBreath));
   // When
   await act(async () => result.current.start());
   // Then
@@ -27,7 +28,7 @@ test("느린 이미지 로딩은 앞 자세를 유지하고 준비된 다음 자
   // Given
   let resolveNext!: () => void;
   decode.mockImplementationOnce(() => Promise.resolve()).mockImplementationOnce(() => new Promise<void>(resolve => { resolveNext = resolve; }));
-  const { result } = renderHook(() => useAdultFireBreath(true, "fire", false));
+  const { result } = renderHook(() => useAdultDragonSequence(true, "fire", false, adultFireBreath));
   await act(async () => result.current.start());
   // When
   await act(async () => vi.advanceTimersByTimeAsync(1000));
@@ -39,7 +40,7 @@ test("느린 이미지 로딩은 앞 자세를 유지하고 준비된 다음 자
 
 test("일시정지는 현재 자세를 유지하고 재개하면 다음 자세로 진행한다", async () => {
   // Given
-  const { result, rerender } = renderHook(({ paused }) => useAdultFireBreath(true, "fire", paused), { initialProps: { paused: false } });
+  const { result, rerender } = renderHook(({ paused }) => useAdultDragonSequence(true, "fire", paused, adultFireBreath), { initialProps: { paused: false } });
   await act(async () => result.current.start());
   await act(async () => vi.advanceTimersByTimeAsync(84));
   // When
@@ -55,7 +56,7 @@ test("일시정지는 현재 자세를 유지하고 재개하면 다음 자세�
 test("이미지 오류는 서기로 복귀하고 다음 요청에서 다시 시도한다", async () => {
   // Given
   decode.mockRejectedValue(new Error("decode failed"));
-  const { result } = renderHook(() => useAdultFireBreath(true, "fire", false));
+  const { result } = renderHook(() => useAdultDragonSequence(true, "fire", false, adultFireBreath));
   // When
   await act(async () => result.current.start());
   // Then
@@ -68,7 +69,7 @@ test("이미지 오류는 서기로 복귀하고 다음 요청에서 다시 시�
 test("움직임 줄이기는 최대 발사 자세만 300ms 표시한다", async () => {
   // Given
   vi.stubGlobal("matchMedia", vi.fn(() => ({ matches: true, addEventListener: vi.fn(), removeEventListener: vi.fn() })));
-  const { result } = renderHook(() => useAdultFireBreath(true, "fire", false));
+  const { result } = renderHook(() => useAdultDragonSequence(true, "fire", false, adultFireBreath));
   // When
   await act(async () => result.current.start());
   await act(async () => vi.advanceTimersByTimeAsync(299));
@@ -80,7 +81,7 @@ test("움직임 줄이기는 최대 발사 자세만 300ms 표시한다", async 
 
 test("백그라운드·선택 전환·자격 해제는 재생을 취소하고 숨긴 화면은 시작하지 않는다", async () => {
   // Given
-  const { result, rerender } = renderHook(({ enabled, key }) => useAdultFireBreath(enabled, key, false), { initialProps: { enabled: true, key: "one" } });
+  const { result, rerender } = renderHook(({ enabled, key }) => useAdultDragonSequence(enabled, key, false, adultFireBreath), { initialProps: { enabled: true, key: "one" } });
   await act(async () => result.current.start());
   // When
   const hidden = vi.spyOn(document, "hidden", "get").mockReturnValue(true);

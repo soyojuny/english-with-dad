@@ -11,6 +11,11 @@ export function canUseAdultFireBreath(dragon: Pick<Dragon, "days" | "element" | 
   return dragon.element === "fire" && adultDragonSkills(dragon).includes("breath");
 }
 
+export const adultFireBreath = {
+  frames: adultFireBreathFrames, frameMs: adultFireBreathFrameMs, reducedFrame: adultFireBreathReducedFrame,
+  artwork: adultFireBreathArtwork,
+};
+
 export const adultThunderBreath = {
   frames: 83, frameMs: 1000 / 12, reducedFrame: 59,
   artwork: (frame: number) => `/assets/dragons/adult-thunder/breath/${String(frame + 1).padStart(3, "0")}.webp`,

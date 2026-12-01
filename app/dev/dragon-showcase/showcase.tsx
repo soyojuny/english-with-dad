@@ -29,7 +29,7 @@ function Panel({ title, background }: { title: string; background: string }) {
   const [clone, setClone] = useState(false);
   const [food, setFood] = useState(false);
   const decor = { ...defaultDragonDecor(), background: { ...defaultDragonDecor().background, itemId: background } };
-  const dragon: Dragon = { id: title, egg, days, element: element === "neutral" ? null : element, selectedDate: "", decor, version: 0, upgradedSkills: days >= 18 ? [...(breath ? ["breath" as const] : []), ...(flight ? ["fly" as const] : [])] : [], skills: [...(flight ? ["fly" as const] : []), ...(tailAttack ? ["tail-attack" as const] : []), ...(clone ? ["clone" as const] : []), ...(breath ? ["breath" as const] : [])] };
+  const dragon: Dragon = { id: title, egg, days, element: element === "neutral" ? null : element, selectedDate: "", decor, version: 0, upgradedSkills: days >= 18 ? [...(breath ? ["breath" as const] : []), ...(flight ? ["fly" as const] : []), ...(tailAttack ? ["tail-attack" as const] : [])] : [], skills: [...(flight ? ["fly" as const] : []), ...(tailAttack ? ["tail-attack" as const] : []), ...(clone ? ["clone" as const] : []), ...(breath ? ["breath" as const] : [])] };
   return <section className="showcase-panel dragon-screen">
     <h2>{title}</h2>
     <div className="showcase-controls">
@@ -38,13 +38,13 @@ function Panel({ title, background }: { title: string; background: string }) {
         <label>속성<select value={element} onChange={(e) => setElement(e.target.value as DragonElement | "neutral")}>{elements.map((entry) => <option key={entry.value} value={entry.value}>{entry.label}</option>)}</select></label>}
       <button type="button" onClick={() => setPaused(!paused)}>{paused ? "동작 재생" : "동작 일시정지"}</button>
       {days > 0 && ((days < 18 && (element === "neutral" || element === "fire" || element === "thunder")) || (days >= 18 && (element === "fire" || element === "thunder"))) && <label><input type="checkbox" checked={flight} onChange={(event) => setFlight(event.target.checked)} />{days >= 18 ? "날기 업그레이드 완료" : "날기 획득"}</label>}
-      {days > 0 && days < 18 && (element === "fire" || element === "thunder") && <label><input type="checkbox" checked={tailAttack} onChange={(event) => setTailAttack(event.target.checked)} />꼬리 공격 획득</label>}
+      {days > 0 && (element === "fire" || element === "thunder") && <label><input type="checkbox" checked={tailAttack} onChange={(event) => setTailAttack(event.target.checked)} />{days >= 18 ? "꼬리 공격 업그레이드 완료" : "꼬리 공격 획득"}</label>}
       {days > 0 && ((days < 18 && (element === "fire" || element === "thunder")) || (days >= 18 && (element === "fire" || element === "thunder"))) && <label><input type="checkbox" checked={breath} onChange={(event) => setBreath(event.target.checked)} />{days >= 18 ? "브레스 업그레이드 완료" : "브레스 획득"}</label>}
       {days > 0 && days < 18 && (element === "fire" || element === "thunder") && <label><input type="checkbox" checked={clone} onChange={(event) => setClone(event.target.checked)} />분신 획득</label>}
       {supportsDragonFeeding(dragon) && <label><input type="checkbox" checked={food} onChange={(event) => setFood(event.target.checked)} />먹이 6종 획득</label>}
     </div>
     {days >= 18 && element === "fire" && <p>브레스 업그레이드 완료 → 브레스 · 76자세를 12fps로 한 번 재생 후 서기 · 일시정지는 현재 자세 유지</p>}
-    <div className={paused ? "showcase-paused" : ""}><DragonScene dragon={dragon} decor={decor} catalog={catalog} paused={paused} ownedFoods={food ? dragonFoods.map(entry => entry.id) : []} /></div>
+    <div className={paused ? "showcase-paused" : ""}><DragonScene dragon={dragon} decor={decor} catalog={catalog} paused={paused} previewFireTailAttack={days >= 18 && element === "fire" && tailAttack} ownedFoods={food ? dragonFoods.map(entry => entry.id) : []} /></div>
     {supportsDragonFeeding(dragon) && <p>먹이 6종 획득 → 먹이 고르기 → 먹이 주기 · 조금씩 세 번 씹고 만족 표정 · 받은 먹이는 계속 재사용</p>}
     {days > 0 && days < 18 && (element === "fire" || element === "thunder") && <p>분신 획득 → 분신 놀이 · 무작위 단서를 한 번 보여 주고 빛 속에서 분신 등장 · 배경 속 진짜를 터치하면 반짝인 뒤 대기 모습으로 복귀 · 단서 다시 보기</p>}
     {days > 0 && days < 18 && (element === "fire" || element === "thunder") && <p>꼬리 공격 획득 후 지상에서 버튼으로 공격 · 공격 중 이동·날기 잠금 · 앉아 있으면 일어서고 공격 · 불은 정면 대기를 생략하고 마지막 반대 방향 자세로 대기</p>}

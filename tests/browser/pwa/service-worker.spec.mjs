@@ -138,7 +138,7 @@ test('P01-B02: 앱 등록 worker가 shell 자산을 준비하고 온라인 navig
   // When
   const state = await page.evaluate(async () => {
     const registration = await navigator.serviceWorker.getRegistration();
-    const cache = await caches.open('ewd-reading-v41');
+    const cache = await caches.open('ewd-reading-v43');
     return { script: registration.active.scriptURL, scope: registration.scope,
       paths: (await cache.keys()).map(request => new URL(request.url).pathname).sort() };
   });
@@ -162,6 +162,7 @@ test('P01-B02: 앱 등록 worker가 shell 자산을 준비하고 온라인 navig
     '/assets/dragons/adult-fire/standing.webp',
     ...Array.from({ length: 76 }, (_, frame) => `/assets/dragons/adult-fire/breath/${String(frame + 1).padStart(3, '0')}.webp`),
     '/assets/dragons/adult-thunder/stand.webp',
+    ...Array.from({ length: 55 }, (_, frame) => `/assets/dragons/adult-thunder/tail-attack/${String(frame + 1).padStart(3, '0')}.webp`),
     ...[1, 4, ...Array.from({ length: 22 }, (_, i) => i + 6), 28, 30, 32, 33, 35, 37, 39, 41, 43, 44].map(frame => `/assets/dragons/adult-thunder/flight/${String(frame).padStart(3, '0')}.webp`),
     ...[1, 4, 7, 10, 13, 16, 19, 22, 25, 27, 30, 33, 36, 39, 41, 43, 45, 47].map(frame => `/assets/dragons/adult-thunder/move/${String(frame).padStart(3, '0')}.webp`),
     ...Array.from({ length: 42 }, (_, frame) => `/assets/dragons/adult-fire/flight/${String(frame + 1).padStart(3, '0')}.webp`),
@@ -229,6 +230,25 @@ test('P01-B03: offline navigation은 cached root 문서를 반환하고 캐시 i
     const response = await fetch(`/assets/dragons/adult-thunder/move/${String(frame).padStart(3, '0')}.webp`);
     return { status: response.status, type: response.headers.get('content-type'), bytes: (await response.arrayBuffer()).byteLength };
   })));
+  const tailFrames = await page.evaluate(async () => {
+    const dimensions = [];
+    let repairedPixel;
+    for (let frame = 1; frame <= 55; frame++) {
+      const image = new Image();
+      image.src = `/assets/dragons/adult-thunder/tail-attack/${String(frame).padStart(3, '0')}.webp`;
+      await image.decode();
+      dimensions.push([image.naturalWidth, image.naturalHeight]);
+      if (frame === 22) {
+        const canvas = document.createElement('canvas');
+        canvas.width = 1;
+        canvas.height = 1;
+        const drawing = canvas.getContext('2d');
+        drawing.drawImage(image, 629, 571, 1, 1, 0, 0, 1, 1);
+        repairedPixel = [...drawing.getImageData(0, 0, 1, 1).data];
+      }
+    }
+    return { dimensions, repairedPixel };
+  });
   // Then
   expect(response.fromServiceWorker()).toBe(true);
   expect(response.status()).toBe(200);
@@ -237,6 +257,8 @@ test('P01-B03: offline navigation은 cached root 문서를 반환하고 캐시 i
   expect(html).not.toContain('인증 링크를 다시 확인해 주세요');
   expect(icon.status).toBe(200);
   expect(icon.text).toContain('<svg');
+  expect(tailFrames.dimensions).toEqual(Array.from({ length: 55 }, () => [1204, 679]));
+  expect(tailFrames.repairedPixel).toEqual([212, 217, 239, 255]);
   for (const asset of [...motionAssets, ...thunderFlightAssets]) {
     expect(asset.status).toBe(200);
     expect(asset.type).toContain('image/webp');

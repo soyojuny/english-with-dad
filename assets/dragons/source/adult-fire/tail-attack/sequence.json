@@ -1,0 +1,572 @@
+{
+  "width": 1204,
+  "height": 679,
+  "frames": 62,
+  "fps": 16,
+  "timing": "Suggested preview timing; the source has no frame-rate metadata.",
+  "source": "tmp_dragon/불 속성/꼬리공격",
+  "order": [
+    "001.png",
+    "002.png",
+    "003.png",
+    "004.png",
+    "005.png",
+    "006.png",
+    "007.png",
+    "008.png",
+    "009.png",
+    "010.png",
+    "011.png",
+    "012.png",
+    "013.png",
+    "014.png",
+    "015.png",
+    "016.png",
+    "017.png",
+    "018.png",
+    "019.png",
+    "020.png",
+    "021.png",
+    "022.png",
+    "023.png",
+    "024.png",
+    "025.png",
+    "026.png",
+    "027.png",
+    "028.png",
+    "029.png",
+    "030.png",
+    "031.png",
+    "032.png",
+    "033.png",
+    "034.png",
+    "035.png",
+    "036.png",
+    "037.png",
+    "038.png",
+    "039.png",
+    "040.png",
+    "041.png",
+    "042.png",
+    "043.png",
+    "044.png",
+    "045.png",
+    "046.png",
+    "047.png",
+    "048.png",
+    "049.png",
+    "050.png",
+    "051.png",
+    "052.png",
+    "053.png",
+    "054.png",
+    "055.png",
+    "056.png",
+    "057.png",
+    "058.png",
+    "059.png",
+    "060.png",
+    "061.png",
+    "062.png"
+  ],
+  "method": "Full-size lossless PNG. Tracked wing/body guides and neighborhood coverage protect solid dark scales and gray membranes while estimating fire and smoke alpha. Fixed capture sidebars are cleared and the Move tooltip is locally reconstructed where present. Outside these regions, opaque pixels retain the original RGB and all pixels recompose exactly against the original black backdrop.",
+  "limitations": "Edge, smoke, and flame opacity are estimates from flattened RGB. The source's star mark and artwork already clipped by the source canvas remain.",
+  "sources": [
+    {
+      "file": "001.png",
+      "source": "꼬리공격 001.png",
+      "sourceSha256": "5294ab26ed1d511874434d8abf7939e5f6463d86a4f59fac876fb4baf7f75b7c",
+      "pngSha256": "96665ed022e168992ce480a44f13645a62a017890c222652548c0a10282532e3",
+      "opaquePixels": 185130,
+      "tooltipRemoved": false
+    },
+    {
+      "file": "002.png",
+      "source": "꼬리공격 002.png",
+      "sourceSha256": "85df36c5d428e44506b4facc7610a3abcb9d35e68136dc161473b2e3a9557d78",
+      "pngSha256": "8a9de69f91fea64dcc33c76d4f99e03fc2574ec2321a0c619ab396304e2e24a5",
+      "opaquePixels": 184604,
+      "tooltipRemoved": true
+    },
+    {
+      "file": "003.png",
+      "source": "꼬리공격 003.png",
+      "sourceSha256": "94b16183fd1a6b31c5218f0ff09936ae56e5f5c7ba45e494aa588db494fb6119",
+      "pngSha256": "32f69f0cf9861e42e8db8dd94b8d182de197f959160a796817f9a07d9c4077a1",
+      "opaquePixels": 185488,
+      "tooltipRemoved": true
+    },
+    {
+      "file": "004.png",
+      "source": "꼬리공격 004.png",
+      "sourceSha256": "d87fde76c6b9dbf796345ed5f620bf79bed0b7982ea9a3ed7b43f3ae7dae6ec6",
+      "pngSha256": "2b114a986272ad2c27a315f5b70f4f0688ea8ebd92314fa6eafa931386b4f774",
+      "opaquePixels": 187885,
+      "tooltipRemoved": true
+    },
+    {
+      "file": "005.png",
+      "source": "꼬리공격 005.png",
+      "sourceSha256": "8bb782733922cc4a03be52c9354bdb0cc062af5d4b99340d1a28e1ae80701bb4",
+      "pngSha256": "d3ce7b647b02500a60f6040681cde984298df2e76e021f1ea2f85ee0de089fc2",
+      "opaquePixels": 188282,
+      "tooltipRemoved": true
+    },
+    {
+      "file": "006.png",
+      "source": "꼬리공격 006.png",
+      "sourceSha256": "97ff6ab2618065e442604b3e92392dc4ea5b136a0c80144c86d26ca6b86b85c5",
+      "pngSha256": "91cdf8e572d8bc7f99b1d7b4c1bd4855a87d9ce8a6ff1fafa529ce7ca3e2cf95",
+      "opaquePixels": 188506,
+      "tooltipRemoved": true
+    },
+    {
+      "file": "007.png",
+      "source": "꼬리공격 007.png",
+      "sourceSha256": "431dd0c711feee0e72ae0a9c2ce5766a1997e6badda9c0d0e3b32b58950fc9cf",
+      "pngSha256": "928ba514459e8de1e8a8b77c30e223a0f2c2c9cca2b98b666cb01d850664b23d",
+      "opaquePixels": 192002,
+      "tooltipRemoved": true
+    },
+    {
+      "file": "008.png",
+      "source": "꼬리공격 008.png",
+      "sourceSha256": "f3ff348db98ae3ff21fbdf776a41d2fc81f1bab265518257c546609ecb75cb51",
+      "pngSha256": "08b2564f8209523ba210589d974c123a954e23e2670d2f422383c9241ec29eae",
+      "opaquePixels": 192807,
+      "tooltipRemoved": true
+    },
+    {
+      "file": "009.png",
+      "source": "꼬리공격 009.png",
+      "sourceSha256": "21c5ef13a3e6b390bf17089f1b5a27a55140ffb45e91d299656ca6acdb5fb0c4",
+      "pngSha256": "9fae2ed75ecbd90d81b19989f7c12c8240593cf6d219a651e7dbf3607fd28f06",
+      "opaquePixels": 191831,
+      "tooltipRemoved": true
+    },
+    {
+      "file": "010.png",
+      "source": "꼬리공격 010.png",
+      "sourceSha256": "e0afa0893dd0e2385f2ae2903d445ac244362d13bd30a535222bca0cdd91b551",
+      "pngSha256": "9b593e89cdcd0d68488dc3c5aefeda61090587a74716c0c5115de6fcba785427",
+      "opaquePixels": 193024,
+      "tooltipRemoved": true
+    },
+    {
+      "file": "011.png",
+      "source": "꼬리공격 011.png",
+      "sourceSha256": "e16579884712170792b14ca6715a12544b27316ade5378b2eec718b35a5ccdb3",
+      "pngSha256": "1d7ef9997e5d247054d63378d4b6c8f6c998e5b80054c96eef620bbaa180f293",
+      "opaquePixels": 194454,
+      "tooltipRemoved": true
+    },
+    {
+      "file": "012.png",
+      "source": "꼬리공격 012.png",
+      "sourceSha256": "30584d65733979855021013b6819a50ce530d80c9a60af0e39f8385fcdea35fc",
+      "pngSha256": "80046942de1c3afc36a883d462a2a2fd7c9932b16e0acfbdd810084e4067fd07",
+      "opaquePixels": 196300,
+      "tooltipRemoved": true
+    },
+    {
+      "file": "013.png",
+      "source": "꼬리공격 013.png",
+      "sourceSha256": "4152a114378fd44c90e232246ecd5dca9cbafaa8e1a64d4a6eda92c6b2b7d586",
+      "pngSha256": "22bfa3fa04bc049f432c65349c7a25c7ffe990d31b53ee0623691d315223008e",
+      "opaquePixels": 195676,
+      "tooltipRemoved": true
+    },
+    {
+      "file": "014.png",
+      "source": "꼬리공격 014.png",
+      "sourceSha256": "2b5ed42e580820749152f3ec7027705d4ba01b38b328b03061b4c4df2b11b8bf",
+      "pngSha256": "fae6bd704a8f63c0206a5c52f2a37977684582cf1fadb95d31d575040622c7c8",
+      "opaquePixels": 195305,
+      "tooltipRemoved": true
+    },
+    {
+      "file": "015.png",
+      "source": "꼬리공격 015.png",
+      "sourceSha256": "78bfeaae00040385c85aa7f46cf0acbe0cac82340c13b9e37d6f4aaf59e24ae8",
+      "pngSha256": "24bcb2a18629226d143b9d3a7c4a618deb247e4a29823d7dbe3d0b326c9cc806",
+      "opaquePixels": 197495,
+      "tooltipRemoved": true
+    },
+    {
+      "file": "016.png",
+      "source": "꼬리공격 016.png",
+      "sourceSha256": "a43440eb196be8aca4a7f3a241af12a848e31d5a1ade0c7ada7b45c95ef60d50",
+      "pngSha256": "66a14811deeeb0e5103c97337cb45c99f5e853c3b6ba06583ab5ccaf84f73a34",
+      "opaquePixels": 196654,
+      "tooltipRemoved": true
+    },
+    {
+      "file": "017.png",
+      "source": "꼬리공격 017.png",
+      "sourceSha256": "72db5a886491ea06ec454758f31c239471a5a048b707ee8e1e3ce256b06fba2a",
+      "pngSha256": "5bb313340233d9a2e5caa15dfeab0851d462914cc31da68b300d3e1539fd5f66",
+      "opaquePixels": 196439,
+      "tooltipRemoved": true
+    },
+    {
+      "file": "018.png",
+      "source": "꼬리공격 018.png",
+      "sourceSha256": "68198e8aaae7ba1df174dc14ed398fac8e1192cc71b043da450b7d91c0e10045",
+      "pngSha256": "a5454632d32db509e1fc10cebce09e9695026b8233c99ac1cdb4d7f1a7c9e79d",
+      "opaquePixels": 199256,
+      "tooltipRemoved": true
+    },
+    {
+      "file": "019.png",
+      "source": "꼬리공격 019.png",
+      "sourceSha256": "734d8f29bd003bfa2627727a893d13990caed2b10cd8e1847d9a81bf528f5e1b",
+      "pngSha256": "9cf857595c61cce361cc6831d3e15c4ae959961f77451e8c39e8914c71b9d698",
+      "opaquePixels": 200706,
+      "tooltipRemoved": true
+    },
+    {
+      "file": "020.png",
+      "source": "꼬리공격 020.png",
+      "sourceSha256": "eebff6ed71195c20d7c11e7ef22d4a65b89e701b284e63bbf9622cfa83da1edb",
+      "pngSha256": "0ae793eaa6bc8681bef8269f41a4121b8f903fd674896106e1ca0ce42abb9963",
+      "opaquePixels": 200069,
+      "tooltipRemoved": true
+    },
+    {
+      "file": "021.png",
+      "source": "꼬리공격 021.png",
+      "sourceSha256": "5a66a4edbf8835dcd1fea61fb6f4828d1c6d912baf1ddc632e2f748d116827de",
+      "pngSha256": "abf0b070071211243b700e7e023e5b0758a8869bbaae7a07757649184955e8e4",
+      "opaquePixels": 203090,
+      "tooltipRemoved": true
+    },
+    {
+      "file": "022.png",
+      "source": "꼬리공격 022.png",
+      "sourceSha256": "8e31e780db23f38ccf1f6d8ade924804678c15fa461164d3b9f724e7f17f6872",
+      "pngSha256": "b00651821bffbfc4f230e67575c07b3acef2cfa3f2053efad4d78aeaa8278136",
+      "opaquePixels": 202835,
+      "tooltipRemoved": true
+    },
+    {
+      "file": "023.png",
+      "source": "꼬리공격 023.png",
+      "sourceSha256": "d58fc631b36a853cd5bd5f39d5aae477278ab30f415d417137a1ac7e762d88bb",
+      "pngSha256": "3bba57fbc5f57e3f6c29ef000827c8bac33a86a4e0d50f1c7ef8681ff4ca79ec",
+      "opaquePixels": 198463,
+      "tooltipRemoved": true
+    },
+    {
+      "file": "024.png",
+      "source": "꼬리공격 024.png",
+      "sourceSha256": "3e3f798da7de863d83353eebcd05356afc0fcb2b94fefbdeab0fa6358b1a0097",
+      "pngSha256": "df402ff021326ac474c0b18457f73f9cb0517000d130a4312797e92ac2dbef66",
+      "opaquePixels": 191865,
+      "tooltipRemoved": true
+    },
+    {
+      "file": "025.png",
+      "source": "꼬리공격 025.png",
+      "sourceSha256": "3f0a32e8eae50e82409f22621308d145d0e9ed7594e9dcb0d8095b1fc0b61858",
+      "pngSha256": "65b7561c2e428bc46176c8c7731977eed5f9bc1ef3a130f2b2ae4f9216e7d814",
+      "opaquePixels": 188387,
+      "tooltipRemoved": true
+    },
+    {
+      "file": "026.png",
+      "source": "꼬리공격 026.png",
+      "sourceSha256": "9d5736a4d0be669ccbc915f9ea6b393c877c75106e2e1a940166e1cd5ae9e255",
+      "pngSha256": "d928267a49c581862674155b55841ef527afd5dd592c0662ae2da0f08765e962",
+      "opaquePixels": 175484,
+      "tooltipRemoved": true
+    },
+    {
+      "file": "027.png",
+      "source": "꼬리공격 027.png",
+      "sourceSha256": "34ba3bee47b66b186aa1e8efa627cff8760bbfb302ad59e0d87165af2f5cd264",
+      "pngSha256": "de86f36806af2f658002a08a2bad4e8726a8400be9cf4aab8eb930bba2faf084",
+      "opaquePixels": 166774,
+      "tooltipRemoved": true
+    },
+    {
+      "file": "028.png",
+      "source": "꼬리공격 028.png",
+      "sourceSha256": "005840873c5188b2570bc8ae2ca28601727481ef12ffcf47461924d0f5cce85b",
+      "pngSha256": "26a208d054eb001c8bd696207995d3041a1df1263b680a7f6a6dd788292b1148",
+      "opaquePixels": 154333,
+      "tooltipRemoved": true
+    },
+    {
+      "file": "029.png",
+      "source": "꼬리공격 029.png",
+      "sourceSha256": "379b8a4b8cd76e76554f4e8648b26058846b95c2299fde074f6b2f88149bcabc",
+      "pngSha256": "bcdaf8e4c286c9216f0d11492a8c87c8568b9de119b64ee7b16de5c8cc6692a8",
+      "opaquePixels": 142282,
+      "tooltipRemoved": true
+    },
+    {
+      "file": "030.png",
+      "source": "꼬리공격 030.png",
+      "sourceSha256": "2ae68aa72a81f751454a6f800eb03093217291f4cea0b2a884114fa93fb804a7",
+      "pngSha256": "8cc740cf8304f428dbe37909a6b1b54cc4948157ac92216d483fc32fa3bb6c4b",
+      "opaquePixels": 146460,
+      "tooltipRemoved": true
+    },
+    {
+      "file": "031.png",
+      "source": "꼬리공격 031.png",
+      "sourceSha256": "246bf5360d2ffd77f2ebe2f5a4aec3c673b2b819043e43aa385e60ae66da6f79",
+      "pngSha256": "de908e5adc87cbcf2a25752fdaef12542e31d4b62c63672271414c4348d110d3",
+      "opaquePixels": 176039,
+      "tooltipRemoved": true
+    },
+    {
+      "file": "032.png",
+      "source": "꼬리공격 032.png",
+      "sourceSha256": "91eb651e2a23827d9744bdd3e0b581e46de9dd2f07e604e4ab3b5a7b4b957ed5",
+      "pngSha256": "c645e45d7417f241459db528a61a15204c876807eaad2667f28c18f48be19958",
+      "opaquePixels": 227174,
+      "tooltipRemoved": true
+    },
+    {
+      "file": "033.png",
+      "source": "꼬리공격 033.png",
+      "sourceSha256": "a1fd5edfdb36117cdc814fed82143b58cf2a4c3cd3cb9a7f8bd25b64efc0c444",
+      "pngSha256": "d01ae4434591f7ed0dfa67d92375209a7d519f4dee8a107401ced8edcb4e56c4",
+      "opaquePixels": 248550,
+      "tooltipRemoved": true
+    },
+    {
+      "file": "034.png",
+      "source": "꼬리공격 034.png",
+      "sourceSha256": "f0be719ac6ad7727235984d246c978a24cf5c9b5735ec50ee2db186418d84484",
+      "pngSha256": "12fc2b84cea1b8207ec636d3f5679b1da90039c255f82360a41328010a8c4413",
+      "opaquePixels": 266535,
+      "tooltipRemoved": true
+    },
+    {
+      "file": "035.png",
+      "source": "꼬리공격 035.png",
+      "sourceSha256": "c0e8a31881890d5d8b353f08851f2f4d0566c1b4650681486834568235880f20",
+      "pngSha256": "e651070dd18cf6176dcf1fad0e4a7dc07a39fed612994a39ae4c7f2081275d9c",
+      "opaquePixels": 275692,
+      "tooltipRemoved": true
+    },
+    {
+      "file": "036.png",
+      "source": "꼬리공격 036.png",
+      "sourceSha256": "fa999d7df0fc2cf1a8518f2971fe26f76dbfc16fd40e97704b7d469f0dc4f6bd",
+      "pngSha256": "b42367a016c102ba6d84d52692a5cf13976dd12d6cc0b524b1202fc61aead92f",
+      "opaquePixels": 284648,
+      "tooltipRemoved": true
+    },
+    {
+      "file": "037.png",
+      "source": "꼬리공격 037.png",
+      "sourceSha256": "3ef0c7a6b6a784f53420e829cc2c63d9572c441fe0188f3eff64af74945ca064",
+      "pngSha256": "136d703454e9666a4c64f8ea6d6c0ab700400d20347b16791989b183ade56476",
+      "opaquePixels": 315743,
+      "tooltipRemoved": true
+    },
+    {
+      "file": "038.png",
+      "source": "꼬리공격 038.png",
+      "sourceSha256": "d0ce9126547cc937453e54d470a541408c844b9fd49d33e09ab8d23768968a74",
+      "pngSha256": "3740e6b22174b8af9ef49f32290b5e13e4c4de665c769e423619764b87e1c17f",
+      "opaquePixels": 306667,
+      "tooltipRemoved": true
+    },
+    {
+      "file": "039.png",
+      "source": "꼬리공격 039.png",
+      "sourceSha256": "f51111631b0e603f3ed342a081e9d62fbecf1ea77e697593f68acff35e0d106e",
+      "pngSha256": "57b515b9dbf7c45510d92edcbcb014383bcdd756dc6ed5006b62a8ed86742ab8",
+      "opaquePixels": 297637,
+      "tooltipRemoved": false
+    },
+    {
+      "file": "040.png",
+      "source": "꼬리공격 040.png",
+      "sourceSha256": "7c0e2c4515d1a7470a3e34be7589a21afa30a61b983e6c330e31741b142d128d",
+      "pngSha256": "fa5f7e0bba88ebab153dcb8dd8fc35bee17e4c30d93256dc2e734ba60598dc4c",
+      "opaquePixels": 279903,
+      "tooltipRemoved": true
+    },
+    {
+      "file": "041.png",
+      "source": "꼬리공격 041.png",
+      "sourceSha256": "c156d5f4ca2c9547f2720b853f58bf8a1816041a02a1c807c4e4ddd45aeeda46",
+      "pngSha256": "91a936dcf79da64f54787ceae87ce31426e86dabf8c2e558045729e317fd3def",
+      "opaquePixels": 270367,
+      "tooltipRemoved": true
+    },
+    {
+      "file": "042.png",
+      "source": "꼬리공격 042.png",
+      "sourceSha256": "583b85eff416e79d17ddd9629f58ed59898efe61900dcc7aa601198019de445d",
+      "pngSha256": "46f368a3afa1983cebd9e13c93a9003166f8c3e3f8cda574790390a559fb7354",
+      "opaquePixels": 272883,
+      "tooltipRemoved": true
+    },
+    {
+      "file": "043.png",
+      "source": "꼬리공격 043.png",
+      "sourceSha256": "13ee66951797b52f1fcf3d0a58d7ebf2029d0156e690b95f31c990042f24c6b2",
+      "pngSha256": "01a783038e690817b0f502d4fc5931ac8743cedcb1a29d44a0f8d32573214b06",
+      "opaquePixels": 321356,
+      "tooltipRemoved": true
+    },
+    {
+      "file": "044.png",
+      "source": "꼬리공격 044.png",
+      "sourceSha256": "a0535775389822c5a6d243c7bdb8154888855ab95fa95615b22dfb968630a060",
+      "pngSha256": "051efe6b6b29e5097b77aa594c35fa84b152b57fede446aee748f7390948ddc5",
+      "opaquePixels": 278443,
+      "tooltipRemoved": true
+    },
+    {
+      "file": "045.png",
+      "source": "꼬리공격 045.png",
+      "sourceSha256": "490b236dda99cb79a139fcf5f7c75ad6c061941c41625cb9dd40763a5bf31b7e",
+      "pngSha256": "22c2d6530167c9eda6a0019bd2cd5199af1d7c3496eb6db30c3c8baad8bc7cd6",
+      "opaquePixels": 287460,
+      "tooltipRemoved": true
+    },
+    {
+      "file": "046.png",
+      "source": "꼬리공격 046.png",
+      "sourceSha256": "9ac1dc7717305bf45a252f72cd37be2d6bcaa63b0934ecd5886ca8b4a7a0f735",
+      "pngSha256": "66da3c2cda76875b4f481f1770713b329a3f7657d46030a84d2fb2a108390f88",
+      "opaquePixels": 315073,
+      "tooltipRemoved": true
+    },
+    {
+      "file": "047.png",
+      "source": "꼬리공격 047.png",
+      "sourceSha256": "2ee44a6288346021e68355ac058ef8664fc27edb2d69f9d1da046af0ddfe6b59",
+      "pngSha256": "7ceb676e0e6530aba0ffed204cbe4357bbfe64267f0c6afdcec5d782400d6529",
+      "opaquePixels": 325325,
+      "tooltipRemoved": true
+    },
+    {
+      "file": "048.png",
+      "source": "꼬리공격 048.png",
+      "sourceSha256": "a4885222ed00594238f6134b20d2649dec8d67fb8f2c9ec73a087df2f604d3f2",
+      "pngSha256": "7bf56f9518b4e6b1ef996d301a448a0787bf08c2ef1d2cd3a16f9513f7cc1d27",
+      "opaquePixels": 349016,
+      "tooltipRemoved": true
+    },
+    {
+      "file": "049.png",
+      "source": "꼬리공격 049.png",
+      "sourceSha256": "ef55515eee90960b09ae4cb4be51c7d76d21730e2674ade72453efb3058c2110",
+      "pngSha256": "9c7165ab5cd9e64366ee351fd4bf68a75d7430491081252e90209204f084d866",
+      "opaquePixels": 343084,
+      "tooltipRemoved": true
+    },
+    {
+      "file": "050.png",
+      "source": "꼬리공격 050.png",
+      "sourceSha256": "3095db072f2e7c2365b2fd4721a53c393543e0ef5db3e95453f5f9077f4b71c5",
+      "pngSha256": "ebcdd209c767d537837f8c236be050d13b8521b70c8c1f8ea4497889e01534e3",
+      "opaquePixels": 339349,
+      "tooltipRemoved": true
+    },
+    {
+      "file": "051.png",
+      "source": "꼬리공격 051.png",
+      "sourceSha256": "e96d29550cb251b3c1c7f15e1e3f5d5ebc753ea0b74e0359ac3e726a4fc6a67b",
+      "pngSha256": "287e1a0cba945ed08b5c02fac784e204e0332cdd94433caa4e4ddbc12322897f",
+      "opaquePixels": 333319,
+      "tooltipRemoved": true
+    },
+    {
+      "file": "052.png",
+      "source": "꼬리공격 052.png",
+      "sourceSha256": "4eb4d5650eb05dabf8ecd681d4832bbea4f68a6f1ad3f7d0da8d08f644658224",
+      "pngSha256": "7223a24cd9c063281f3149b4d767155051e268a2cc89e5a9ae254d6d0a3314c5",
+      "opaquePixels": 319130,
+      "tooltipRemoved": true
+    },
+    {
+      "file": "053.png",
+      "source": "꼬리공격 053.png",
+      "sourceSha256": "8b4f75891153d1c5e2ea5c7466e69d35306d2000c3fd84d8b9b078b2e923b9f1",
+      "pngSha256": "8e945bd8ee68925535a6e7766f1fd95e4d0011dc2ef27c271f9321788a8c9bbb",
+      "opaquePixels": 322969,
+      "tooltipRemoved": true
+    },
+    {
+      "file": "054.png",
+      "source": "꼬리공격 054.png",
+      "sourceSha256": "9ce364c4561c110763426162573f83a482f2fd4d38c5abf5c426dd4e1f080ab4",
+      "pngSha256": "8703ad96a0110ce1e7761fb4043009008068f97a9ebc8ad9040d56c551acfb70",
+      "opaquePixels": 319368,
+      "tooltipRemoved": true
+    },
+    {
+      "file": "055.png",
+      "source": "꼬리공격 055.png",
+      "sourceSha256": "8842d2ada39d80d8cac151f213a14603c684d271446809b00be5bcd31f9643e8",
+      "pngSha256": "406c1c09a67f3796eb3573c96b28a1d16b81b7f0ce3416245c5162a07e06b19d",
+      "opaquePixels": 319891,
+      "tooltipRemoved": true
+    },
+    {
+      "file": "056.png",
+      "source": "꼬리공격 056.png",
+      "sourceSha256": "f8fb4876bfe511506aefd1d4765b333c164afc6ca3032afa13b40bef0218d94f",
+      "pngSha256": "3965de6b8b0c1d7f29b44e00a6eff9f77f774ebb0a7a7aa942bb6dd2ed3d02e3",
+      "opaquePixels": 326024,
+      "tooltipRemoved": true
+    },
+    {
+      "file": "057.png",
+      "source": "꼬리공격 057.png",
+      "sourceSha256": "603fe0499ef92f43d79bafa9356cd7cd66f7a66912a930222f90842a6642d859",
+      "pngSha256": "57213521e3c3a8cc650e698f1d5debc97e47661a43d130bfc411213c38f52f63",
+      "opaquePixels": 312074,
+      "tooltipRemoved": true
+    },
+    {
+      "file": "058.png",
+      "source": "꼬리공격 058.png",
+      "sourceSha256": "ff50d9d7b5a2d85a01b014326a0868733cb2ad4a3c8921c3a5795a39abc4c1d2",
+      "pngSha256": "075f84c0b0e5c999867c5b489d10da8494f0ab4625ef2c5cfd03699494147e7e",
+      "opaquePixels": 297094,
+      "tooltipRemoved": true
+    },
+    {
+      "file": "059.png",
+      "source": "꼬리공격 059.png",
+      "sourceSha256": "ce46b8bb5347adc4905c1c08c828e3c6d10a947f3c073acb5aba40fd6742c082",
+      "pngSha256": "b6744a686bb5d238ce17956a9998221dd1e7ae1be24060f42c1e232167b34f6e",
+      "opaquePixels": 260832,
+      "tooltipRemoved": true
+    },
+    {
+      "file": "060.png",
+      "source": "꼬리공격 060.png",
+      "sourceSha256": "548522764dd590ce73e1b2f8a40bf8b610d48b402bb53d3ded9f87171858b324",
+      "pngSha256": "7af4635473f774bc13226437282adbb6ff19bc016f5c2aa359d83515210f0731",
+      "opaquePixels": 248522,
+      "tooltipRemoved": true
+    },
+    {
+      "file": "061.png",
+      "source": "꼬리공격 061.png",
+      "sourceSha256": "16ea95f960357ff378137ab80f1341bafcbbead25243501ae4bcebbb1c53487d",
+      "pngSha256": "e03a6daa21787db1bf8c8a21ebd0970f8d74dd31f3923128bc21c86f8303446a",
+      "opaquePixels": 238453,
+      "tooltipRemoved": true
+    },
+    {
+      "file": "062.png",
+      "source": "꼬리공격 062.png",
+      "sourceSha256": "73b207dc2c320a6055c839a690ea2e7c8498e86b861eb9a4b239052517251981",
+      "pngSha256": "3f5b17afc0bff0ac2e7136c2e4a4232a44904f88cfbc84474f5b7db291850858",
+      "opaquePixels": 224055,
+      "tooltipRemoved": true
+    }
+  ]
+}

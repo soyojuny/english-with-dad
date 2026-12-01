@@ -1914,6 +1914,8 @@ label > textarea {
 .dragon-adult-thunder-breath { display: block; position: relative; aspect-ratio: 762 / 644; }
 /* Native breath canvas: scale 1.2, front toe (640,616) aligned to standing cell (741,623). */
 .dragon-adult-thunder-breath img { position: absolute; display: block; width: 189.6062992%; max-width: none; height: auto; left: -3.5433071%; top: -18.0434783%; }
+.dragon-adult-thunder-tail-attack { display: block; position: relative; aspect-ratio: 762 / 644; }
+.dragon-adult-thunder-tail-attack img { position: absolute; display: block; width: 158.0052493%; max-width: none; height: auto; left: -16.7979003%; top: -1.552795%; }
 .dragon-adult-thunder-flight { display: block; position: relative; aspect-ratio: 762 / 644; }
 .dragon-adult-thunder-flight img { position: absolute; display: block; width: 158.0052493%; max-width: none; height: auto; left: -16.9291339%; top: 3.2608696%; }
 .dragon-resident.has-thunder-flight { transition: top 111.111ms linear; }

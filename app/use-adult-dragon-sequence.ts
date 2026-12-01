@@ -1,8 +1,13 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
-import { adultFireBreathArtwork, adultFireBreathFrames, adultFireBreathFrameMs, adultFireBreathReducedFrame } from "../lib/dragon-adult-breath";
+type DragonSequence = {
+  artwork: (frame: number) => string;
+  frames: number;
+  frameMs: number | ((frame: number) => number);
+  reducedFrame: number;
+};
 
-export function useAdultFireBreath(enabled: boolean, resetKey: string, paused: boolean, animation = { artwork: adultFireBreathArtwork, frames: adultFireBreathFrames, frameMs: adultFireBreathFrameMs, reducedFrame: adultFireBreathReducedFrame }) {
+export function useAdultDragonSequence(enabled: boolean, resetKey: string, paused: boolean, animation: DragonSequence) {
   const [frame, setFrame] = useState<number | null>(null);
   const [displayed, setDisplayed] = useState<number | null>(null);
   const [error, setError] = useState(false);
@@ -46,15 +51,16 @@ export function useAdultFireBreath(enabled: boolean, resetKey: string, paused: b
       for (const index of images.current.keys()) if (!keep.has(index)) images.current.delete(index);
       for (const index of keep) void load(index).catch(() => {});
       // Slow image loads hold the previous decoded pose instead of flashing or skipping frames.
+      const duration = typeof animation.frameMs === "number" ? animation.frameMs : animation.frameMs(frame);
       timer = setTimeout(() => {
         if (reducedMotion || frame === animation.frames - 1) { setFrame(null); setDisplayed(null); }
         else setFrame(frame + 1);
-      }, reducedMotion ? 300 : animation.frameMs);
+      }, reducedMotion ? 300 : duration);
     }).catch(() => {
       if (!cancelled) { setFrame(null); setDisplayed(null); setError(true); }
     });
     return () => { cancelled = true; clearTimeout(timer); };
-  }, [active, frame, paused, reducedMotion, animation.artwork]);
+  }, [active, frame, paused, reducedMotion, animation]);
   return {
     active, displayed, error,
     start: () => {
