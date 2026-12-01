@@ -1208,6 +1208,58 @@ for (const width of [390, 1280]) {
 }
 
 for (const width of [390, 1280]) {
+  test(`불 성체 꼬리 공격 ${width}px: 업그레이드 후 62장과 서기 전환`, async ({ childCompletion: { page } }) => {
+    // Given
+    await page.setViewportSize({ width, height: 950 });
+    const fixture = await dragonFixture(page, { totalDays: 18, credits: 1, dragons: [
+      { id: 'dragon-1', egg: 0, days: 18, selectedDate: '2026-10-01', element: 'fire', decor: decor(), skills: ['tail-attack', 'fly', 'breath'], upgradedSkills: ['fly', 'breath'], version: 0 },
+    ] });
+    await openChild(page);
+    await page.getByRole('button', { name: '드래곤', exact: true }).click();
+    const attack = page.getByRole('button', { name: '꼬리 공격', exact: true });
+    await expect(attack).toHaveCount(0);
+
+    // When
+    await page.getByRole('button', { name: '꼬리 공격 업그레이드 · 기회 1개' }).click();
+    await attack.click();
+
+    // Then
+    const stage = page.getByRole('img', { name: '꼬리 공격하는 불 성체 드래곤' });
+    const image = stage.locator('img');
+    const idle = page.locator('.dragon-idle .dragon-adult-standing');
+    await expect.poll(() => image.evaluate(node => [node.naturalWidth, node.naturalHeight])).toEqual([1204, 679]);
+    for (const name of ['꼬리 공격 중', '날기', '브레스']) {
+      await expect(page.getByRole('button', { name, exact: true })).toBeDisabled();
+    }
+    await page.clock.runFor(60);
+    await expect(image).toHaveAttribute('src', '/assets/dragons/adult-fire/tail-attack/001.webp');
+    await page.clock.runFor(3);
+    for (let frame = 2; frame <= 62; frame++) {
+      await expect(image).toHaveAttribute('src', `/assets/dragons/adult-fire/tail-attack/${String(frame).padStart(3, '0')}.webp`);
+      if (frame < 62) await page.clock.runFor(63);
+    }
+    await expect(stage.locator('.dragon-adult-standing')).toBeVisible();
+    expect(await image.evaluate(node => getComputedStyle(node).animationDuration)).toBe('0.34s');
+    await page.clock.runFor(400);
+    await expect(idle).toBeVisible();
+    expect(fixture.state.dragons[0].upgradedSkills).toContain('tail-attack');
+    expect(fixture.state.credits).toBe(0);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(width);
+
+    // When
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await attack.click();
+
+    // Then
+    await expect(image).toHaveAttribute('src', '/assets/dragons/adult-fire/tail-attack/042.webp');
+    await page.clock.runFor(300);
+    await expect(idle).toBeVisible();
+    await page.getByRole('button', { name: '날기', exact: true }).click();
+    await expect(attack).toBeDisabled();
+  });
+}
+
+for (const width of [390, 1280]) {
   test(`번개 성체 꼬리 공격 ${width}px: 업그레이드 후 55장 재생과 서기 복귀`, async ({ childCompletion: f }) => {
     // Given
     const { page } = f;

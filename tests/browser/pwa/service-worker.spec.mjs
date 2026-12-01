@@ -138,7 +138,7 @@ test('P01-B02: 앱 등록 worker가 shell 자산을 준비하고 온라인 navig
   // When
   const state = await page.evaluate(async () => {
     const registration = await navigator.serviceWorker.getRegistration();
-    const cache = await caches.open('ewd-reading-v43');
+    const cache = await caches.open('ewd-reading-v44');
     return { script: registration.active.scriptURL, scope: registration.scope,
       paths: (await cache.keys()).map(request => new URL(request.url).pathname).sort() };
   });
@@ -161,6 +161,7 @@ test('P01-B02: 앱 등록 worker가 shell 자산을 준비하고 온라인 navig
     '/assets/dragons/adult-fire.webp',
     '/assets/dragons/adult-fire/standing.webp',
     ...Array.from({ length: 76 }, (_, frame) => `/assets/dragons/adult-fire/breath/${String(frame + 1).padStart(3, '0')}.webp`),
+    ...Array.from({ length: 62 }, (_, frame) => `/assets/dragons/adult-fire/tail-attack/${String(frame + 1).padStart(3, '0')}.webp`),
     '/assets/dragons/adult-thunder/stand.webp',
     ...Array.from({ length: 55 }, (_, frame) => `/assets/dragons/adult-thunder/tail-attack/${String(frame + 1).padStart(3, '0')}.webp`),
     ...[1, 4, ...Array.from({ length: 22 }, (_, i) => i + 6), 28, 30, 32, 33, 35, 37, 39, 41, 43, 44].map(frame => `/assets/dragons/adult-thunder/flight/${String(frame).padStart(3, '0')}.webp`),
@@ -249,6 +250,12 @@ test('P01-B03: offline navigation은 cached root 문서를 반환하고 캐시 i
     }
     return { dimensions, repairedPixel };
   });
+  const fireTailDimensions = await page.evaluate(() => Promise.all(['001', '042', '062'].map(async frame => {
+    const image = new Image();
+    image.src = `/assets/dragons/adult-fire/tail-attack/${frame}.webp`;
+    await image.decode();
+    return [image.naturalWidth, image.naturalHeight];
+  })));
   // Then
   expect(response.fromServiceWorker()).toBe(true);
   expect(response.status()).toBe(200);
@@ -259,6 +266,7 @@ test('P01-B03: offline navigation은 cached root 문서를 반환하고 캐시 i
   expect(icon.text).toContain('<svg');
   expect(tailFrames.dimensions).toEqual(Array.from({ length: 55 }, () => [1204, 679]));
   expect(tailFrames.repairedPixel).toEqual([212, 217, 239, 255]);
+  expect(fireTailDimensions).toEqual([[1204, 679], [1204, 679], [1204, 679]]);
   for (const asset of [...motionAssets, ...thunderFlightAssets]) {
     expect(asset.status).toBe(200);
     expect(asset.type).toContain('image/webp');

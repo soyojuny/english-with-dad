@@ -14,7 +14,7 @@ import { useDragonBreath } from "./use-dragon-breath";
 import { DragonBreathSprite } from "./dragon-breath";
 import { DragonAdultThunderBreathSprite } from "./dragon-adult-thunder-breath";
 import { useAdultDragonSequence } from "./use-adult-dragon-sequence";
-import { adultThunderTailAttack, canUseAdultThunderTailAttack, fireTailAttackPreview } from "../lib/dragon-adult-tail-attack";
+import { adultThunderTailAttack, canUseAdultThunderTailAttack, adultFireTailAttack, canUseAdultFireTailAttack } from "../lib/dragon-adult-tail-attack";
 import { adultFireBreath, canUseAdultFireBreath, adultThunderBreath } from "../lib/dragon-adult-breath";
 import { DragonCloneGame } from "./dragon-clone-game";
 import { feedingArtwork, ownedDragonFoods, supportsDragonFeeding } from "../lib/dragon-food";
@@ -33,22 +33,21 @@ export function DragonSprite({ dragon, paused = false }: { dragon: Pick<Dragon, 
   </span>;
   return <span className="dragon-sprite" role="img" aria-label={dragonStage(dragon.days)} style={dragonSprite(dragon)} />;
 }
-function FireTailAttackPreview({ dragon, frame }: { dragon: Dragon; frame: number }) {
-  const lastFrame = fireTailAttackPreview.frames - 1;
+function AdultFireTailAttackSprite({ dragon, frame }: { dragon: Dragon; frame: number }) {
+  const lastFrame = adultFireTailAttack.frames - 1;
   const returning = frame === lastFrame;
   // Register the final forefoot and torso to the first standing pose while the tail settles.
   const alignment = Math.max(0, (frame - 49) / (lastFrame - 49));
   return <span className={`dragon-adult-fire-tail-attack${returning ? " is-returning" : ""}`} role="img" aria-label="꼬리 공격하는 불 성체 드래곤">
     {returning && <DragonSprite dragon={dragon} paused />}
-    <img className="dragon-fire-tail-frame" src={fireTailAttackPreview.artwork(frame)} width={1204} height={679} alt="" draggable={false} style={{ transform: `translate(${4.7 * alignment}%, ${-1.65 * alignment}%)` }} />
+    <img className="dragon-fire-tail-frame" src={adultFireTailAttack.artwork(frame)} width={1204} height={679} alt="" draggable={false} style={{ transform: `translate(${4.7 * alignment}%, ${-1.65 * alignment}%)` }} />
   </span>;
 }
 
-export function DragonScene({ dragon, decor, catalog, editing = false, selected, onSelect, onMove, paused = false, ownedFoods = [], previewFireTailAttack = false }: {
+export function DragonScene({ dragon, decor, catalog, editing = false, selected, onSelect, onMove, paused = false, ownedFoods = [] }: {
   dragon: Dragon; decor: DragonDecor; catalog: DragonItem[]; selected?: DragonSlot; paused?: boolean;
   editing?: boolean;
   ownedFoods?: string[];
-  previewFireTailAttack?: boolean;
   onSelect?: (slot: DragonSlot) => void; onMove?: (slot: DragonSlot, x: number, y: number) => void;
 }) {
   const scene = useRef<HTMLDivElement>(null);
@@ -86,9 +85,10 @@ export function DragonScene({ dragon, decor, catalog, editing = false, selected,
   const adultFlightEnabled = !editing && !cloneOpen && canUseAdultFireFlight(dragon);
   const adultFlight = useAdultFireFlight(adultFlightEnabled, `${dragon.id}:${dragon.days}:${dragon.element}:${editing}`, paused, moving);
   const adultAirborne = adultFlightEnabled && adultFlight.phase !== "ground";
-  const canAdultAttack = !editing && !cloneOpen && (previewFireTailAttack || canUseAdultThunderTailAttack(dragon));
-  const adultAttackAnimation = previewFireTailAttack ? fireTailAttackPreview : adultThunderTailAttack;
-  const attackAirborne = airborne || (previewFireTailAttack && adultAirborne);
+  const fireAdultAttackEnabled = canUseAdultFireTailAttack(dragon);
+  const canAdultAttack = !editing && !cloneOpen && (fireAdultAttackEnabled || canUseAdultThunderTailAttack(dragon));
+  const adultAttackAnimation = fireAdultAttackEnabled ? adultFireTailAttack : adultThunderTailAttack;
+  const attackAirborne = airborne || (fireAdultAttackEnabled && adultAirborne);
   const canAttack = canBabyAttack || canAdultAttack;
   const adultAttack = useAdultDragonSequence(canAdultAttack && !attackAirborne, `${dragon.id}:${dragon.days}:${dragon.element}:${editing}`, paused, adultAttackAnimation);
   const tailAttackActive = attack.active || adultAttack.active;
@@ -214,8 +214,8 @@ export function DragonScene({ dragon, decor, catalog, editing = false, selected,
     {!cloneOpen && <div className={`dragon-resident ${dragon.days === 0 ? "is-egg" : dragon.days < 18 ? "is-baby" : dragon.days >= 18 && dragon.element === "fire" ? "is-adult-fire" : dragon.days >= 18 && dragon.element === "thunder" ? "is-adult-thunder" : ""} ${enabled ? "is-controlled" : ""} ${walking ? "is-walking" : ""} ${thunderFlight && airborne ? "has-thunder-flight" : ""}`} style={thunderAdultFlightEnabled ? { left: `${position.x - 14}%`, transform: `scaleX(${facing})` } : enabled ? { left: `${position.x}%`, top: `${Math.max(34, position.y - altitude)}%`, transform: `translate(-50%, -50%) scaleX(${facing})` } : adultFlightEnabled ? { left: `${5 + position.x - 31}%`, transform: `scaleX(${facing})` } : undefined}>
       {dragon.days === 0 && <span className="dragon-ground-shadow" aria-hidden="true" />}
       {adultAirborne && adultFlight.displayed !== null ? <span className="dragon-adult-fire-flight" role="img" aria-label={adultFlight.phase === "taking-off" ? "날아오르는 불 성체 드래곤" : adultFlight.phase === "landing" ? "착륙하는 불 성체 드래곤" : moving ? "비행하는 불 성체 드래곤" : "공중에 머무는 불 성체 드래곤"}><img src={adultFireFlightArtwork(adultFlight.displayed)} width={1204} height={679} alt="" draggable={false} style={{ transform: `translate(${3 * (1 - adultFlightPerspective)}%, ${10 - adultFlightPerspective * 2.5}%) scale(${1.22 - adultFlightPerspective * .17})`, transformOrigin: "center bottom" }} /></span> : feeding.active && feeding.food ? <DragonFeedingSprite element={feedingElement} adult={adultFeeding} food={feeding.food} step={feeding.step} progress={feeding.progress} frame={feeding.frame} active /> : adultBreathEnabled && adultBreath.active && adultBreath.displayed !== null ? dragon.element === "thunder" ? <DragonAdultThunderBreathSprite frame={adultBreath.displayed} /> : <span className="dragon-adult-fire-breath" role="img" aria-label="브레스를 뿜는 불 성체 드래곤"><img src={adultBreathArtwork(adultBreath.displayed)} width={1204} height={679} alt="" draggable={false} /></span> : !adultBreathEnabled && babyBreath.active ? <DragonBreathSprite frame={babyBreath.frame} animation={breathAnimation} /> : adultAttack.active && adultAttack.displayed !== null
-        ? previewFireTailAttack
-          ? <FireTailAttackPreview dragon={dragon} frame={adultAttack.displayed} />
+        ? fireAdultAttackEnabled
+          ? <AdultFireTailAttackSprite dragon={dragon} frame={adultAttack.displayed} />
           : <span className="dragon-adult-thunder-tail-attack" role="img" aria-label="꼬리 공격하는 번개 성체 드래곤"><img src={adultAttackAnimation.artwork(adultAttack.displayed)} width={1204} height={679} alt="" draggable={false} /></span>
         : attack.active || attack.resting ? <DragonTailAttackSprite animation={attackAnimation} frame={attack.frame} resting={attack.resting} mirrored={attackFacing !== facing} /> : thunderAdultFlightEnabled && airborne && thunderAdultFlight.displayed ? <span className="dragon-adult-thunder-flight" role="img" aria-label={flight.phase === "taking-off" ? "날아오르는 번개 성체 드래곤" : flight.phase === "landing" ? "착륙하는 번개 성체 드래곤" : thunderAdultFlight.motion === "hover" ? "공중에 머무는 번개 성체 드래곤" : "비행하는 번개 성체 드래곤"} style={{ transform: `translateY(-${(flight.phase === "flying" ? 1 : Math.min(1, flight.frame / (adultThunderTakeoff.length - 1))) * 8}%)` }}><img src={thunderAdultFlight.artwork ?? undefined} width={1204} height={679} alt="" draggable={false} /></span> : airborne && !thunderAdultFlightEnabled ? <span className={`dragon-flight${dragon.element ? ` is-${dragon.element}` : ""}`} role="img" aria-label={flight.phase === "taking-off" ? "날아오르는 아기 드래곤" : flight.phase === "landing" ? "착륙하는 아기 드래곤" : moving ? "비행하는 아기 드래곤" : "공중에 머무는 아기 드래곤"}><span className="dragon-flight-frame" style={{ backgroundImage: `url('${flightArtwork(flightMotion)}')`, backgroundSize: `${flightColumns * 100}% ${flightRows * 100}%`, backgroundPosition: `${flightFrame % flightColumns * 100 / (flightColumns - 1)}% ${flightRows === 1 ? 0 : Math.floor(flightFrame / flightColumns) * 100 / (flightRows - 1)}%` }} /></span> : enabled && pose !== "standing" ? <span className={`dragon-sit is-${pose}`} style={{ backgroundImage: `url('${sitArtwork}')`, backgroundSize: `${sitFrameCount * 100}% 100%`, backgroundPositionX: `${sitFrame * 100 / (sitFrameCount - 1)}%` }} role="img" aria-label="쉬는 아기 드래곤" /> : <div className="dragon-idle"><DragonSprite dragon={dragon} paused={paused} /></div>}
       {feeding.food && !feeding.active && <DragonFeedingSprite element={feedingElement} adult={adultFeeding} food={feeding.food} step={feeding.step} progress={feeding.progress} frame={feeding.frame} active={false} />}
@@ -274,7 +274,7 @@ export function DragonScene({ dragon, decor, catalog, editing = false, selected,
     if (canAdultAttack) adultAttack.start();
     else if (pose !== "standing") { setPose("rising"); setQueuedAction("tail-attack"); }
     else { setAttackFacing(facing); attack.start(); }
-  }}>{tailAttackActive || queuedAction === "tail-attack" ? "꼬리 공격 중" : "꼬리 공격"}</button><span aria-live="polite">{queuedAction === "tail-attack" ? "일어서서 꼬리 공격을 준비해요." : adultAttack.error ? "꼬리 공격 이미지를 불러오지 못했어요. 다시 눌러 주세요." : tailAttackActive ? "꼬리를 크게 휘둘러요!" : attackAirborne ? "착륙한 뒤 꼬리 공격을 할 수 있어요." : previewFireTailAttack ? "불꽃을 두른 꼬리를 한 번 휘둘러요." : canAdultAttack ? "꼬리에 번개를 모아 한 번 휘둘러요." : dragon.element === "fire" ? "꼬리를 휘두른 뒤 반대쪽을 바라보며 서 있어요." : "꼬리 공격을 누르면 한 바퀴 돌며 꼬리를 휘둘러요."}</span></div>}{canBreathe && <div className="dragon-flight-controls"><button type="button" disabled={attacking || airborne || adultAirborne || paused} onClick={() => {
+  }}>{tailAttackActive || queuedAction === "tail-attack" ? "꼬리 공격 중" : "꼬리 공격"}</button><span aria-live="polite">{queuedAction === "tail-attack" ? "일어서서 꼬리 공격을 준비해요." : adultAttack.error ? "꼬리 공격 이미지를 불러오지 못했어요. 다시 눌러 주세요." : tailAttackActive ? "꼬리를 크게 휘둘러요!" : attackAirborne ? "착륙한 뒤 꼬리 공격을 할 수 있어요." : fireAdultAttackEnabled ? "불꽃을 두른 꼬리를 한 번 휘둘러요." : canAdultAttack ? "꼬리에 번개를 모아 한 번 휘둘러요." : dragon.element === "fire" ? "꼬리를 휘두른 뒤 반대쪽을 바라보며 서 있어요." : "꼬리 공격을 누르면 한 바퀴 돌며 꼬리를 휘둘러요."}</span></div>}{canBreathe && <div className="dragon-flight-controls"><button type="button" disabled={attacking || airborne || adultAirborne || paused} onClick={() => {
     if (attacking || airborne || adultAirborne || paused) return;
     setStick(null); pointer.current = null; direction.current = { dx: 0, dy: 0 }; attack.clearRest();
     if (pose !== "standing") { setPose("rising"); setQueuedAction("breath"); }

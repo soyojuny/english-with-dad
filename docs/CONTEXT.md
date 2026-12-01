@@ -69,7 +69,7 @@ A reusable food unlocked for a child through one reward choice. Owned foods can 
 _Avoid_: Consumable inventory, per-dragon skill, decoration
 
 **Dragon Skill**:
-An ability acquired for an individual dragon, such as flight, tail attack, roar or breath. Flight lets a supported hatchling take off, move in the air and land; tail attack lets a fire or lightning hatchling turn and swing its tail while on the ground. Skills share reward choices but belong to each dragon, which may learn more than one skill. A fire or lightning hatchling may learn breath and use its elemental breath on the ground; breath for other elements has no available action yet. Learned skills remain with a dragon after growth even when its current stage cannot use them. Planned roar can be used from the hatchling stage.
+An ability acquired for an individual dragon, such as flight, tail attack, roar or breath. Flight lets a supported hatchling take off, move in the air and land. A fire or lightning hatchling can learn tail attack and swing its tail on the ground. After growth and a tail attack upgrade, it can use its adult tail attack on the ground. Skills share reward choices but belong to each dragon, which may learn more than one skill. A fire or lightning hatchling may learn breath and use its elemental breath on the ground; breath for other elements has no available action yet. Learned skills remain with a dragon after growth even when its current stage cannot use them. Planned roar can be used from the hatchling stage.
 _Avoid_: Shared item, dragon element
 
 **Daily Goal Achievement**:

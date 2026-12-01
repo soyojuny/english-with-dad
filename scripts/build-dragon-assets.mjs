@@ -46,10 +46,10 @@ const images = [
     return [name, name, 1204];
   }),
   ["adult-thunder/stand", "adult-thunder/stand", 3810],
-  ...Array.from({ length: 55 }, (_, frame) => {
-    const name = `adult-thunder/tail-attack/${String(frame + 1).padStart(3, "0")}`;
+  ...[["thunder", 55], ["fire", 62]].flatMap(([element, frames]) => Array.from({ length: frames }, (_, frame) => {
+    const name = `adult-${element}/tail-attack/${String(frame + 1).padStart(3, "0")}`;
     return [name, name, 1204];
-  }),
+  })),
   ...Array.from({ length: 83 }, (_, frame) => {
     const name = `adult-thunder/breath/${String(frame + 1).padStart(3, "0")}`;
     return [name, name, 1204];
@@ -67,7 +67,7 @@ const images = [
 for (const [input, name, width] of images) {
   const file = resolve(output, `${name}.webp`);
   await mkdir(dirname(file), { recursive: true });
-  const nativeFeeding = name.endsWith("-eat") || name.startsWith("food/") || name === "adult-fire/standing" || name === "adult-thunder/stand" || name.startsWith("adult-thunder/breath/") || name.startsWith("adult-thunder/tail-attack/") || name.startsWith("adult-thunder/flight/") || name.startsWith("adult-thunder/move/") || name.startsWith("adult-fire/flight/");
+  const nativeFeeding = name.endsWith("-eat") || name.startsWith("food/") || name === "adult-fire/standing" || name === "adult-thunder/stand" || name.startsWith("adult-thunder/breath/") || name.startsWith("adult-thunder/tail-attack/") || name.startsWith("adult-fire/tail-attack/") || name.startsWith("adult-thunder/flight/") || name.startsWith("adult-thunder/move/") || name.startsWith("adult-fire/flight/");
   const image = sharp(resolve(source, `${input}.png`));
   if (!nativeFeeding) image.resize({ width, withoutEnlargement: true });
   await image.webp((nativeFeeding || name.endsWith("walk-bde") || name.endsWith("sit-sequence") || name.endsWith("tail-attack") || name.endsWith("-breath")) ? { lossless: true } : { quality: name.includes("flight-") ? 85 : 90, alphaQuality: 100 }).toFile(file);

@@ -2,11 +2,11 @@ import { adultDragonSkills } from "./dragon-data";
 import type { Dragon } from "./dragon-types";
 
 const fireTailAttackFrames = 62;
-export const fireTailAttackPreview = {
+export const adultFireTailAttack = {
   frames: fireTailAttackFrames,
   frameMs: (frame: number) => frame === fireTailAttackFrames - 1 ? 400 : 1000 / 16,
   reducedFrame: 41,
-  artwork: (frame: number) => `/dev/dragon-showcase/fire-tail-attack/${String(frame + 1).padStart(3, "0")}.png`,
+  artwork: (frame: number) => `/assets/dragons/adult-fire/tail-attack/${String(frame + 1).padStart(3, "0")}.webp`,
 };
 
 export const adultThunderTailAttack = {
@@ -24,4 +24,8 @@ export const adultThunderTailAttack = {
 
 export function canUseAdultThunderTailAttack(dragon: Pick<Dragon, "days" | "element" | "skills" | "upgradedSkills">) {
   return dragon.element === "thunder" && adultDragonSkills(dragon).includes("tail-attack");
+}
+
+export function canUseAdultFireTailAttack(dragon: Pick<Dragon, "days" | "element" | "skills" | "upgradedSkills">) {
+  return dragon.element === "fire" && adultDragonSkills(dragon).includes("tail-attack");
 }

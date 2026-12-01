@@ -3,6 +3,26 @@ import assert from "node:assert/strict";
 import sharp from "sharp";
 
 const source = "assets/dragons/source/adult-fire/tail-attack";
+const output = "public/assets/dragons/adult-fire/tail-attack";
+
+test("불 성체 꼬리 공격 배포 WebP 62장은 PNG의 크기와 보이는 픽셀을 유지한다", async () => {
+  // Given
+  const frames = Array.from({ length: 62 }, (_, i) => String(i + 1).padStart(3, "0"));
+  for (const frame of frames) {
+    // When
+    const [png, webp] = await Promise.all([
+      sharp(`${source}/${frame}.png`).raw().toBuffer({ resolveWithObject: true }),
+      sharp(`${output}/${frame}.webp`).raw().toBuffer({ resolveWithObject: true }),
+    ]);
+    // Then
+    assert.deepEqual([png.info.width, png.info.height, png.info.channels], [1204, 679, 4]);
+    assert.deepEqual(webp.info, png.info);
+    for (let i = 0; i < png.data.length; i += 4) {
+      if (png.data[i + 3] === 0) webp.data.fill(0, i, i + 3);
+    }
+    assert.ok(webp.data.equals(png.data), frame);
+  }
+});
 
 test("불 성체 꼬리 공격의 뒷날개와 몸이 가려져도 원래 색과 불투명도를 유지한다", async () => {
   // Given: sample points from the original wing, leg, and shaded body artwork.
