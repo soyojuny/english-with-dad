@@ -1,4 +1,4 @@
-import { adultFireBreath, adultThunderBreath } from "./dragon-adult-breath";
+import { adultFireBreath, adultThunderBreath, adultThunderBreathFrameMs } from "./dragon-adult-breath";
 import { adultFireFlight, adultFireFlightArtwork, adultFireHover } from "./dragon-adult-flight";
 import { adultFireTailAttack, adultThunderTailAttack } from "./dragon-adult-tail-attack";
 import { adultThunderFlightArtwork, adultThunderFlightFrameMs, adultThunderHover, adultThunderTakeoff } from "./dragon-adult-thunder-flight";
@@ -36,7 +36,7 @@ const motions = {
     fly: flightFrames(adultThunderTakeoff, adultThunderHover, adultThunderFlightArtwork, adultThunderFlightFrameMs, adultThunderFlightFrameMs),
     "tail-attack": motionFrames(adultThunderTailAttack.frames, adultThunderTailAttack.artwork, adultThunderTailAttack.frameMs, adultThunderTailAttack.reducedFrame),
     breath: motionFrames(adultThunderBreath.frames, frame => frame === 0 ? null : adultThunderBreath.artwork(frame),
-      () => adultThunderBreath.frameMs, adultThunderBreath.reducedFrame),
+      () => adultThunderBreathFrameMs, adultThunderBreath.reducedFrame),
   },
 };
 

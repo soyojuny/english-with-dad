@@ -1,15 +1,17 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import { DragonLightningAura } from "./dragon-lightning-aura";
 import { adultClonePose } from "../lib/dragon-adult-clone";
 import type { ClonePattern } from "../lib/dragon-clone";
 
-export function DragonAdultCloneSprite({ element, pattern, elapsed, stepDurations, reducedMotion }: {
+export function DragonAdultCloneSprite({ element, pattern, elapsed, stepDurations, reducedMotion, paused }: {
   element: "fire" | "thunder";
   pattern: ClonePattern;
   elapsed: number;
   stepDurations: readonly number[];
   reducedMotion: boolean;
+  paused?: boolean;
 }) {
   const pose = adultClonePose(element, pattern, elapsed, stepDurations, reducedMotion);
   const requested = useRef(new Set<string>());
@@ -39,8 +41,9 @@ export function DragonAdultCloneSprite({ element, pattern, elapsed, stepDuration
   return <span className="clone-sprite clone-adult" style={{ transform: `scaleX(${pose.facing === "left" ? -1 : 1})` }} aria-hidden="true">
     <span className="clone-adult-art" style={pose.stepped ? { transform: "translateX(15%)" } : undefined}>
       {pose.artwork
-        ? <span className={`dragon-adult-${element}-${motion}`}><img className={skillClass} src={pose.artwork} alt="" draggable={false} /></span>
-        : <span className={`dragon-sprite ${spriteClass}`} style={{ animation: "none", backgroundPosition, ...(pose.walking && thunder ? { backgroundImage: "url('/assets/dragons/adult-thunder/walk.webp')" } : {}) }} />}
+        ? <span className={`dragon-adult-${element}-${motion}`}><img data-dragon-body={motion === "breath" ? "breath" : ""} className={skillClass} src={pose.artwork} alt="" draggable={false} /></span>
+        : <span className={`dragon-sprite ${spriteClass}`} data-dragon-body="" style={{ animation: "none", backgroundPosition, ...(pose.walking && thunder ? { backgroundImage: "url('/assets/dragons/adult-thunder/walk.webp')" } : {}) }} />}
     </span>
+    {thunder && <DragonLightningAura paused={paused} />}
   </span>;
 }

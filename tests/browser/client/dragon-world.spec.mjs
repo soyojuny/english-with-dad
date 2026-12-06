@@ -1,5 +1,22 @@
 import { test, expect } from '../support/client-fixture.mjs';
 
+async function auraPixels(aura) {
+  return aura.evaluate(canvas => {
+    const { width, height } = canvas;
+    const { data } = canvas.getContext('2d').getImageData(0, 0, width, height);
+    let left = 0;
+    let right = 0;
+    let signature = 0;
+    for (let i = 3; i < data.length; i += 4) {
+      if (!data[i]) continue;
+      if (((i - 3) / 4) % width < width / 2) left++;
+      else right++;
+      signature += i;
+    }
+    return { left, right, signature, width };
+  });
+}
+
 for (const width of [390, 1280]) {
   test(`번개 성체 서기 ${width}px: 30자세·반복 연결·장면 경계·움직임 줄이기`, async ({ childCompletion: f }) => {
     // Given
@@ -10,6 +27,16 @@ for (const width of [390, 1280]) {
     await page.getByRole('button', { name: '드래곤', exact: true }).click();
     const sprite = page.getByRole('img', { name: '번개 성체 드래곤' });
     await expect(sprite).toBeVisible();
+    const aura = page.locator('.dragon-resident .dragon-lightning-aura');
+    await expect.poll(async () => {
+      await page.clock.runFor(32);
+      return (await auraPixels(aura)).signature;
+    }).toBeGreaterThan(0);
+    let current = await auraPixels(aura);
+    expect(current.left).toBeGreaterThan(0);
+    expect(current.right).toBeGreaterThan(0);
+    await page.clock.runFor(380);
+    expect((await auraPixels(aura)).signature).not.toBe(current.signature);
     // When: sample every displayed frame and the first frame of the next loop.
     const animation = await sprite.evaluate(node => {
       const animation = node.getAnimations()[0];
@@ -27,6 +54,13 @@ for (const width of [390, 1280]) {
     expect(animation.image).toContain('/assets/dragons/adult-thunder/stand.webp');
     expect(animation.size).toBe('500% 600%');
     animation.positions.forEach((position, index) => expect(position).toEqual([(index % 30) % 5 * 25, Math.floor((index % 30) / 5) * 20]));
+    // Changing the displayed sheet frame also changes the aura.
+    await sprite.evaluate(node => { node.getAnimations()[0].currentTime = 20; });
+    await page.clock.runFor(16);
+    current = await auraPixels(aura);
+    await sprite.evaluate(node => { node.getAnimations()[0].currentTime = 1520; });
+    await page.clock.runFor(16);
+    expect((await auraPixels(aura)).signature).not.toBe(current.signature);
     const bounds = await sprite.boundingBox();
     const scene = await page.locator('.dragon-scene').boundingBox();
     expect(bounds.width / bounds.height).toBeCloseTo(762 / 644, 2);
@@ -39,6 +73,11 @@ for (const width of [390, 1280]) {
     await page.emulateMedia({ reducedMotion: 'reduce' });
     // Then
     expect(await sprite.evaluate(node => ({ animation: getComputedStyle(node).animationName, position: getComputedStyle(node).backgroundPosition }))).toEqual({ animation: 'none', position: '0% 0%' });
+    await page.clock.runFor(32);
+    const reduced = await auraPixels(aura);
+    expect(reduced.signature).toBeGreaterThan(0);
+    await page.clock.runFor(550);
+    expect(await auraPixels(aura)).toEqual(reduced);
   });
 }
 
@@ -112,6 +151,15 @@ for (const width of [390, 1280]) {
     await move(-50);
     await expect(resident).toHaveCSS('transform', 'matrix(-1, 0, 0, 1, 0, 0)');
     await page.clock.runFor(250);
+    const aura = resident.locator('.dragon-lightning-aura');
+    await expect(aura).toBeVisible();
+    const flipped = await aura.evaluate(node => {
+      const source = node.parentElement.querySelector('.dragon-adult-thunder-walk').getBoundingClientRect();
+      const bounds = node.getBoundingClientRect();
+      return Math.abs(source.x + source.width / 2 - bounds.x - bounds.width / 2);
+    });
+    expect(flipped).toBeLessThan(1);
+    expect((await auraPixels(aura)).signature).toBeGreaterThan(0);
     expect(await left()).toBeLessThan(stopped);
     await page.emulateMedia({ reducedMotion: 'reduce' });
     await expect(walk).toBeHidden();
@@ -240,6 +288,15 @@ for (const element of ['fire', 'thunder']) for (const width of [390, 1280]) {
     await expect(breath).toBeDisabled();
     const artwork = await eating.locator('image').first().getAttribute('href');
     expect(artwork).toBe(`/assets/dragons/adult-${element}/feed-eat.webp`);
+    const aura = habitat.locator('.dragon-lightning-aura');
+    if (element === 'thunder') {
+      await expect.poll(async () => {
+        await page.clock.runFor(32);
+        return (await auraPixels(aura)).signature;
+      }).toBeGreaterThan(0);
+    } else {
+      await expect(aura).toHaveCount(0);
+    }
     expect(await page.evaluate(async url => {
       const img = new Image();
       img.src = url;
@@ -1067,7 +1124,7 @@ for (const width of [390, 1280]) {
 }
 
 for (const width of [390, 1280]) {
-  test(`번개 성체 브레스 ${width}px: 업그레이드 후 83장 재생·서기 복귀·움직임 줄이기`, async ({ childCompletion: f }) => {
+  test(`번개 성체 브레스 ${width}px: 업그레이드 후 83장 재생·서기 전환·움직임 줄이기`, async ({ childCompletion: f }) => {
     // Given
     const { page } = f;
     await page.setViewportSize({ width, height: 950 });
@@ -1103,13 +1160,36 @@ for (const width of [390, 1280]) {
           const toe = { x: bounds.x + bounds.width * 640 / 1204, y: bounds.y + bounds.height * 616 / 679 };
           expect(Math.abs(toe.x - (idleBounds.x + idleBounds.width * 741 / 762))).toBeLessThan(1);
           expect(Math.abs(toe.y - (idleBounds.y + idleBounds.height * 623 / 644))).toBeLessThan(1);
+          await page.clock.runFor(16);
+          const aura = page.locator('.dragon-resident .dragon-lightning-aura');
+          expect((await auraPixels(aura)).signature).toBeGreaterThan(0);
+          const rendered = await aura.evaluate(documentBounds);
+          expect(rendered.x + rendered.width / 2).toBeCloseTo(bounds.x + bounds.width / 2, 0);
+          expect(rendered.y + rendered.height / 2).toBeCloseTo(bounds.y + bounds.height / 2, 0);
+        }
+        if (frame === 83) {
+          const standing = page.locator('.dragon-thunder-breath-standing');
+          expect(await standing.evaluate(documentBounds)).toEqual(idleBounds);
+          const opacity = await image.evaluate(outgoing => {
+            const layers = [outgoing, outgoing.previousElementSibling];
+            const animations = layers.map(layer => layer.getAnimations()[0]);
+            animations.forEach(animation => animation.pause());
+            return [0, 120, 240].map(time => layers.map((layer, index) => {
+              animations[index].currentTime = time;
+              return Number(getComputedStyle(layer).opacity);
+            }));
+          });
+          expect(opacity).toEqual([[1, 0], [0.5, 0.5], [0, 1]]);
         }
       }
       await expect(page.getByRole('button', { name: '브레스 중', exact: true })).toBeDisabled();
-      await page.clock.runFor(84);
+      await page.clock.runFor(frame === 2 ? 68 : 84);
     }
+    await expect(image).toHaveAttribute('src', /083\.webp$/);
+    await page.clock.runFor(240);
     await expect(image).toHaveCount(0);
-    await expect(page.getByRole('img', { name: '번개 성체 드래곤', exact: true })).toBeVisible();
+    await expect(idle).toBeVisible();
+    expect(await idle.evaluate(documentBounds)).toEqual(idleBounds);
     expect(fixture.state.credits).toBe(0);
     expect(fixture.state.dragons[0].upgradedSkills).toEqual(['breath']);
     // When
@@ -1117,6 +1197,7 @@ for (const width of [390, 1280]) {
     await page.getByRole('button', { name: '브레스', exact: true }).click();
     // Then
     await expect(image).toHaveAttribute('src', '/assets/dragons/adult-thunder/breath/060.webp');
+    await expect(page.locator('.dragon-thunder-breath-standing')).toHaveCount(0);
     await page.clock.runFor(300);
     await expect(image).toHaveCount(0);
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);

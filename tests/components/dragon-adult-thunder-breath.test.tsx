@@ -25,6 +25,9 @@ test("번개 성체는 83자세를 한 번 재생하고 서기로 복귀한다",
     expect((screen.getByRole("button", { name: "브레스 중" }) as HTMLButtonElement).disabled).toBe(true);
     await act(async () => vi.advanceTimersByTime(1000 / 12));
   }
+  expect(screen.getByRole("img", { name: "브레스를 뿜는 번개 성체 드래곤" }).querySelector(".dragon-adult-standing")).not.toBeNull();
+  expect((screen.getByRole("button", { name: "브레스 중" }) as HTMLButtonElement).disabled).toBe(true);
+  await act(async () => vi.advanceTimersByTime(240));
   expect(screen.queryByRole("img", { name: "브레스를 뿜는 번개 성체 드래곤" })).toBeNull();
   expect(screen.getByRole("img", { name: "번개 성체 드래곤" })).toBeTruthy();
   expect((screen.getByRole("button", { name: "브레스" }) as HTMLButtonElement).disabled).toBe(false);

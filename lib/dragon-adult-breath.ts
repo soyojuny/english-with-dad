@@ -16,7 +16,13 @@ export const adultFireBreath = {
   artwork: adultFireBreathArtwork,
 };
 
+const adultThunderBreathFrames = 83;
+export const adultThunderBreathFrameMs = 1000 / 12;
+export const adultThunderBreathReturnMs = 240;
+
 export const adultThunderBreath = {
-  frames: 83, frameMs: 1000 / 12, reducedFrame: 59,
+  frames: adultThunderBreathFrames, reducedFrame: 59,
+  // Give the crossfade time to finish before swapping to the standing loop.
+  frameMs: (frame: number) => adultThunderBreathFrameMs + (frame === adultThunderBreathFrames - 1 ? adultThunderBreathReturnMs : 0),
   artwork: (frame: number) => `/assets/dragons/adult-thunder/breath/${String(frame + 1).padStart(3, "0")}.webp`,
 };

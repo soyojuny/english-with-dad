@@ -162,6 +162,65 @@ CLI를 쓸 때는 해당 프로세스의 `SUPABASE_ACCESS_TOKEN` 환경변수로
 
 ## 진행 상태
 
+- 완료: 부모 요청에 따라 지온의 2026-12-06~12-11 및 2026-12-13~12-18 그림책
+  배정을 각 주의 3권을 매일 읽기 1회씩으로 조정했다. 기존 그림책 배정 12건을
+  유지하고 빠진 24건을 추가했다. 재조회로 12일 모두 하루 3권과 문제풀이 비활성을
+  확인했다.
+
+- 완료: 지율의 2026-12-13~18 학습에 읽기·정따 책 4권을 신규 등록하고
+  33건을 배정했다. 읽기는 일~화 마지막 I Can Read 두 권
+  `Pete the Cat: Rocking Field Day`·`Pete the Cat’s Family Road Trip`을
+  각 1회씩, 수~금 `The Great Big Turnip`을 매일 1회씩 배정했다.
+  부모가 I Can Read 종료 후에는 한 권을 사흘 동안 읽는다고 지정했다.
+  정따 `The Barbecue`는 일~금 읽기·정따·스스로 읽기 각 1회다.
+  그림책 `Goodnight, Mr Panda`·`We Love You, Mr Panda`·`Thank You, Mr Panda`는
+  세 권 모두 일~금 매일 각 1회다. 첫 책은 기존 오디오를, 뒤 두 책은 부모가
+  제공한 YouTube 주소를 사용했다. 퀴즈와 토요일 배정은 없다.
+
+- 완료: 지온의 2026-12-13~12-18 학습에 신규 책 8권과 배정 18건을 저장했다.
+  읽기는 표지 18→20번 순서로 `Horrid Henry’s Christmas Presents`,
+  `Moody Margaret’s Makeover`, `Horrid Henry and the Bogey Babysitter`를
+  권당 이틀씩 배정했다. 정따는 표지 16→17번 순서로
+  `Henry and Mudge in the Family Trees`, `Henry and Mudge: The First Book`을
+  권당 사흘씩 배정했다. 그림책은 `I Can Explain`, `The Word Collector`,
+  `Pass It On`을 권당 이틀씩 배정하고 부모가 제공한 YouTube 주소를 순서대로 연결했다.
+  매일 읽기와 정따에 문제풀이를 포함했고, 정따는 스스로 읽기 1회를 포함했다.
+  저장 후 책 정보와 표지 해시, 링크 8개, 배정 18건 전체를 재조회해 확인했다.
+  로그인한 앱의 표시와 실제 재생은 미확인이다.
+
+- 완료: 지율의 2026-12-06~12-11 학습에 신규 배정 24건을 저장했다.
+  읽기는 일~화 `Pete the Cat and the Cool Caterpillar`와
+  `Pete the Cat’s Groovy Bake Sale`, 수~금 `Pete the Cat and the Wright Brothers`와
+  `Pete the Cat Goes Camping`을 매일 각 1회 배정했다. 정따 `Kipper the Clown`은
+  일~금 읽기·정따·스스로 읽기 각 1회다. 그림책은 처음에
+  `Please Mr Panda`·`I’ll Wait, Mr Panda`·`Ketchup on Your Cornflakes?`를
+  하루 한 권씩 이틀간 배정했다. 부모 요청으로 그림책 할 일 12건을 추가해
+  세 권 모두 일~금 매일 각 1회가 됐다. 기존 24건을 포함해 이 주 배정은
+  총 36건이다. 두 주의 최종 배정 69건과 새로 등록한 책 4권을 재조회로
+  검증했다. 퀴즈와 토요일 배정은 없다.
+
+  2026-12-06 지율의 학습 스캔에서 읽기책 4권, 정따
+  `Kipper the Clown`, 그림책 `I’ll Wait, Mr Panda`를 신규 등록했다.
+  기존 `Please Mr Panda`에는 부모가 제공한 읽기 링크를 추가했고,
+  `Ketchup on Your Cornflakes?`는 기존 자료와 오디오를 재사용한다.
+  `Pete the Cat and the Wright Brothers`는 QR의 제목과 오디오로 등록한 뒤
+  부모가 보내준 03553번 표지 사진을 추가했다. 8권의 자료·오디오·표지 정보를
+  재조회로 확인했다. 로그인 앱 표시와 실제 재생은 미확인이다.
+
+- 완료: 지온의 2026-12-06~12-11 학습에 신규 책 8권과 배정 18건을 저장했다.
+  읽기는 표지 15→17번 순서로 `Horrid Henry Meets the Queen`,
+  `Horrid Henry’s Sports Day`, `Moody Margaret Casts a Spell`을 권당 이틀씩 배정했다.
+  정따는 표지 14→15번 순서로 `Henry and Mudge and the Bedtime Thumps`,
+  `Henry and Mudge and the Best Day of All`을 권당 사흘씩 배정했다.
+  그림책은 촬영 순서로 `Almost Anything`, `Sleepy Bears`, `That’s Not Fair`를
+  권당 이틀씩 배정하고 읽기 링크 필드에 임시 텍스트 `blank`를 저장했다.
+  이후 부모가 제공한 YouTube 주소로 그림책 3권의 읽기 링크를 교체하고 재조회로 확인했다.
+  매일 읽기와 정따에 문제풀이를 포함하고 정따에는 스스로 읽기를 추가했다.
+  읽기·정따·스스로 읽기·그림책은 각 1회이며 그림책에는 문제풀이가 없다.
+  등록 직전 지온과 부모 소유, 중복 자료, 배정 기간 충돌을 확인했다. 저장 후 책 정보,
+  표지 길이·SHA-256, 배정 18건 전체 필드를 재조회해 일치함을 확인했다.
+  로그인한 앱의 표시와 실제 재생은 미확인이다.
+
 - 완료: 부모의 `books/지율` 다음 주 학습 등록 요청으로 지율(아동 ID
   `111e5fcd-be35-480f-8192-8eee41f03ef0`, 앱 이름 `골든투슬리스`)의 신규 책 5권,
   기존 그림책 2권 재사용 및 2026-11-29~12-04 배정 30행을 저장했다.
