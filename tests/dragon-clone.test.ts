@@ -154,7 +154,7 @@ for (const element of [null, "fire", "thunder", "ice"] as const) {
       // When
       const supported = supportsDragonClone(dragon);
       // Then
-      assert.equal(supported, (element === "fire" || element === "thunder") && days >= 1 && days <= 17);
+      assert.equal(supported, element !== null && days >= 1 && days <= 17);
     });
   }
 }

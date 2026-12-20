@@ -13,7 +13,7 @@ for (const [days, expected] of [[0, false], [1, true], [17, true], [18, false], 
     // When
     const result = supportsDragonFlight(dragon);
     // Then
-    assert.equal(result, expected && (element === null || element === "fire" || element === "thunder"));
+    assert.equal(result, expected);
   });
 }
 }
@@ -94,7 +94,7 @@ test("FAIL도 기록 완료이며 목표 초과 횟수는 남은 학습이 아�
   assert.deepEqual(result, []);
 });
 
-for (const [days, element, expected] of [[0, 'thunder', false], [1, 'thunder', true], [17, 'thunder', true], [18, 'thunder', false], [30, 'thunder', false], [6, null, false], [0, 'fire', false], [1, 'fire', true], [6, 'fire', true], [17, 'fire', true], [18, 'fire', false], [6, 'ice', false]] as const) {
+for (const [days, element, expected] of [[0, 'thunder', false], [1, 'thunder', true], [17, 'thunder', true], [18, 'thunder', false], [30, 'thunder', false], [6, null, false], [0, 'fire', false], [1, 'fire', true], [6, 'fire', true], [17, 'fire', true], [18, 'fire', false], [6, 'ice', true], [18, 'ice', false]] as const) {
   test(`꼬리 공격 지원 경계 ${days}일/${element ?? '무속성'}는 ${expected}`, () => {
     // Given
     const dragon = { days, element };
@@ -107,13 +107,13 @@ for (const [days, element, expected] of [[0, 'thunder', false], [1, 'thunder', t
 
 for (const element of [null, "fire", "thunder", "ice"] as const) {
   for (const days of [0, 1, 17, 18, 30]) {
-    test(`브레스는 불·번개 아기만 지원한다: ${days}일/${element ?? "무속성"}`, () => {
+    test(`브레스는 불·번개·얼음 아기만 지원한다: ${days}일/${element ?? "무속성"}`, () => {
       // Given
       const dragon = { days, element };
       // When
       const result = supportsDragonBreath(dragon);
       // Then
-      assert.equal(result, (element === "fire" || element === "thunder") && days > 0 && days < 18);
+      assert.equal(result, element !== null && days > 0 && days < 18);
     });
   }
 }

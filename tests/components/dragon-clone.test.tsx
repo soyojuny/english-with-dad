@@ -193,7 +193,7 @@ test.each([
   { ...dragon, skills: [] }, { ...dragon, days: 0 }, { ...dragon, days: 18 },
   { ...dragon, days: 18, skills: [], upgradedSkills: ["clone" as const] },
   { ...dragon, days: 18, element: "ice" as const, upgradedSkills: ["clone" as const] },
-  { ...dragon, element: null }, { ...dragon, element: "ice" as const },
+  { ...dragon, element: null },
 ])("획득하지 않았거나 지원하지 않는 $element/$days 드래곤에는 진입 버튼이 없다", entry => {
   // Given / When
   render(<DragonScene dragon={entry} decor={decor} catalog={[]} />);

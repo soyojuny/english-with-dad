@@ -1,4 +1,4 @@
-import { dragonFlightAnimations, dragonTailAttackAnimation, fireTailAttackAnimation, fireBreathAnimation, thunderBreathAnimation } from "./dragon-art";
+import { dragonFlightAnimations, babyTailAttackAnimations, babyBreathAnimations, babySitFrameCount } from "./dragon-art";
 import type { DragonSkill } from "./dragon-types";
 
 export type CloneAction = "stand" | "blink" | "sit" | "walk" | "turn" | "fly" | "tail-attack" | "breath";
@@ -60,7 +60,7 @@ export function createCloneRound(skills: readonly DragonSkill[], random = Math.r
   return round;
 }
 
-export function clonePose(pattern: ClonePattern, elapsed: number, reducedMotion = false, element: "fire" | "thunder" = "fire") {
+export function clonePose(pattern: ClonePattern, elapsed: number, reducedMotion = false, element: keyof typeof babyBreathAnimations = "fire") {
   const t = elapsed % cloneCycleMs;
   const step = pattern.steps[Math.min(2, Math.floor(t / cloneStepMs))];
   const local = t % cloneStepMs;
@@ -68,8 +68,9 @@ export function clonePose(pattern: ClonePattern, elapsed: number, reducedMotion 
   let frame = 0;
   let motion = "";
   if (action === "sit") {
-    frame = local < 1000 ? Math.min(4, Math.floor(local / 200)) : local < 1800 ? 4 : Math.max(0, 4 - Math.floor((local - 1800) / 200));
-    if (reducedMotion) frame = local < 1800 ? 4 : 0;
+    const lastFrame = babySitFrameCount(element) - 1;
+    frame = local < 1000 ? Math.min(lastFrame, Math.floor(local / 200)) : local < 1800 ? lastFrame : Math.max(0, lastFrame - Math.floor((local - 1800) / 200));
+    if (reducedMotion) frame = local < 1800 ? lastFrame : 0;
   } else if (action === "walk") frame = reducedMotion ? 0 : Math.floor(local / 200) % 3;
   else if (action === "fly") {
     const animation = dragonFlightAnimations[element];
@@ -80,10 +81,10 @@ export function clonePose(pattern: ClonePattern, elapsed: number, reducedMotion 
       : local >= cloneStepMs - takeoffMs ? Math.min(animation.frames.takeoff - 1, Math.floor((cloneStepMs - local) * animation.fps / 1000))
       : Math.floor((local - takeoffMs) * animation.fps / 1000) % animation.frames.hover;
   } else if (action === "tail-attack") {
-    const animation = element === "fire" ? fireTailAttackAnimation : dragonTailAttackAnimation;
+    const animation = babyTailAttackAnimations[element];
     frame = reducedMotion ? animation.reducedFrame : Math.min(animation.frames - 1, Math.floor(local * animation.fps / 1000));
   } else if (action === "breath") {
-    const animation = element === "fire" ? fireBreathAnimation : thunderBreathAnimation;
+    const animation = babyBreathAnimations[element];
     let end = 0;
     frame = animation.durations.findIndex(duration => { end += duration; return local < end; });
     if (frame === -1) frame = animation.durations.length - 1;

@@ -95,7 +95,7 @@ test.each(["tail-attack", "clone"])("%s 실행 중에는 브레스를 막는다"
 test.each([
   { days: 0, element: "fire", skills: ["breath"] },
   { days: 18, element: "fire", skills: ["breath"] },
-  { days: 6, element: "ice", skills: ["breath"] },
+  { days: 18, element: "ice", skills: ["breath"] },
   { days: 6, element: "fire", skills: [] },
 ] as const)("미지원 상태 $days/$element 에는 브레스 버튼과 미리 불러오기를 제공하지 않는다", entry => {
   // Given

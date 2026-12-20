@@ -2,9 +2,11 @@
 import { useEffect, useState } from "react";
 import { feedingDurations, feedingFrames, type FoodDefinition } from "../lib/dragon-food";
 
+import type { DragonElement } from "../lib/dragon-types";
+
 type Feeding = { food: FoodDefinition | null; step: number; progress: number; playing: boolean };
 const empty: Feeding = { food: null, step: 0, progress: 0, playing: false };
-export function useDragonFeeding(enabled: boolean, resetKey: string, element: "fire" | "thunder") {
+export function useDragonFeeding(enabled: boolean, resetKey: string, element: DragonElement) {
   const [state, setState] = useState<Feeding>(empty);
   const [reducedMotion, setReducedMotion] = useState(false);
   const active = enabled && state.playing;

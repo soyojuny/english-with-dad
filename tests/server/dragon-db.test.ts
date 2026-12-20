@@ -18,7 +18,7 @@ async function world(action = "sync", payload = {}, target = child) {
   return (await db.query<{ world: DragonWorld }>("select public.dragon_world($1,$2,$3::jsonb) as world", [target, action, JSON.stringify(payload)])).rows[0].world;
 }
 async function restoreCurrentDragonRpc() {
-  const sql = await readFile(resolve("supabase/migrations/20261122120000_dragon_adult_upgrades.sql"), "utf8");
+  const sql = await readFile(resolve("supabase/migrations/20261220120000_ice_baby_dragon_skills.sql"), "utf8");
   await db.exec(sql.slice(sql.indexOf("create or replace function")));
 }
 async function complete() {
@@ -309,7 +309,7 @@ test('날기는 드래곤별로 저장하고 성장·속성 변경 후 재시도
   expect(next.dragons[1].skills).toEqual([]);
 });
 
-for (const [days, element] of [[0, null], [18, null], [30, null], [0, 'fire'], [18, 'fire'], [30, 'fire'], [0, 'thunder'], [18, 'thunder'], [30, 'thunder'], [6, 'ice']] as const) {
+for (const [days, element] of [[0, null], [18, null], [30, null], [0, 'fire'], [18, 'fire'], [30, 'fire'], [0, 'thunder'], [18, 'thunder'], [30, 'thunder'], [18, 'ice']] as const) {
   test(`날기 최초 획득은 ${days}일/${element ?? '무속성'}에서 허용 범위를 지킨다`, async () => {
     // Given
     await seedGrowing(2); await world();
@@ -317,7 +317,7 @@ for (const [days, element] of [[0, null], [18, null], [30, null], [0, 'fire'], [
     // When
     const result = world('skill', { id: dragon, skill: 'fly' });
     // Then
-    await expect(result).rejects.toThrow('무속성·불·번개 아기');
+    await expect(result).rejects.toThrow('무속성·불·번개·얼음 아기');
     expect((await world()).credits).toBe(1);
   });
 }
@@ -387,7 +387,7 @@ test('꼬리 공격으로 마지막 기회를 사용하면 날기는 다음 보�
   expect((await world('skill', { id: dragon, skill: 'fly' })).dragons[0].skills).toEqual(['tail-attack', 'fly']);
 });
 
-for (const [days, element] of [[0, 'thunder'], [18, 'thunder'], [30, 'thunder'], [6, null], [0, 'fire'], [18, 'fire'], [30, 'fire'], [6, 'ice']] as const) {
+for (const [days, element] of [[0, 'thunder'], [18, 'thunder'], [30, 'thunder'], [6, null], [0, 'fire'], [18, 'fire'], [30, 'fire'], [18, 'ice']] as const) {
   test(`꼬리 공격 최초 획득은 ${days}일/${element ?? '무속성'}에서 거절한다`, async () => {
     // Given
     await seedGrowing(5); await world();
@@ -395,7 +395,7 @@ for (const [days, element] of [[0, 'thunder'], [18, 'thunder'], [30, 'thunder'],
     // When
     const request = world('skill', { id: dragon, skill: 'tail-attack' });
     // Then
-    await expect(request).rejects.toThrow('불·번개 아기');
+    await expect(request).rejects.toThrow('불·번개·얼음 아기');
     expect((await world()).credits).toBe(2);
     expect((await world()).dragons[0].skills).toEqual([]);
   });
@@ -464,14 +464,14 @@ test.each(['fire', 'thunder'])('%s 아기의 분신은 기존 기능과 공존�
   expect(grownRetry.credits).toBe(1);
 });
 
-test.each([{ days: 0, element: 'fire' }, { days: 18, element: 'fire' }, { days: 6, element: null }, { days: 6, element: 'ice' }, { days: 0, element: 'thunder' }, { days: 18, element: 'thunder' }])('분신 신규 획득은 $days/$element 에서 거절한다', async ({ days, element }) => {
+test.each([{ days: 0, element: 'fire' }, { days: 18, element: 'fire' }, { days: 6, element: null }, { days: 18, element: 'ice' }, { days: 0, element: 'thunder' }, { days: 18, element: 'thunder' }])('분신 신규 획득은 $days/$element 에서 거절한다', async ({ days, element }) => {
   // Given: seedGrowing's next sync has already been credited before setting the boundary.
   await seedGrowing(5, 8); await world();
   await db.query('update public.dragons set days=$1, element=$2', [days, element]);
   // When
   const request = world('skill', { id: dragon, skill: 'clone' });
   // Then
-  await expect(request).rejects.toThrow('불·번개 아기');
+  await expect(request).rejects.toThrow('불·번개·얼음 아기');
   expect((await world()).dragons[0].skills).toEqual([]);
 });
 
@@ -519,14 +519,14 @@ for (const element of ['fire', 'thunder']) for (const days of [1, 17]) test(`${e
   expect(acquired.credits).toBe(1);
 });
 
-test.each([{ days: 0, element: 'fire' }, { days: 18, element: 'fire' }, { days: 30, element: 'fire' }, { days: 6, element: null }, { days: 6, element: 'ice' }, { days: 0, element: 'thunder' }, { days: 18, element: 'thunder' }])('브레스 신규 획득은 $days/$element 에서 거절하고 기회를 보존한다', async ({ days, element }) => {
+test.each([{ days: 0, element: 'fire' }, { days: 18, element: 'fire' }, { days: 30, element: 'fire' }, { days: 6, element: null }, { days: 18, element: 'ice' }, { days: 0, element: 'thunder' }, { days: 18, element: 'thunder' }])('브레스 신규 획득은 $days/$element 에서 거절하고 기회를 보존한다', async ({ days, element }) => {
   // Given
   await seedGrowing(5); await world();
   await db.query('update public.dragons set days=$1,element=$2', [days, element]);
   // When
   const request = world('skill', { id: dragon, skill: 'breath' });
   // Then
-  await expect(request).rejects.toThrow('불·번개 아기');
+  await expect(request).rejects.toThrow('불·번개·얼음 아기');
   expect((await world()).credits).toBe(2);
 });
 
@@ -732,4 +732,19 @@ test('같은 부모의 다른 아동 드래곤도 현재 아동의 기회로 업
   // Then
   expect((await world()).credits).toBe(10);
   expect((await db.query<{ upgraded_skills: string[] }>(`select upgraded_skills from public.dragons where id='${nextDragon}'`)).rows[0].upgraded_skills).toEqual([]);
+});
+
+test("얼음 아기는 무속성 날기를 이어서 쓰고 나머지 세 스킬을 한 번씩 차감해 배운다", async () => {
+  // Given
+  await seedGrowing(12);
+  await world("skill", { id: dragon, skill: "fly" });
+  await world("element", { id: dragon, element: "ice" });
+
+  // When
+  for (const skill of ["tail-attack", "breath", "clone"]) await world("skill", { id: dragon, skill });
+  const retry = await world("skill", { id: dragon, skill: "fly" });
+
+  // Then
+  expect(retry.credits).toBe(0);
+  expect(retry.dragons[0]).toMatchObject({ element: "ice", skills: ["fly", "tail-attack", "breath", "clone"] });
 });

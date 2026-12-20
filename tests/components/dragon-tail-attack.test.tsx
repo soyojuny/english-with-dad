@@ -59,7 +59,7 @@ test("앉은 상태에서 요청하면 역순으로 일어선 다음 공격하�
 test.each([
   { days: 0, element: "thunder" as const, skills: dragon.skills, editing: false },
   { days: 18, element: "thunder" as const, skills: dragon.skills, editing: false },
-  { days: 6, element: "ice" as const, skills: dragon.skills, editing: false },
+  { days: 18, element: "ice" as const, skills: dragon.skills, editing: false },
   { days: 6, element: "thunder" as const, skills: ["fly"] as Dragon["skills"], editing: false },
   { days: 6, element: "thunder" as const, skills: dragon.skills, editing: true },
 ])("허용되지 않는 상태 $days/$element/$editing 에서는 꼬리 공격 버튼과 시트를 제공하지 않는다", ({ days, element, skills, editing }) => {

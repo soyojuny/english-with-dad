@@ -1905,10 +1905,12 @@ label > textarea {
 .dragon-sit { display: block; aspect-ratio: 1; background: url('/assets/dragons/baby/sit-sequence.webp') 0% 0% / 500% 100% no-repeat; }
 .dragon-flight { display: block; position: relative; aspect-ratio: 1; }
 .dragon-flight-frame { display: block; position: absolute; width: 140%; aspect-ratio: 1; left: -1%; top: -2%; background-repeat: no-repeat; }
+.dragon-flight.is-ice .dragon-flight-frame { width: 100%; left: 0; top: 0; }
 .dragon-flight.is-fire .dragon-flight-frame { width: 87%; left: 6%; top: 4%; }
 .dragon-flight.is-thunder .dragon-flight-frame { width: 86%; aspect-ratio: 768 / 800; left: 3.5%; top: -.5%; }
 .dragon-tail-attack { display: block; position: relative; aspect-ratio: 1; }
 .dragon-tail-attack-frame { display: block; position: absolute; width: 100%; aspect-ratio: 601 / 361; left: 0; top: 20.8%; background-repeat: no-repeat; }
+.dragon-tail-attack.is-ice .dragon-tail-attack-frame { aspect-ratio: 1; top: 0; }
 .dragon-tail-attack.is-fire .dragon-tail-attack-frame { aspect-ratio: 601 / 371; }
 .dragon-fire-breath { display: block; position: relative; aspect-ratio: 1; }
 .dragon-fire-breath-frame { display: block; position: absolute; width: 97.3%; aspect-ratio: 760 / 560; left: 6.5%; top: 13.5%; background-repeat: no-repeat; }
@@ -2043,6 +2045,7 @@ label > textarea {
 .clone-status { min-height: 3em; margin: 12px 0 0; line-height: 1.5; font-weight: 650; }
 .clone-controls { display: flex; flex-wrap: wrap; gap: 10px; }
 .clone-footnote { font-size: .9rem; line-height: 1.6; }
+.dragon-fire-breath.is-ice .dragon-fire-breath-frame { width: 120%; aspect-ratio: 6 / 5; left: 0; top: 0; }
 .dragon-fire-breath.is-thunder .dragon-fire-breath-frame { width: 110%; aspect-ratio: 820 / 570; left: 8%; top: 8%; }
 .dragon-feeding { display: block; position: relative; aspect-ratio: 1; }
 .dragon-feeding.is-finished { position: absolute; inset: 0; }

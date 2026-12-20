@@ -1,7 +1,7 @@
-import type { Dragon, DragonFoodId, DragonItem } from "./dragon-types";
+import type { Dragon, DragonElement, DragonFoodId, DragonItem } from "./dragon-types";
 
 export function supportsDragonFeeding(dragon: Pick<Dragon, "days" | "element">) {
-  return dragon.days > 0 && (dragon.element === "fire" || dragon.element === "thunder");
+  return dragon.days > 0 && dragon.element !== null && (dragon.element !== "ice" || dragon.days < 18);
 }
 export function availableDragonFoods(catalog: DragonItem[]) {
   return dragonFoods.filter(food => catalog.some(item => item.id === food.id && item.art === food.id && item.kind === "food" && !item.free));
@@ -10,22 +10,23 @@ export function ownedDragonFoods(owned: string[]) {
   return dragonFoods.filter(food => owned.includes(food.id));
 }
 export const feedingFrames = [0, 1, 2, 3, 4, 3, 4, 3, 4, 5, 6, 7, 8, 0];
-export function feedingDurations(element: "fire" | "thunder") {
+export function feedingDurations(element: DragonElement) {
   return [500, element === "fire" ? 300 : 220, 420, 220, 180, 220, 180, 220, 180, 260, 300, 900, 600, 500];
 }
 export type FeedingSprite = { key: string; role: "bowl" | "bunch" | "food"; x: number; bottom: number; scale: number };
-export function feedingArtwork(element: "fire" | "thunder", adult: boolean) {
+export function feedingArtwork(element: DragonElement, adult: boolean) {
   return adult ? `/assets/dragons/adult-${element}/feed-eat.webp` : `/assets/dragons/baby/${element}-eat.webp`;
 }
 
 // Map the shared eating sequence to the six adult sheet cells.
 export const adultFeedingFrames = [0, 1, 2, 2, 3, 3, 4, 5, 5];
+const iceBabyMouths = [[735, 352], [728, 440], [747, 512], [762, 310], [750, 345], [744, 280], [754, 277], [742, 303], [731, 337]];
 const adultMouths = {
   fire: [[906, 431], [892, 543], [915, 393], [907, 328], [900, 264], [891, 286]],
   thunder: [[857, 488], [873, 587], [887, 384], [881, 334], [870, 278], [869, 318]],
 };
 
-export function feedingSprites(food: FoodDefinition, step: number, progress: number, element: "fire" | "thunder", adult = false): FeedingSprite[] {
+export function feedingSprites(food: FoodDefinition, step: number, progress: number, element: DragonElement, adult = false): FeedingSprite[] {
   const grape = food.id === "thunder-grapes", meat = food.id === "bone-meat";
   const state = step === 0 ? null : step === 1 ? food.states[0] : step === 2 ? food.states[grape ? 1 : 0] : step < 7 ? food.states[grape ? 2 : 1] : meat ? "bone" : null;
   const base = dragonFoodFrames[food.states[0]].contentRect;
@@ -35,9 +36,9 @@ export function feedingSprites(food: FoodDefinition, step: number, progress: num
   const sprites: FeedingSprite[] = [{ key: step === 0 ? food.bowl : food.bowlAfter, role: "bowl", x: bowlX, bottom: ground, scale: adult ? .15 : .23 }];
   if (grape && step >= 2) sprites.push({ key: step >= 3 ? food.bunchAfterOne! : food.states[0], role: "bunch", x: adult ? 850 : 675, bottom: ground, scale });
   if (!state) return sprites;
-  const mouths = element === "fire" ? [[750,350],[750,530],[710,620],[700,320],[705,320],[680,310],[700,290],[720,295],[660,305]] : [[752,345],[755,440],[745,375],[725,353],[705,353],[680,335],[695,270],[715,310],[740,330]];
+  const mouths = element === "ice" ? iceBabyMouths : element === "fire" ? [[750,350],[750,530],[710,620],[700,320],[705,320],[680,310],[700,290],[720,295],[660,305]] : [[752,345],[755,440],[745,375],[725,353],[705,353],[680,335],[695,270],[715,310],[740,330]];
   const frame = feedingFrames[step];
-  const [mx, my] = adult ? adultMouths[element][adultFeedingFrames[frame]] : mouths[frame];
+  const [mx, my] = adult && element !== "ice" ? adultMouths[element][adultFeedingFrames[frame]] : mouths[frame];
   const item = dragonFoodFrames[state].contentRect;
   const biteOffset = adult ? 8 : 32;
   let x = mx + biteOffset, bottom = my + item[3] * scale / 2 + 10;
@@ -48,7 +49,7 @@ export function feedingSprites(food: FoodDefinition, step: number, progress: num
     bottom = bowlTop + (bottom - bowlTop) * t;
   }
   if (state === "bone" && step >= 9) {
-    const dropStart = adult ? adultMouths[element][3][1] : 350;
+    const dropStart = adult && element !== "ice" ? adultMouths[element][3][1] : 350;
     const dropEnd = adult ? ground - 9 : 768;
     x = adult ? 920 : 737;
     bottom = dropStart + (dropEnd - dropStart) * (step === 9 ? progress : 1);

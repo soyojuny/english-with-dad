@@ -2,7 +2,7 @@
 import { useEffect, useRef, useState } from "react";
 import type { Dragon, DragonDecor, DragonItem, DragonSlot } from "../lib/dragon-types";
 import { availableDragonItems, clampDragonPosition, dragonSlotLabels, dragonSprite, dragonStage, supportsDragonFlight, supportsDragonTailAttack, supportsDragonClone, supportsDragonBreath, adultDragonSkills } from "../lib/dragon-data";
-import { dragonArtwork, dragonBackgroundArt, dragonFlightAnimations, dragonPropArt, dragonTailAttackAnimation, fireTailAttackAnimation, fireBreathAnimation, thunderBreathAnimation } from "../lib/dragon-art";
+import { dragonArtwork, dragonBackgroundArt, dragonFlightAnimations, dragonPropArt, babyTailAttackAnimations, babyBreathAnimations, babySitFrameCount } from "../lib/dragon-art";
 import { useAdultFireFlight } from "./use-adult-fire-flight";
 import { adultFireFlight, adultFireFlightArtwork, canUseAdultFireFlight } from "../lib/dragon-adult-flight";
 import { useAdultThunderFlight } from "./use-adult-thunder-flight";
@@ -85,18 +85,18 @@ export function DragonScene({ dragon, decor, catalog, editing = false, selected,
   const canClone = !editing && (adultClone || supportsDragonClone(dragon)) && !!cloneSkills?.includes("clone");
   const motionPrefix = dragon.element ? `${dragon.element}-` : "";
   const walkArtwork = `/assets/dragons/baby/${motionPrefix}walk-bde.webp`;
-  const sitFrameCount = dragon.element === "ice" ? 4 : 5;
+  const sitFrameCount = babySitFrameCount(dragon.element);
   const sitArtwork = `/assets/dragons/baby/${motionPrefix}sit-sequence.webp`;
   const moving = !!stick && (dragon.days >= 18 && (dragon.element === "fire" || dragon.element === "thunder") ? Math.abs(stick.dx) : Math.hypot(stick.dx, stick.dy)) > 6;
   const thunderAdultFlightEnabled = !editing && !cloneOpen && canUseAdultThunderFlight(dragon);
   const canFly = (enabled && supportsDragonFlight(dragon) && !!dragon.skills?.includes("fly")) || thunderAdultFlightEnabled;
-  const flightAnimation = dragonFlightAnimations[dragon.element === "fire" || dragon.element === "thunder" ? dragon.element : "neutral"];
+  const flightAnimation = dragonFlightAnimations[dragon.element ?? "neutral"];
   const babyFlight = useDragonFlight(canFly && !thunderAdultFlightEnabled, moving, `${dragon.id}:${dragon.days}:${dragon.element}:${editing}`, flightAnimation);
   const thunderAdultFlight = useAdultThunderFlight(thunderAdultFlightEnabled, `${dragon.id}:${dragon.days}:${dragon.element}:${editing}`, paused, moving);
   const flight = thunderAdultFlightEnabled ? thunderAdultFlight : babyFlight;
   const airborne = canFly && flight.phase !== "ground";
   const canBabyAttack = enabled && supportsDragonTailAttack(dragon) && !!dragon.skills?.includes("tail-attack");
-  const attackAnimation = dragon.element === "fire" ? fireTailAttackAnimation : dragonTailAttackAnimation;
+  const attackAnimation = babyTailAttackAnimations[dragon.element ?? "thunder"];
   const attack = useDragonTailAttack(canBabyAttack && !airborne, `${dragon.id}:${dragon.days}:${dragon.element}:${editing}`, attackAnimation);
   const adultFlightEnabled = !editing && !cloneOpen && canUseAdultFireFlight(dragon);
   const adultFlight = useAdultFireFlight(adultFlightEnabled, `${dragon.id}:${dragon.days}:${dragon.element}:${editing}`, paused, moving);
@@ -113,13 +113,13 @@ export function DragonScene({ dragon, decor, catalog, editing = false, selected,
   const adultBreathAnimation = dragon.element === "thunder" ? adultThunderBreath : adultFireBreath;
   const adultBreathArtwork = adultBreathAnimation.artwork;
   const canBreathe = (enabled && supportsDragonBreath(dragon) && !!dragon.skills?.includes("breath")) || adultBreathEnabled;
-  const breathAnimation = dragon.element === "thunder" ? thunderBreathAnimation : fireBreathAnimation;
-  const breathEffect = dragon.element === "thunder" ? "번개를" : "불꽃을";
+  const breathAnimation = babyBreathAnimations[dragon.element ?? "fire"];
+  const breathEffect = dragon.element === "ice" ? "냉기를" : dragon.element === "thunder" ? "번개를" : "불꽃을";
   const babyBreath = useDragonBreath(!adultBreathEnabled && canBreathe && !airborne && !paused, `${dragon.id}:${dragon.days}:${dragon.element}:${editing}`, breathAnimation);
   const adultBreath = useAdultDragonSequence(adultBreathEnabled && !adultAirborne && !airborne, `${dragon.id}:${dragon.days}:${dragon.element}:${editing}`, paused, adultBreathAnimation);
   const breath = adultBreathEnabled ? adultBreath : babyBreath;
   const adultFeeding = dragon.days >= 18;
-  const feedingElement = dragon.element === "thunder" ? "thunder" : "fire";
+  const feedingElement = dragon.element ?? "fire";
   const inFlight = airborne || adultAirborne;
   const canFeed = !editing && !cloneOpen && supportsDragonFeeding(dragon) && !!food;
   const feeding = useDragonFeeding(canFeed && !inFlight && !paused && !tailAttackActive && !breath.active, `${dragon.id}:${dragon.days}:${dragon.element}:${editing}:${food?.id}`, feedingElement);
@@ -305,7 +305,7 @@ export function DragonScene({ dragon, decor, catalog, editing = false, selected,
       else feeding.start(food);
     }}>{feeding.active || queuedAction === "feed" ? "먹는 중" : "먹이 주기"}</button>
     <span aria-live="polite">{queuedAction === "feed" ? "일어서서 먹이를 준비해요." : feeding.active ? `${food.name} 먹이를 조금씩 세 번 씹어 먹어요.` : inFlight ? "착륙한 뒤 먹이를 줄 수 있어요." : "받은 먹이는 횟수 제한 없이 계속 줄 수 있어요."}</span>
-  </div>}{cloneOpen && canClone && scene.current && <DragonCloneGame skills={cloneSkills} adult={adultClone} element={dragon.element === "thunder" ? "thunder" : "fire"} scene={scene.current} origin={adultClone ? { x: position.x + (adultThunder ? 16 : 8), y: 50 } : position} paused={paused} onClose={() => {
+  </div>}{cloneOpen && canClone && scene.current && <DragonCloneGame skills={cloneSkills} adult={adultClone} element={dragon.element ?? "fire"} scene={scene.current} origin={adultClone ? { x: position.x + (adultThunder ? 16 : 8), y: 50 } : position} paused={paused} onClose={() => {
     setCloneOpen(false);
     window.requestAnimationFrame(() => cloneButton.current?.focus({ preventScroll: true }));
   }} />}{canClone && !cloneOpen && <div className="dragon-flight-controls"><button ref={cloneButton} type="button" disabled={attacking || inFlight || paused} onClick={() => {

@@ -32,7 +32,7 @@ test.each(["fire", "thunder"] as const)("%s 분신은 기회 1개로 획득을 �
   expect(screen.getByRole("button", { name: "분신 놀이" })).toBeTruthy();
 });
 
-test("분신 획득은 기회 부족·저장 중에는 막고 불·번개 아기에게만 제공한다", () => {
+test("분신 획득은 기회 부족·저장 중에는 막고 속성이 있는 아기에게만 제공한다", () => {
   // Given
   const data = world(); data.dragons[0].days = 6; data.dragons[0].element = "fire";
   const state = controller(data); const view = render(<DragonScreen controller={state} />);
@@ -40,7 +40,7 @@ test("분신 획득은 기회 부족·저장 중에는 막고 불·번개 아기
   expect((screen.getByRole("button", { name: "분신 배우기 · 기회 1개" }) as HTMLButtonElement).disabled).toBe(true);
   view.rerender(<DragonScreen controller={{ ...state, pending: true, world: { ...data, credits: 1 } }} />);
   expect((screen.getByRole("button", { name: "분신 배우기 · 기회 1개" }) as HTMLButtonElement).disabled).toBe(true);
-  view.rerender(<DragonScreen controller={{ ...state, world: { ...data, dragons: [{ ...data.dragons[0], element: "ice" }] } }} />);
+  view.rerender(<DragonScreen controller={{ ...state, world: { ...data, dragons: [{ ...data.dragons[0], element: null }] } }} />);
   expect(screen.queryByRole("button", { name: "분신 배우기 · 기회 1개" })).toBeNull();
 });
 
@@ -80,7 +80,7 @@ test.each(["fire", "thunder"] as const)("%s 아기는 기회 1개로 꼬리 공�
   expect(screen.getByRole("button", { name: "꼬리 공격" })).toBeTruthy();
 });
 
-test("꼬리 공격 획득은 기회 부족과 저장 중에는 막고 다른 속성에는 제공하지 않는다", () => {
+test("꼬리 공격 획득은 기회 부족과 저장 중에는 막고 무속성 아기에는 제공하지 않는다", () => {
   // Given
   const data = world(); data.dragons[0].days = 6; data.dragons[0].element = "thunder";
   const state = controller(data); const view = render(<DragonScreen controller={state} />);
@@ -88,7 +88,7 @@ test("꼬리 공격 획득은 기회 부족과 저장 중에는 막고 다른 �
   expect(screen.getByRole("button", { name: "꼬리 공격 배우기 · 기회 1개" }).hasAttribute("disabled")).toBe(true);
   view.rerender(<DragonScreen controller={{ ...state, pending: true, world: { ...data, credits: 1 } }} />);
   expect(screen.getByRole("button", { name: "꼬리 공격 배우기 · 기회 1개" }).hasAttribute("disabled")).toBe(true);
-  view.rerender(<DragonScreen controller={{ ...state, world: { ...data, dragons: [{ ...data.dragons[0], element: "ice" }] } }} />);
+  view.rerender(<DragonScreen controller={{ ...state, world: { ...data, dragons: [{ ...data.dragons[0], element: null }] } }} />);
   expect(screen.queryByRole("button", { name: "꼬리 공격 배우기 · 기회 1개" })).toBeNull();
 });
 
@@ -193,7 +193,7 @@ test.each(["fire", "thunder"] as const)("%s 브레스는 기회 1개로 요청�
   expect(screen.getByRole("button", { name: "브레스" })).toBeTruthy();
 });
 
-test("브레스 습득은 기회 부족과 저장 중에는 막고 다른 속성에는 제공하지 않는다", () => {
+test("브레스 습득은 기회 부족과 저장 중에는 막고 무속성 아기에는 제공하지 않는다", () => {
   // Given
   const data = world(); data.dragons[0].days = 6; data.dragons[0].element = "fire";
   const state = controller(data); const view = render(<DragonScreen controller={state} />);
@@ -201,6 +201,6 @@ test("브레스 습득은 기회 부족과 저장 중에는 막고 다른 속성
   expect((screen.getByRole("button", { name: "브레스 배우기 · 기회 1개" }) as HTMLButtonElement).disabled).toBe(true);
   view.rerender(<DragonScreen controller={{ ...state, pending: true, world: { ...data, credits: 1 } }} />);
   expect((screen.getByRole("button", { name: "브레스 배우기 · 기회 1개" }) as HTMLButtonElement).disabled).toBe(true);
-  view.rerender(<DragonScreen controller={{ ...state, world: { ...data, dragons: [{ ...data.dragons[0], element: "ice" }] } }} />);
+  view.rerender(<DragonScreen controller={{ ...state, world: { ...data, dragons: [{ ...data.dragons[0], element: null }] } }} />);
   expect(screen.queryByRole("button", { name: "브레스 배우기 · 기회 1개" })).toBeNull();
 });

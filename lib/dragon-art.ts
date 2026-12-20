@@ -13,10 +13,22 @@ export const thunderBreathAnimation: DragonBreathAnimation = {
   artwork: `${root}/baby/thunder-breath.webp`, columns: 4, rows: 3,
   durations: [850, 180, 180, 300, 130, 140, 100, 130, 200, 150, 150, 180], reducedFrame: 6,
 };
+const iceTailAttackAnimation: DragonTailAttackAnimation = { artwork: `${root}/baby/ice-tail-attack.webp`, columns: 3, rows: 2, frames: 6, fps: 5, reducedFrame: 3, holdLastFrame: false };
+const iceBreathAnimation: DragonBreathAnimation = {
+  artwork: `${root}/baby/ice-breath.webp`, columns: 3, rows: 2,
+  durations: [550, 300, 250, 650, 350, 200], reducedFrame: 3,
+};
+export const babyTailAttackAnimations = { fire: fireTailAttackAnimation, thunder: dragonTailAttackAnimation, ice: iceTailAttackAnimation };
+export const babyBreathAnimations = { fire: fireBreathAnimation, thunder: thunderBreathAnimation, ice: iceBreathAnimation };
+
+export function babySitFrameCount(element: Dragon["element"]) {
+  return element === "ice" ? 4 : 5;
+}
 export const dragonFlightAnimations = {
   neutral: { prefix: "", columns: 6, fps: 12, frames: { takeoff: 30, move: 12, hover: 9 } },
   fire: { prefix: "fire-", columns: 4, fps: 8, frames: { takeoff: 8, move: 8, hover: 8 } },
   thunder: { prefix: "thunder-", columns: 4, fps: 9, frames: { takeoff: 6, move: 8, hover: 8 } },
+  ice: { prefix: "ice-", columns: 3, fps: 9, frames: { takeoff: 6, move: 6, hover: 6 } },
 };
 export const dragonBackgroundArt: Record<string, string> = Object.fromEntries(
   ["lava-open-foreground", "lava-stone-platform", "lava-central-volcano", "lava-waterfall"]

@@ -1,7 +1,9 @@
 import { adultFeedingFrames, dragonFoodFrames, feedingArtwork, feedingSprites, type FoodDefinition } from "../lib/dragon-food";
 
+import type { DragonElement } from "../lib/dragon-types";
+
 export function DragonFeedingSprite({ element, food, step, progress, frame, active, adult }: {
-  element: "fire" | "thunder"; food: FoodDefinition; step: number; progress: number; frame: number; active: boolean; adult: boolean;
+  element: DragonElement; food: FoodDefinition; step: number; progress: number; frame: number; active: boolean; adult: boolean;
 }) {
   // End on the upright, closed-mouth pose before returning to the standing animation.
   const cell = adult ? (step === 13 ? 3 : adultFeedingFrames[frame]) : frame;

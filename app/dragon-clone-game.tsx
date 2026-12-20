@@ -4,8 +4,8 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { cloneClueMs, cloneMagicMs, cloneSuccessMs, clonePlayback, clonePose, createRandomCloneGame, type ClonePattern, type ClonePosition } from "../lib/dragon-clone";
 import { adultCloneStepDurations, adultCloneTickMs } from "../lib/dragon-adult-clone";
-import { dragonFlightAnimations, dragonTailAttackAnimation, fireTailAttackAnimation, fireBreathAnimation, thunderBreathAnimation } from "../lib/dragon-art";
-import type { DragonSkill } from "../lib/dragon-types";
+import { dragonFlightAnimations, babyTailAttackAnimations, babyBreathAnimations, babySitFrameCount } from "../lib/dragon-art";
+import type { DragonElement, DragonSkill } from "../lib/dragon-types";
 import { DragonTailAttackSprite } from "./dragon-tail-attack";
 import { DragonBreathSprite } from "./dragon-breath";
 import { DragonLightningAura } from "./dragon-lightning-aura";
@@ -13,25 +13,27 @@ import { DragonAdultCloneSprite } from "./dragon-adult-clone-sprite";
 
 const artwork = "/assets/dragons/baby/";
 
-function CloneSprite({ element, pattern, elapsed, reducedMotion, paused }: { element: "fire" | "thunder"; pattern: ClonePattern; elapsed: number; reducedMotion: boolean; paused: boolean }) {
+function CloneSprite({ element, pattern, elapsed, reducedMotion, paused }: { element: DragonElement; pattern: ClonePattern; elapsed: number; reducedMotion: boolean; paused: boolean }) {
   const pose = clonePose(pattern, elapsed, reducedMotion, element);
   const flight = dragonFlightAnimations[element];
+  const sitFrames = babySitFrameCount(element);
   const rows = pose.motion === "takeoff" ? Math.ceil(flight.frames.takeoff / flight.columns) : Math.ceil(flight.frames.hover / flight.columns);
   return <span className={`clone-sprite${pose.action === "walk" ? " is-stepping" : ""}`} style={{ transform: `scaleX(${pose.facing === "left" ? -1 : 1})` }} aria-hidden="true">
-    {pose.action === "breath" ? <DragonBreathSprite animation={element === "fire" ? fireBreathAnimation : thunderBreathAnimation} frame={pose.frame} />
-      : pose.action === "tail-attack" ? <DragonTailAttackSprite animation={element === "fire" ? fireTailAttackAnimation : dragonTailAttackAnimation} frame={pose.frame} resting={false} mirrored={false} />
+    {pose.action === "breath" ? <DragonBreathSprite animation={babyBreathAnimations[element]} frame={pose.frame} />
+      : pose.action === "tail-attack" ? <DragonTailAttackSprite animation={babyTailAttackAnimations[element]} frame={pose.frame} resting={false} mirrored={false} />
       : pose.action === "fly" ? <span className={`dragon-flight is-${element}`}><span className="dragon-flight-frame" data-dragon-body="" style={{ backgroundImage: `url('${artwork}${element}-flight-${pose.motion === "hover" ? "move" : pose.motion}.webp')`, backgroundSize: `${flight.columns * 100}% ${rows * 100}%`, backgroundPosition: `${pose.frame % flight.columns * 100 / (flight.columns - 1)}% ${rows === 1 ? 0 : Math.floor(pose.frame / flight.columns) * 100 / (rows - 1)}%` }} /></span>
-      : <><span className="clone-pose" data-dragon-body="" style={{ backgroundImage: `url('${artwork}${element}-${pose.action === "walk" ? "walk-bde" : "sit-sequence"}.webp')`, backgroundPosition: `${pose.action === "walk" ? pose.frame * 50 : pose.frame * 25}% 0%` }} />
+      : <><span className="clone-pose" data-dragon-body="" style={{ backgroundImage: `url('${artwork}${element}-${pose.action === "walk" ? "walk-bde" : "sit-sequence"}.webp')`, backgroundSize: `${(pose.action === "walk" ? 3 : sitFrames) * 100}% 100%`, backgroundPosition: `${pose.frame * 100 / (pose.action === "walk" ? 2 : sitFrames - 1)}% 0%` }} />
         {pose.action === "stand" && <img className="clone-rest" data-dragon-body="" src={`${artwork}${element}-breathe.webp`} alt="" draggable={false} style={{ opacity: reducedMotion ? 0 : (1 - Math.cos(elapsed % 3000 / 3000 * Math.PI * 2)) / 2 }} />}
         <img className="clone-blink" src={`${artwork}${element}-blink.webp`} alt="" draggable={false} style={{ opacity: pose.blinking ? 1 : 0 }} /></>}
     {element === "thunder" && <DragonLightningAura paused={paused} />}
   </span>;
 }
 
-export function DragonCloneGame({ element, skills, scene, origin, onClose, adult, paused = false }: { element: "fire" | "thunder"; skills: readonly DragonSkill[]; scene: HTMLElement; origin: ClonePosition; onClose: () => void; adult: boolean; paused?: boolean }) {
+export function DragonCloneGame({ element, skills, scene, origin, onClose, adult, paused = false }: { element: DragonElement; skills: readonly DragonSkill[]; scene: HTMLElement; origin: ClonePosition; onClose: () => void; adult: boolean; paused?: boolean }) {
   const [game, setGame] = useState(() => createRandomCloneGame(Math.random, skills, adult));
   const { round, positions } = game;
-  const stepDurations = useMemo(() => adult ? adultCloneStepDurations(element, round) : null, [adult, element, round]);
+  const adultElement = adult && element !== "ice" ? element : null;
+  const stepDurations = useMemo(() => adultElement ? adultCloneStepDurations(adultElement, round) : null, [adultElement, round]);
   const clueMs = stepDurations?.reduce((total, duration) => total + duration, 0) ?? cloneClueMs;
   const tickMs = adult ? adultCloneTickMs : 100;
   const [wonAt, setWonAt] = useState<number | null>(null);
@@ -82,7 +84,7 @@ export function DragonCloneGame({ element, skills, scene, origin, onClose, adult
   }
   function sprite(pattern: ClonePattern, at: number) {
     const props = { element, pattern, elapsed: at, reducedMotion, paused };
-    return stepDurations ? <DragonAdultCloneSprite {...props} stepDurations={stepDurations} /> : <CloneSprite {...props} />;
+    return adultElement && stepDurations ? <DragonAdultCloneSprite {...props} element={adultElement} stepDurations={stepDurations} /> : <CloneSprite {...props} />;
   }
   function showClue() { setElapsed(0); setMessage(""); }
   function choose(index: number) {

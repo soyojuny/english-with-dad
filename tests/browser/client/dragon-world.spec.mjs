@@ -1644,3 +1644,97 @@ for (const width of [390, 1280]) {
     await end();
   });
 }
+
+for (const width of [390, 1280]) {
+  test(`얼음 아기 스킬과 먹이 ${width}px: 얼음 원화와 기존 지상·공중 조작을 사용한다`, async ({ childCompletion: { page } }) => {
+    // Given
+    await page.setViewportSize({ width, height: 950 });
+    const fixture = await dragonFixture(page, {
+      totalDays: 12, credits: 4, owned: ['aurora-star'],
+      dragons: [{ id: 'dragon-1', egg: 0, days: 12, selectedDate: '2026-10-01', element: 'ice', decor: decor(), skills: [], version: 0 }],
+    });
+    await openChild(page);
+    await page.getByRole('button', { name: '드래곤', exact: true }).click();
+    const scene = page.getByLabel('드래곤의 공간');
+    const action = name => page.getByRole('button', { name, exact: true });
+    const fly = action('날기'), feed = action('먹이 주기'), breath = action('브레스');
+    const attack = action('꼬리 공격'), clone = action('분신 놀이');
+
+    // When
+    for (const skill of ['날기', '꼬리 공격', '브레스', '분신']) await action(`${skill} 배우기 · 기회 1개`).click();
+
+    // Then
+    expect(fixture.state.credits).toBe(0);
+    const sheets = await page.evaluate(async () => Promise.all(['flight-takeoff', 'flight-move', 'tail-attack', 'breath', 'eat'].map(async motion => {
+      const image = new Image();
+      image.src = `/assets/dragons/baby/ice-${motion}.webp`;
+      await image.decode();
+      return [image.naturalWidth, image.naturalHeight];
+    })));
+    expect(sheets).toEqual([[2400, 1600], [2400, 1600], [2400, 1600], [2880, 1600], [2880, 2400]]);
+
+    await fly.click();
+    await expect(scene.locator('.dragon-flight-frame')).toHaveCSS('background-image', /ice-flight-takeoff/);
+    for (const button of [feed, breath, attack, clone]) await expect(button).toBeDisabled();
+    await page.clock.runFor(800);
+    const hover = scene.getByRole('img', { name: '공중에 머무는 아기 드래곤' });
+    await expect(hover.locator('.dragon-flight-frame')).toHaveCSS('background-image', /ice-flight-move/);
+    await scene.evaluate(node => node.scrollIntoView({ block: 'center', behavior: 'instant' }));
+    const box = await scene.boundingBox();
+    const x = box.x + box.width * .5, y = box.y + box.height * .6;
+    await page.mouse.move(x, y);
+    await page.mouse.down();
+    await page.clock.runFor(32);
+    await expect(scene.locator('.dragon-stick')).toBeVisible();
+    await page.mouse.move(x - 45, y);
+    await page.clock.runFor(300);
+    await expect(scene.getByRole('img', { name: '비행하는 아기 드래곤' })).toBeVisible();
+    await expect(scene.locator('.dragon-resident')).toHaveCSS('transform', /matrix\(-1,/);
+    await page.mouse.up();
+    await expect(hover).toBeVisible();
+    await fly.click();
+    await page.clock.runFor(800);
+    await expect(attack).toBeEnabled();
+
+    await attack.click();
+    await expect(scene.locator('.dragon-tail-attack-frame')).toHaveCSS('background-image', /ice-tail-attack/);
+    await expect(feed).toBeDisabled();
+    await page.clock.runFor(1250);
+    await breath.click();
+    await expect(scene.locator('.dragon-fire-breath-frame')).toHaveCSS('background-image', /ice-breath/);
+    const breathFrames = [550, 300, 250, 650, 350, 200];
+    for (const [frame, duration] of breathFrames.entries()) {
+      await expect(scene.locator('.dragon-fire-breath-frame')).toHaveCSS('background-position', `${frame % 3 * 50}% ${Math.floor(frame / 3) * 100}%`);
+      await page.clock.runFor(duration);
+    }
+    await expect(feed).toBeEnabled();
+    await feed.click();
+    const eating = scene.getByRole('img', { name: '오로라 별쿠키 먹는 아기 드래곤' });
+    await expect(eating.locator('image').first()).toHaveAttribute('href', '/assets/dragons/baby/ice-eat.webp');
+    await page.clock.runFor(1400);
+    await expect(eating.locator('[data-role=food]')).toHaveAttribute('data-state', 'starBite');
+    await page.clock.runFor(4300);
+    await expect(scene.locator('.dragon-idle')).toBeVisible();
+    expect(fixture.state.credits).toBe(0);
+
+    await page.evaluate(() => { Math.random = () => .4; });
+    await clone.click();
+    const teacher = scene.locator('.clone-teacher');
+    await expect(teacher.locator('.clone-pose')).toHaveCSS('background-size', '400% 100%');
+    await page.clock.runFor(800);
+    await expect(teacher.locator('.clone-pose')).toHaveCSS('background-position', '100% 0%');
+    await page.evaluate(() => { Math.random = () => .999; });
+    await action('새로 놀기').click();
+    await expect(teacher.locator('.dragon-fire-breath-frame')).toHaveCSS('background-image', /ice-breath/);
+    await page.clock.runFor(10200);
+    await expect(scene.locator('.clone-candidate')).toHaveCount(3);
+    await action('놀이 끝내기').click();
+
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await breath.click();
+    await expect(scene.locator('.dragon-fire-breath-frame')).toHaveCSS('background-position', '0% 100%');
+    await page.clock.runFor(310);
+    await expect(scene.locator('.dragon-idle')).toBeVisible();
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+  });
+}

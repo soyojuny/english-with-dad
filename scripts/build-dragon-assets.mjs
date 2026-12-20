@@ -28,6 +28,7 @@ const images = [
   ["baby/fire-tail-attack", "baby/fire-tail-attack", 3606],
   ["baby/fire-breath", "baby/fire-breath", 3040],
   ["baby/thunder-breath", "baby/thunder-breath", 3280],
+  ...["flight-takeoff", "flight-move", "tail-attack", "breath", "eat"].map(motion => [`baby/ice-${motion}`, `baby/ice-${motion}`, 2880]),
   ["baby/fire-eat", "baby/fire-eat", 2880],
   ["baby/thunder-eat", "baby/thunder-eat", 2880],
   ...["fire", "thunder"].map(element => [`adult-${element}/feed-eat`, `adult-${element}/feed-eat`, 1536]),
@@ -72,7 +73,7 @@ for (const [input, name, width] of images) {
   const nativeFeeding = name.endsWith("-eat") || name.startsWith("food/") || name === "adult-fire/standing" || name === "adult-thunder/stand" || name.startsWith("adult-thunder/breath/") || name.startsWith("adult-thunder/tail-attack/") || name.startsWith("adult-fire/tail-attack/") || name.startsWith("adult-thunder/flight/") || name.startsWith("adult-thunder/move/") || name.startsWith("adult-fire/flight/");
   const image = sharp(resolve(source, `${input}.png`));
   if (!nativeFeeding) image.resize({ width, withoutEnlargement: true });
-  await image.webp((nativeFeeding || name === "adult-thunder/walk" || name === "adult-fire/walk" || name.endsWith("walk-bde") || name.endsWith("sit-sequence") || name.endsWith("tail-attack") || name.endsWith("-breath")) ? { lossless: true } : { quality: name.includes("flight-") ? 85 : 90, alphaQuality: 100 }).toFile(file);
+  await image.webp((nativeFeeding || name.startsWith("baby/ice-flight-") || name === "adult-thunder/walk" || name === "adult-fire/walk" || name.endsWith("walk-bde") || name.endsWith("sit-sequence") || name.endsWith("tail-attack") || name.endsWith("-breath")) ? { lossless: true } : { quality: name.includes("flight-") ? 85 : 90, alphaQuality: 100 }).toFile(file);
 }
 // Adult breath stays a native-resolution sequence to avoid one huge decoded atlas.
 for (let frame = 1; frame <= 76; frame++) {

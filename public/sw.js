@@ -1,4 +1,4 @@
-const cacheName = "ewd-reading-v45";
+const cacheName = "ewd-reading-v46";
 const appShell = [
   "/",
   "/manifest.webmanifest",
@@ -412,6 +412,11 @@ const appShell = [
   "/assets/dragons/baby/sit-sequence.webp",
   "/assets/dragons/baby/fire-sit-sequence.webp",
   "/assets/dragons/baby/ice-sit-sequence.webp",
+  "/assets/dragons/baby/ice-flight-takeoff.webp",
+  "/assets/dragons/baby/ice-flight-move.webp",
+  "/assets/dragons/baby/ice-tail-attack.webp",
+  "/assets/dragons/baby/ice-breath.webp",
+  "/assets/dragons/baby/ice-eat.webp",
   "/assets/dragons/baby/thunder-sit-sequence.webp",
   "/assets/dragons/baby/breathe.webp",
   "/assets/dragons/baby/blink.webp",

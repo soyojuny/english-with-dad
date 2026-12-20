@@ -159,7 +159,7 @@ test('P01-B02: 앱 등록 worker가 shell 자산을 준비하고 온라인 navig
   // When
   const state = await page.evaluate(async () => {
     const registration = await navigator.serviceWorker.getRegistration();
-    const cache = await caches.open('ewd-reading-v45');
+    const cache = await caches.open('ewd-reading-v46');
     return { script: registration.active.scriptURL, scope: registration.scope,
       paths: (await cache.keys()).map(request => new URL(request.url).pathname).sort() };
   });
@@ -216,6 +216,11 @@ test('P01-B02: 앱 등록 worker가 shell 자산을 준비하고 온라인 navig
     '/assets/dragons/baby/sit-sequence.webp',
     '/assets/dragons/baby/fire-sit-sequence.webp',
     '/assets/dragons/baby/ice-sit-sequence.webp',
+    '/assets/dragons/baby/ice-flight-takeoff.webp',
+    '/assets/dragons/baby/ice-flight-move.webp',
+    '/assets/dragons/baby/ice-tail-attack.webp',
+    '/assets/dragons/baby/ice-breath.webp',
+    '/assets/dragons/baby/ice-eat.webp',
     '/assets/dragons/baby/thunder-sit-sequence.webp',
     '/assets/dragons/baby/breathe.webp',
     '/assets/dragons/baby/blink.webp',
@@ -246,7 +251,7 @@ test('P01-B03: offline navigation은 cached root 문서를 반환하고 캐시 i
     const response = await fetch('/assets/app-icon.svg');
     return { status: response.status, text: await response.text() };
   });
-  const motionAssets = await page.evaluate(async () => Promise.all(['flight-takeoff', 'flight-move', 'flight-hover', 'fire-flight-takeoff', 'fire-flight-move', 'thunder-flight-takeoff', 'thunder-flight-move', 'thunder-tail-attack', 'fire-tail-attack', 'fire-breath', 'thunder-breath', 'sit-sequence', 'fire-walk-bde', 'ice-walk-bde', 'fire-sit-sequence', 'thunder-sit-sequence', 'ice-sit-sequence'].map(async name => {
+  const motionAssets = await page.evaluate(async () => Promise.all(['flight-takeoff', 'flight-move', 'flight-hover', 'fire-flight-takeoff', 'fire-flight-move', 'thunder-flight-takeoff', 'thunder-flight-move', 'thunder-tail-attack', 'fire-tail-attack', 'fire-breath', 'thunder-breath', 'sit-sequence', 'fire-walk-bde', 'ice-walk-bde', 'fire-sit-sequence', 'thunder-sit-sequence', 'ice-sit-sequence', 'ice-flight-takeoff', 'ice-flight-move', 'ice-tail-attack', 'ice-breath', 'ice-eat'].map(async name => {
     const response = await fetch(`/assets/dragons/baby/${name}.webp`);
     return { status: response.status, type: response.headers.get('content-type'), bytes: (await response.arrayBuffer()).byteLength };
   })));

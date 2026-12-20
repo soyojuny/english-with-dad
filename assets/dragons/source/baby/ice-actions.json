@@ -1,0 +1,256 @@
+{
+  "generator": "Built-in ImageGen",
+  "reference": "public/assets/dragons/baby/ice.webp",
+  "referenceSha256": "a9dc27331bd0c9322c6cd946a678bafb155bd39573d744cfbb4b79232c9f1196",
+  "anchors": "Cell-local x/y on 760px-wide generated preview; row-major, zero-based frames.",
+  "sheets": [
+    {
+      "motion": "flight-takeoff",
+      "generatedFile": "exec-06cbcd4b-3bf3-4c8b-918b-0a1a79525a73.png",
+      "generatedSha256": "ddfc809ee7177939987719d44689902580c38d235f7909173eb74076a707c6b1",
+      "sourceCell": 512,
+      "columns": 3,
+      "rows": 2,
+      "frameSize": [
+        800,
+        800
+      ],
+      "referenceStandingFrames": [
+        0
+      ],
+      "scale": 3.1,
+      "anchors": [
+        [
+          0,
+          0
+        ],
+        [
+          144,
+          188
+        ],
+        [
+          142,
+          187
+        ],
+        [
+          141,
+          208
+        ],
+        [
+          149,
+          185
+        ],
+        [
+          160,
+          174
+        ]
+      ],
+      "target": [
+        510,
+        630
+      ],
+      "prompt": "Wide landscape grid of 3 columns and 2 rows, exactly six poses for takeoff: (1) standing on four legs, (2) crouch with knees bent and wings starting to lift, (3) deeper push off with wings held high, (4) front feet lift with strong downstroke, (5) all feet tucked in air with wings at middle spread, (6) stable hovering pose with legs tucked and wings high. Keep torso near same image coordinates; runtime adds height."
+    },
+    {
+      "motion": "flight-move",
+      "generatedFile": "exec-1f597e78-25d8-4814-9ae2-51cc93463dea.png",
+      "generatedSha256": "3507e0b7c4e8f8b9c4f42b65f33ba0c9eb359cf741abed3a2b1dc1a94330c197",
+      "sourceCell": 512,
+      "columns": 3,
+      "rows": 2,
+      "frameSize": [
+        800,
+        800
+      ],
+      "referenceStandingFrames": [],
+      "scale": 3.1,
+      "anchors": [
+        [
+          155,
+          193
+        ],
+        [
+          153,
+          194
+        ],
+        [
+          143,
+          194
+        ],
+        [
+          141,
+          192
+        ],
+        [
+          151,
+          192
+        ],
+        [
+          145,
+          192
+        ]
+      ],
+      "target": [
+        510,
+        630
+      ],
+      "prompt": "Wide landscape grid of 3 columns and 2 rows, exactly six poses for a seamless hovering flight flap cycle. All six have identical airborne posture with legs gently curled below belly and torso near the same coordinates. Animate wings only, in order: high upstroke, mid-high, level extended, low downstroke, level extended, mid-high. Tail has subtle follow-through. No frost trail."
+    },
+    {
+      "motion": "tail-attack",
+      "generatedFile": "exec-cee05b19-295a-4fd6-844f-1bb508bdf759.png",
+      "generatedSha256": "8c816face89db50e1077b2c25854b6cd95360ed9272f0a480d03a7482f16f090",
+      "sourceCell": 512,
+      "columns": 3,
+      "rows": 2,
+      "frameSize": [
+        800,
+        800
+      ],
+      "referenceStandingFrames": [
+        0,
+        5
+      ],
+      "scale": 3.1,
+      "anchors": [
+        [
+          0,
+          0
+        ],
+        [
+          161,
+          196
+        ],
+        [
+          160,
+          194
+        ],
+        [
+          164,
+          195
+        ],
+        [
+          161,
+          195
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "target": [
+        520,
+        630
+      ],
+      "prompt": "Wide landscape grid of 3 columns and 2 rows, exactly six chronological full-body poses for a playful tail swipe: standing, windup with curled tail, twist hips, broad sweeping tail strike behind the dragon, tail follow-through, settle to original stance. The dragon remains right-facing throughout, head stationary while the hips and tail act. Tail tips fully visible."
+    },
+    {
+      "motion": "breath",
+      "generatedFile": "exec-d1193505-bf25-41fc-83c3-b71c7034529c.png",
+      "generatedSha256": "e43b016838c17ad8e59394ea8bb544e8664a668a6b02e974ae5c91dc88b330bb",
+      "sourceCell": 512,
+      "columns": 3,
+      "rows": 2,
+      "frameSize": [
+        960,
+        800
+      ],
+      "referenceStandingFrames": [
+        0,
+        5
+      ],
+      "scale": 3.1,
+      "anchors": [
+        [
+          0,
+          0
+        ],
+        [
+          151,
+          207
+        ],
+        [
+          155,
+          206
+        ],
+        [
+          140,
+          208
+        ],
+        [
+          145,
+          208
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "target": [
+        520,
+        630
+      ],
+      "prompt": "Wide landscape grid of 3 columns and 2 rows, exactly six full-body chronological poses for ice breath: normal standing, chest inhales with snout slightly raised, jaws open and lean forward, sustained blast posture with a short pale icy cyan mist cone and a few crystalline particles directly off the lips pointing right, waning blast with small wisps, mouth closed and settled. Maintain space for the whole dragon and effect within each cell. Concentrate action in the neck and jaw."
+    },
+    {
+      "motion": "eat",
+      "generatedFile": "exec-f8d7edf8-147f-4156-abba-937fb1ad3406.png",
+      "generatedSha256": "1ce151bcb9a921e59e9ec3939c9417d6f8047d241a6ed2cbf9da320cc9fecbc4",
+      "sourceCell": 418,
+      "columns": 3,
+      "rows": 3,
+      "frameSize": [
+        960,
+        800
+      ],
+      "referenceStandingFrames": [
+        0
+      ],
+      "scale": 3.25,
+      "anchors": [
+        [
+          0,
+          0
+        ],
+        [
+          169,
+          208
+        ],
+        [
+          166,
+          208
+        ],
+        [
+          151,
+          207
+        ],
+        [
+          149,
+          208
+        ],
+        [
+          150,
+          207
+        ],
+        [
+          150,
+          207
+        ],
+        [
+          151,
+          208
+        ],
+        [
+          151,
+          207
+        ]
+      ],
+      "target": [
+        570,
+        729
+      ],
+      "prompt": "Square grid of 3 columns and 3 rows, exactly nine full-body sequential poses for eating: (1) normal standing, (2) look downward, (3) dip snout to bite, (4) raise head with mouth open, (5) mouth closed chewing, (6) swallow with neck extended, (7) lift head with satisfied eyes, (8) relaxed satisfied smile, (9) standing almost neutral. Body and planted feet at consistent positions. Food and dish are composited separately in the game. Keep empty space to the right of each muzzle."
+    }
+  ],
+  "sharedPrompt": "Create an original production sprite sheet derived from this exact baby ice dragon reference. Keep the same youthful proportions, near 3/4 facing right, silver-gray scales, pale blue eye, twin swept ice horns, scratch-like frost markings, near-black linework, small pale bat wings and long tail. Detailed painted game sprite, not 3D. Fully transparent RGBA background. No floor, cast shadows, frames, numbers, guides, lettering or props. Arrange isolated full-body poses into a strict equal-sized grid, each pose centered in its own cell with generous empty space, nothing crossing cell boundaries. Keep the head and trunk the same apparent size across poses and preserve precise facial identity. Read in row-major order."
+}
