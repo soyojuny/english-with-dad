@@ -59,7 +59,7 @@ test("일시정지는 이륙 자세를 유지하고 재개 후 계속한다", as
 test.each([
   { days: 18, skills: ["fly"], upgradedSkills: [] },
   { days: 30, skills: [], upgradedSkills: ["fly"] },
-  { days: 18, skills: ["fly"], upgradedSkills: ["fly"], element: "ice" },
+  { days: 18, skills: ["fly"], upgradedSkills: ["fly"], element: null },
 ] as const)("성체 날기 습득·업그레이드·속성이 맞지 않으면 날기를 제공하지 않는다", entry => {
   // Given: invalid skill strings are excluded by the domain type.
   const candidate: Dragon = { ...dragon, ...entry, skills: [...entry.skills], upgradedSkills: [...entry.upgradedSkills] };

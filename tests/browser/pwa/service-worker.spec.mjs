@@ -159,7 +159,7 @@ test('P01-B02: 앱 등록 worker가 shell 자산을 준비하고 온라인 navig
   // When
   const state = await page.evaluate(async () => {
     const registration = await navigator.serviceWorker.getRegistration();
-    const cache = await caches.open('ewd-reading-v46');
+    const cache = await caches.open('ewd-reading-v47');
     return { script: registration.active.scriptURL, scope: registration.scope,
       paths: (await cache.keys()).map(request => new URL(request.url).pathname).sort() };
   });
@@ -170,6 +170,10 @@ test('P01-B02: 앱 등록 worker가 shell 자산을 준비하고 온라인 navig
   expect(state.paths).toEqual(['/', '/assets/app-icon-192.png', '/assets/app-icon-512.png',
     '/assets/app-icon.svg', '/assets/covers/berenstain-doctor.jpg', '/assets/covers/bones.jpg',
     '/assets/covers/monthly-filled.jpg', '/assets/dragons/dragons-v2.png', '/manifest.webmanifest',
+    "/assets/dragons/adult-ice/ground.webp",
+    "/assets/dragons/adult-ice/eat.webp",
+    ...Array.from({ length: 9 }, (_, frame) => `/assets/dragons/adult-ice/air-${frame}.webp`),
+    ...Array.from({ length: 9 }, (_, frame) => `/assets/dragons/adult-ice/attack-${frame}.webp`),
     '/assets/dragons/eggs/spotted.webp',
     '/assets/dragons/eggs/striped.webp',
     '/assets/dragons/eggs/diamond.webp',

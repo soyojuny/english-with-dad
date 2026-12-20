@@ -17,7 +17,7 @@ test.each([18, 30])("불 성체 %s일은 서기 시트를 표시하고 정지 �
 
 test.each([
   { egg: 0, days: 17, element: "fire" as const },
-  { egg: 0, days: 30, element: "ice" as const },
+  { egg: 0, days: 30, element: null },
   { egg: 0, days: 0, element: null },
 ])("불 성체가 아닌 $days일 $element는 기존 표시를 유지한다", dragon => {
   // Given

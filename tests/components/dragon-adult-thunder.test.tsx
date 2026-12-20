@@ -17,7 +17,7 @@ test.each([18, 30, 100])("번개 %i일 성체는 전용 서기를 재생하고 �
   expect(sprite.style.animationPlayState).toBe("paused");
 });
 
-test("성체 직전의 번개는 아기 원화를 유지하고 얼음 성체는 대체 원화를 유지한다", () => {
+test("성체 직전의 번개는 아기 원화를 유지하고 얼음 성체는 전용 원화를 표시한다", () => {
   // Given: invalid element values are prevented by Dragon's TypeScript contract.
   const view = render(<DragonSprite dragon={{ egg: 0, days: 17, element: "thunder" }} />);
   // When
@@ -27,5 +27,5 @@ test("성체 직전의 번개는 아기 원화를 유지하고 얼음 성체는 
   // When
   view.rerender(<DragonSprite dragon={{ egg: 0, days: 18, element: "ice" }} />);
   // Then
-  expect(view.container.querySelector(".dragon-adult-standing")).toBeNull();
+  expect(view.getByRole("img", { name: "얼음 성체 드래곤" }).classList.contains("dragon-adult-ice-ground")).toBe(true);
 });

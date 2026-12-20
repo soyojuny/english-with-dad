@@ -1,7 +1,7 @@
 import type { Dragon, DragonElement, DragonFoodId, DragonItem } from "./dragon-types";
 
 export function supportsDragonFeeding(dragon: Pick<Dragon, "days" | "element">) {
-  return dragon.days > 0 && dragon.element !== null && (dragon.element !== "ice" || dragon.days < 18);
+  return dragon.days > 0 && dragon.element !== null;
 }
 export function availableDragonFoods(catalog: DragonItem[]) {
   return dragonFoods.filter(food => catalog.some(item => item.id === food.id && item.art === food.id && item.kind === "food" && !item.free));
@@ -15,13 +15,16 @@ export function feedingDurations(element: DragonElement) {
 }
 export type FeedingSprite = { key: string; role: "bowl" | "bunch" | "food"; x: number; bottom: number; scale: number };
 export function feedingArtwork(element: DragonElement, adult: boolean) {
+  if (adult && element === "ice") return "/assets/dragons/adult-ice/eat.webp";
   return adult ? `/assets/dragons/adult-${element}/feed-eat.webp` : `/assets/dragons/baby/${element}-eat.webp`;
 }
 
 // Map the shared eating sequence to the six adult sheet cells.
 export const adultFeedingFrames = [0, 1, 2, 2, 3, 3, 4, 5, 5];
 const iceBabyMouths = [[735, 352], [728, 440], [747, 512], [762, 310], [750, 345], [744, 280], [754, 277], [742, 303], [731, 337]];
+export const iceEatingSteps = [0, 1, 2, 3, 4, 5, 4, 5, 4, 5, 6, 7, 8, 8];
 const adultMouths = {
+  ice: [[809, 381], [825, 618], [801, 730], [849, 746], [797, 421], [823, 404], [765, 170], [794, 279], [806, 260]],
   fire: [[906, 431], [892, 543], [915, 393], [907, 328], [900, 264], [891, 286]],
   thunder: [[857, 488], [873, 587], [887, 384], [881, 334], [870, 278], [869, 318]],
 };
@@ -38,7 +41,7 @@ export function feedingSprites(food: FoodDefinition, step: number, progress: num
   if (!state) return sprites;
   const mouths = element === "ice" ? iceBabyMouths : element === "fire" ? [[750,350],[750,530],[710,620],[700,320],[705,320],[680,310],[700,290],[720,295],[660,305]] : [[752,345],[755,440],[745,375],[725,353],[705,353],[680,335],[695,270],[715,310],[740,330]];
   const frame = feedingFrames[step];
-  const [mx, my] = adult && element !== "ice" ? adultMouths[element][adultFeedingFrames[frame]] : mouths[frame];
+  const [mx, my] = adult ? adultMouths[element][element === "ice" ? iceEatingSteps[step] : adultFeedingFrames[frame]] : mouths[frame];
   const item = dragonFoodFrames[state].contentRect;
   const biteOffset = adult ? 8 : 32;
   let x = mx + biteOffset, bottom = my + item[3] * scale / 2 + 10;
@@ -49,7 +52,7 @@ export function feedingSprites(food: FoodDefinition, step: number, progress: num
     bottom = bowlTop + (bottom - bowlTop) * t;
   }
   if (state === "bone" && step >= 9) {
-    const dropStart = adult && element !== "ice" ? adultMouths[element][3][1] : 350;
+    const dropStart = adult ? adultMouths[element][element === "ice" ? 5 : 3][1] : 350;
     const dropEnd = adult ? ground - 9 : 768;
     x = adult ? 920 : 737;
     bottom = dropStart + (dropEnd - dropStart) * (step === 9 ? progress : 1);

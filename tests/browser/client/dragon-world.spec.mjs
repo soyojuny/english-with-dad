@@ -1,4 +1,15 @@
+import sharp from 'sharp';
 import { test, expect } from '../support/client-fixture.mjs';
+
+async function expectFrostPixels(page, body) {
+  const clip = await body.boundingBox();
+  const pixels = await sharp(await page.screenshot({ clip })).removeAlpha().raw().toBuffer();
+  let frost = 0;
+  for (let i = 0; i < pixels.length; i += 3) {
+    if (pixels[i + 2] > 160 && pixels[i + 2] > pixels[i] + 35 && pixels[i + 1] > pixels[i] + 15) frost++;
+  }
+  expect(frost).toBeGreaterThan(30);
+}
 
 async function auraPixels(aura) {
   return aura.evaluate(canvas => {
@@ -260,7 +271,7 @@ for (const element of ['fire', 'thunder']) for (const viewport of [{ width: 390,
   });
 }
 
-for (const element of ['fire', 'thunder']) for (const width of [390, 1280]) {
+for (const element of ['fire', 'thunder', 'ice']) for (const width of [390, 1280]) {
   test(`성체 먹이 ${element} ${width}px: 세 번 씹기·지상 동작 잠금·서기 복귀`, async ({ childCompletion: f }) => {
     // Given
     const { page } = f;
@@ -287,7 +298,7 @@ for (const element of ['fire', 'thunder']) for (const width of [390, 1280]) {
     await expect(fly).toBeDisabled();
     await expect(breath).toBeDisabled();
     const artwork = await eating.locator('image').first().getAttribute('href');
-    expect(artwork).toBe(`/assets/dragons/adult-${element}/feed-eat.webp`);
+    expect(artwork).toBe(element === 'ice' ? '/assets/dragons/adult-ice/eat.webp' : `/assets/dragons/adult-${element}/feed-eat.webp`);
     const aura = habitat.locator('.dragon-lightning-aura');
     if (element === 'thunder') {
       await expect.poll(async () => {
@@ -302,7 +313,7 @@ for (const element of ['fire', 'thunder']) for (const width of [390, 1280]) {
       img.src = url;
       await img.decode();
       return [img.naturalWidth, img.naturalHeight];
-    }, artwork)).toEqual([1536, 1024]);
+    }, artwork)).toEqual(element === 'ice' ? [1440, 1200] : [1536, 1024]);
     const resident = await page.locator('.dragon-resident').boundingBox();
     const scene = await habitat.boundingBox();
     expect(resident.x - scene.x).toBeCloseTo(standing.x - standingHabitat.x, 1);
@@ -400,8 +411,10 @@ for (const viewport of [{ width: 390, height: 844 }, { width: 1280, height: 950 
 }
 }
 
-for (const [element, width] of [['fire', 390], ['thunder', 1280]]) {
+for (const [element, width] of [['fire', 390], ['thunder', 1280], ['ice', 390]]) {
   test(`성체 분신 ${element} ${width}px: 업그레이드·기본 단서·브레스 추가와 장면 배치`, async ({ childCompletion: f }) => {
+    const ice = element === 'ice';
+    const standing = ice ? '.dragon-adult-ice-ground' : '.dragon-adult-standing';
     // Given: clone and breath were learned as a baby. The fixed draw selects breath when available.
     const { page } = f;
     await page.setViewportSize({ width, height: 950 });
@@ -423,10 +436,15 @@ for (const [element, width] of [['fire', 390], ['thunder', 1280]]) {
     await expect(teacher).toHaveCSS('transform', 'matrix(1, 0, 0, 1, 0, 0)');
     await page.clock.runFor(1600);
     await expect(teacher).toHaveCSS('transform', 'matrix(-1, 0, 0, 1, 0, 0)');
+    if (ice) {
+      await expect(teacher.locator(standing)).toHaveCSS("background-image", /adult-ice\/ground.webp/);
+      await expectFrostPixels(page, teacher.locator('[data-dragon-body]'));
+      await expect(scene.locator('.dragon-lightning-aura')).toHaveCount(0);
+    }
     await page.clock.runFor(1700);
-    await expect(teacher.locator(`.dragon-adult-${element}-walk`)).toBeVisible();
+    await expect(teacher.locator(ice ? standing : `.dragon-adult-${element}-walk`)).toBeVisible();
     await page.clock.runFor(3000);
-    await expect(teacher.locator('.dragon-adult-standing')).toBeVisible();
+    await expect(teacher.locator(standing)).toBeVisible();
     await page.clock.runFor(4200);
     const choices = scene.locator('.clone-candidate');
     await expect(choices).toHaveCount(3);
@@ -450,16 +468,17 @@ for (const [element, width] of [['fire', 390], ['thunder', 1280]]) {
     await screen.getByRole('button', { name: '브레스 업그레이드 · 기회 1개' }).click();
     await expect(screen.getByText('브레스 · 성체 업그레이드 완료')).toBeVisible();
     await play.click();
-    await page.clock.runFor(3600);
-    // Then: the same draw now selects an adult breath frame beyond the usual 3-second slot.
+    await page.clock.runFor(ice ? 1100 : 3600);
+    // Then: the same draw now selects an adult breath frame.
     const breath = teacher.locator(`.dragon-adult-${element}-breath img`);
-    await expect(breath).toHaveAttribute('src', new RegExp(`/adult-${element}/breath/`));
-    await expect.poll(() => breath.evaluate(image => image.naturalWidth)).toBe(1204);
+    await expect(breath).toHaveAttribute('src', ice ? /adult-ice\/attack-/ : new RegExp(`/adult-${element}/breath/`));
+    await expect.poll(() => breath.evaluate(image => image.naturalWidth)).toBe(ice ? 480 : 1204);
     await page.emulateMedia({ reducedMotion: 'reduce' });
     await screen.getByRole('button', { name: '새로 놀기' }).click();
-    await expect(breath).toHaveAttribute('src', `/assets/dragons/adult-${element}/breath/${element === 'fire' ? '040' : '060'}.webp`);
+    await expect(breath).toHaveAttribute('src', ice ? '/assets/dragons/adult-ice/attack-3.webp' : `/assets/dragons/adult-${element}/breath/${element === 'fire' ? '040' : '060'}.webp`);
+    if (ice) await expectFrostPixels(page, breath);
     await page.clock.runFor(1250);
-    await expect(teacher.locator('.dragon-adult-standing')).toBeVisible();
+    await expect(teacher.locator(standing)).toBeVisible();
     expect(fixture.state.credits).toBe(0);
   });
 }
@@ -1738,3 +1757,47 @@ for (const width of [390, 1280]) {
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
   });
 }
+
+test('얼음 성체 전용 원화로 걷기·꼬리 공격·브레스·비행을 이어간다', async ({ childCompletion: { page } }) => {
+  // Given
+  const skills = ['fly', 'tail-attack', 'breath'];
+  const thunderRequests = [];
+  page.on('request', request => {
+    if (request.url().includes('/adult-thunder/')) thunderRequests.push(request.url());
+  });
+  await dragonFixture(page, { dragons: [{ id: 'dragon-1', egg: 0, days: 18, selectedDate: '2026-10-01', element: 'ice', decor: decor(), skills, upgradedSkills: skills, version: 0 }] });
+  await openChild(page);
+  await page.getByRole('button', { name: '드래곤', exact: true }).click();
+  const scene = page.locator('.dragon-scene');
+  const drag = async () => {
+    await scene.scrollIntoViewIfNeeded();
+    const { x, y, width, height } = await scene.boundingBox();
+    await page.mouse.move(x + width / 2, y + height / 2);
+    await page.mouse.down();
+    await page.mouse.move(x + width / 2 + 35, y + height / 2);
+  };
+  const checkFrames = async (action, sheet, order, durations) => {
+    const image = scene.locator(`.dragon-adult-ice-${action} img`);
+    for (const [i, frame] of order.entries()) {
+      await expect(image).toHaveAttribute('src', `/assets/dragons/adult-ice/${sheet}-${frame}.webp`);
+      await expect.poll(() => image.evaluate(node => node.naturalWidth)).toBe(480);
+      await page.clock.runFor(durations[i]);
+    }
+  };
+  // When
+  await drag();
+  // Then
+  await expect(scene.locator('.dragon-adult-ice-walk')).toBeVisible();
+  await page.mouse.up();
+  // When / Then
+  await page.getByRole('button', { name: '꼬리 공격', exact: true }).click();
+  await checkFrames('tail-attack', 'attack', [6, 7, 8, 7, 6], [400, 130, 380, 180, 240]);
+  await page.getByRole('button', { name: '브레스', exact: true }).click();
+  await checkFrames('breath', 'attack', [0, 1, 2, 3, 2, 4, 5], [460, 200, 170, 580, 180, 260, 220]);
+  await page.getByRole('button', { name: '날기', exact: true }).click();
+  await checkFrames('flight', 'air', [0, 1, 2], [165, 165, 165]);
+  await drag();
+  await checkFrames('flight', 'air', [3, 4, 5, 4, 2, 6, 7, 8, 7], Array(9).fill(165));
+  await page.mouse.up();
+  expect(thunderRequests).toEqual([]);
+});

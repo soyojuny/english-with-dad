@@ -13,5 +13,5 @@ export function adultThunderFlightArtwork(frame: AdultThunderFlightFrame) {
   return `/assets/dragons/adult-thunder/${motion}/${String(number).padStart(3, "0")}.webp`;
 }
 export function canUseAdultThunderFlight(dragon: Pick<Dragon, "days" | "element" | "skills" | "upgradedSkills">) {
-  return dragon.element === "thunder" && adultDragonSkills(dragon).includes("fly");
+  return (dragon.element === "thunder" || dragon.element === "ice") && adultDragonSkills(dragon).includes("fly");
 }

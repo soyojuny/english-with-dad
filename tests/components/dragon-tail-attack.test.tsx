@@ -139,3 +139,22 @@ test("일어서는 중 화면이 숨겨지면 대기 중인 공격도 취소한�
   expect(screen.queryByLabelText("꼬리 공격하는 아기 드래곤")).toBeNull();
   expect(screen.getByRole("button", { name: "꼬리 공격" }).hasAttribute("disabled")).toBe(false);
 });
+
+test.each([
+  ["tail-attack", "꼬리 공격", "꼬리 공격하는", [6, 7, 8, 7, 6], [400, 130, 380, 180, 240]],
+  ["breath", "브레스", "브레스를 뿜는", [0, 1, 2, 3, 2, 4, 5], [460, 200, 170, 580, 180, 260, 220]],
+] as const)("얼음 성체는 %s 전용 원화를 재생한 뒤 서기로 돌아간다", async (skill, name, action, order, durations) => {
+  // Given
+  vi.stubGlobal("Image", class { src = ""; decode() { return Promise.resolve(); } });
+  const adult: Dragon = { ...dragon, days: 18, element: "ice", skills: [skill], upgradedSkills: [skill] };
+  render(<DragonScene dragon={adult} decor={decor} catalog={[]} />);
+  // When
+  await act(async () => fireEvent.click(screen.getByRole("button", { name })));
+  // Then
+  for (const [index, frame] of order.entries()) {
+    const pose = screen.getByRole("img", { name: `${action} 얼음 성체 드래곤` });
+    expect(pose.querySelector("img")?.getAttribute("src")).toBe(`/assets/dragons/adult-ice/attack-${frame}.webp`);
+    await act(async () => vi.advanceTimersByTime(durations[index]));
+  }
+  expect(screen.getByRole("img", { name: "얼음 성체 드래곤" })).toBeTruthy();
+});

@@ -23,7 +23,7 @@ export const adultThunderTailAttack = {
 };
 
 export function canUseAdultThunderTailAttack(dragon: Pick<Dragon, "days" | "element" | "skills" | "upgradedSkills">) {
-  return dragon.element === "thunder" && adultDragonSkills(dragon).includes("tail-attack");
+  return (dragon.element === "thunder" || dragon.element === "ice") && adultDragonSkills(dragon).includes("tail-attack");
 }
 
 export function canUseAdultFireTailAttack(dragon: Pick<Dragon, "days" | "element" | "skills" | "upgradedSkills">) {

@@ -1,14 +1,18 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 import { type AdultThunderFlightFrame, adultThunderFlightArtwork, adultThunderFlightFrameMs, adultThunderTakeoff, adultThunderHover, adultThunderForward, adultThunderMoving } from "../lib/dragon-adult-thunder-flight";
+import { iceFlight } from "../lib/dragon-adult-ice";
 import type { FlightPhase } from "./use-dragon-flight";
 
 type State = { phase: FlightPhase; frame: number; motion?: "hover" | "forward" | "moving" | "back" };
 const ground: State = { phase: "ground", frame: 0 };
-const sequence = (current: State) => current.phase !== "flying" ? adultThunderTakeoff
-  : current.motion === "forward" || current.motion === "back" ? adultThunderForward
-  : current.motion === "moving" ? adultThunderMoving : adultThunderHover;
-export function useAdultThunderFlight(enabled: boolean, resetKey: string, paused: boolean, moving = false) {
+const thunderFlight = { takeoff: adultThunderTakeoff, hover: adultThunderHover, forward: adultThunderForward, moving: adultThunderMoving, frameMs: adultThunderFlightFrameMs };
+export function useAdultThunderFlight(enabled: boolean, resetKey: string, paused: boolean, moving = false, ice = false) {
+  const flight = ice ? iceFlight : thunderFlight;
+  const sequence = (current: State) => current.phase !== "flying" ? flight.takeoff
+    : current.motion === "forward" || current.motion === "back" ? flight.forward
+    : current.motion === "moving" ? flight.moving : flight.hover;
+  const artwork = (frame: AdultThunderFlightFrame) => ice && typeof frame === "number" ? iceFlight.artwork(frame) : adultThunderFlightArtwork(frame);
   const [state, setState] = useState<State>(ground);
   const [displayed, setDisplayed] = useState<State | null>(null);
   const [landingRequested, setLandingRequested] = useState(false);
@@ -20,7 +24,7 @@ export function useAdultThunderFlight(enabled: boolean, resetKey: string, paused
     let promise = images.current.get(number);
     if (!promise) {
       const image = new Image();
-      image.src = adultThunderFlightArtwork(number);
+      image.src = artwork(number);
       promise = image.decode().then(() => image);
       images.current.set(number, promise);
       promise.catch(() => { if (images.current.get(number) === promise) images.current.delete(number); });
@@ -55,14 +59,14 @@ export function useAdultThunderFlight(enabled: boolean, resetKey: string, paused
       }
       if (current.motion === "back") {
         if (moving && !landingRequested) return { ...current, motion: "forward" };
-        return current.frame === 0 ? landingRequested ? { phase: "landing", frame: adultThunderTakeoff.length - 1 } : { ...current, motion: "hover", frame: 0 } : { ...current, frame: current.frame - 1 };
+        return current.frame === 0 ? landingRequested ? { phase: "landing", frame: flight.takeoff.length - 1 } : { ...current, motion: "hover", frame: 0 } : { ...current, frame: current.frame - 1 };
       }
       if (current.frame < last) return { ...current, frame: current.frame + 1 };
-      if (current.motion === "moving") return !moving || landingRequested ? { ...current, motion: "back", frame: adultThunderForward.length - 1 } : { ...current, frame: 0 };
-      if (landingRequested) return { phase: "landing", frame: adultThunderTakeoff.length - 1 };
+      if (current.motion === "moving") return !moving || landingRequested ? { ...current, motion: "back", frame: flight.forward.length - 1 } : { ...current, frame: 0 };
+      if (landingRequested) return { phase: "landing", frame: flight.takeoff.length - 1 };
       return moving ? { ...current, motion: "forward", frame: 0 } : { ...current, motion: "hover", frame: 0 };
     };
-    const number = reducedMotion ? adultThunderHover[0] : sequence(state)[state.frame];
+    const number = reducedMotion ? flight.hover[0] : sequence(state)[state.frame];
     void load(number).then(() => {
       if (cancelled) return;
       setDisplayed(reducedMotion ? { phase: "flying", frame: 0 } : state);
@@ -82,15 +86,15 @@ export function useAdultThunderFlight(enabled: boolean, resetKey: string, paused
         const upcoming = next(state);
         if (upcoming.phase === "ground") reset();
         else setState(upcoming);
-      }, adultThunderFlightFrameMs);
+      }, flight.frameMs);
     }).catch(() => { if (!cancelled) { reset(); setError(true); } });
     return () => { cancelled = true; clearTimeout(timer); };
-  }, [enabled, paused, state, reducedMotion, landingRequested, moving]);
+  }, [enabled, paused, state, reducedMotion, landingRequested, moving, ice]);
   const phase = enabled ? displayed?.phase ?? state.phase : "ground";
   return {
-    phase, frame: displayed?.frame ?? 0, displayed, error, reducedMotion, landingRequested,
+    phase, takeoffFrames: flight.takeoff.length, frame: displayed?.frame ?? 0, displayed, error, reducedMotion, landingRequested,
     motion: displayed?.motion ?? "hover",
-    artwork: displayed ? adultThunderFlightArtwork(sequence(displayed)[displayed.frame]) : null,
+    artwork: displayed ? artwork(sequence(displayed)[displayed.frame]) : null,
     toggle: () => {
       if (!enabled || paused || document.hidden) return;
       if (state.phase === "ground") { setError(false); setState({ phase: "taking-off", frame: 0 }); }

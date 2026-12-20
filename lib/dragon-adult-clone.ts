@@ -4,7 +4,8 @@ import { adultFireTailAttack, adultThunderTailAttack } from "./dragon-adult-tail
 import { adultThunderFlightArtwork, adultThunderFlightFrameMs, adultThunderHover, adultThunderTakeoff } from "./dragon-adult-thunder-flight";
 import { cloneStepMs, type ClonePattern, type CloneStep } from "./dragon-clone";
 
-type Element = "fire" | "thunder";
+import { iceFlight, iceBreath, iceTail } from "./dragon-adult-ice";
+import type { DragonElement as Element } from "./dragon-types";
 type MotionFrame = { artwork: string | null; endMs: number };
 
 export const adultCloneTickMs = 20;
@@ -27,6 +28,11 @@ function flightFrames(takeoff: number[], hover: number[], artwork: (frame: numbe
 
 const fireTakeoff = Array.from({ length: adultFireFlight.takeoffFrames }, (_, frame) => frame);
 const motions = {
+  ice: {
+    fly: flightFrames(iceFlight.takeoff, iceFlight.hover, iceFlight.artwork, iceFlight.frameMs, iceFlight.frameMs),
+    "tail-attack": motionFrames(iceTail.frames, iceTail.artwork, iceTail.frameMs, iceTail.reducedFrame),
+    breath: motionFrames(iceBreath.frames, iceBreath.artwork, iceBreath.frameMs, iceBreath.reducedFrame),
+  },
   fire: {
     fly: flightFrames(fireTakeoff, adultFireHover, adultFireFlightArtwork, adultFireFlight.frameMs, adultFireFlight.hoverFrameMs),
     "tail-attack": motionFrames(adultFireTailAttack.frames, adultFireTailAttack.artwork, adultFireTailAttack.frameMs, adultFireTailAttack.reducedFrame),

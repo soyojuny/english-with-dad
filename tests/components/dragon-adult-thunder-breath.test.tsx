@@ -68,7 +68,7 @@ test.each([
   { days: 18, skills: ["breath"], upgradedSkills: [] },
   { days: 30, skills: [], upgradedSkills: ["breath"] },
   { days: 0, skills: ["breath"], upgradedSkills: ["breath"] },
-  { days: 18, skills: ["breath"], upgradedSkills: ["breath"], element: "ice" },
+  { days: 18, skills: ["breath"], upgradedSkills: ["breath"], element: null },
 ] as const)("습득·업그레이드·속성이 맞지 않는 $days일 상태에서는 성체 브레스를 제공하지 않는다", entry => {
   // Given: invalid skill/element strings are excluded by the Dragon type.
   const candidate: Dragon = { ...dragon, ...entry, skills: [...entry.skills], upgradedSkills: [...entry.upgradedSkills] };

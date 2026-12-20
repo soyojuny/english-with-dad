@@ -6,6 +6,20 @@ import { fileURLToPath } from "node:url";
 const root = fileURLToPath(new URL("../", import.meta.url));
 const source = resolve(root, "assets/dragons/source");
 const output = resolve(root, "public/assets/dragons");
+const iceOutput = resolve(output, "adult-ice");
+await mkdir(iceOutput, { recursive: true });
+for (const sheet of ["ground", "air", "attack", "eat"]) {
+  const image = sharp(resolve(source, "adult-ice", sheet + ".png"));
+  if (sheet === "ground" || sheet === "eat") {
+    await image.webp({ lossless: true }).toFile(resolve(iceOutput, sheet + ".webp"));
+    continue;
+  }
+  for (let frame = 0; frame < 9; frame++) {
+    await image.clone().extract({ left: frame % 3 * 480, top: Math.floor(frame / 3) * 400, width: 480, height: 400 })
+      .webp({ lossless: true }).toFile(resolve(iceOutput, `${sheet}-${frame}.webp`));
+  }
+}
+
 const thunderFlightFrames = [1, 4, ...Array.from({ length: 22 }, (_, i) => i + 6), 28, 30, 32, 33, 35, 37, 39, 41, 43, 44];
 const images = [
   ...["spotted", "striped", "diamond"].map((name) => [`eggs/${name}`, `eggs/${name}`, 1024]),

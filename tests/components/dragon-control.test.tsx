@@ -197,7 +197,7 @@ test.each([
   { name: "얼음 알", days: 0, element: "ice" as const, editing: false, enabled: false },
   { name: "얼음 아기", days: 6, element: "ice" as const, editing: false, enabled: true },
   { name: "얼음 아기 마지막 날", days: 17, element: "ice" as const, editing: false, enabled: true },
-  { name: "얼음 성체 첫날", days: 18, element: "ice" as const, editing: false, enabled: false },
+  { name: "얼음 성체 첫날", days: 18, element: "ice" as const, editing: false, enabled: true },
   { name: "꾸미는 중인 얼음 아기", days: 6, element: "ice" as const, editing: true, enabled: false },
   { name: "꾸미는 중인 불 아기", days: 6, element: "fire" as const, editing: true, enabled: false },
 ])("$name 조작 허용 여부를 지킨다", ({ days, element, editing, enabled }) => {

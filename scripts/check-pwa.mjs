@@ -37,13 +37,33 @@ for (const icon of manifest.icons ?? []) {
 }
 
 const sw = await readFile(serviceWorkerPath, "utf8");
-if (!sw.includes('const cacheName = "ewd-reading-v46";')) fail("ice baby actions require the v46 cache");
+if (!sw.includes('const cacheName = "ewd-reading-v47";')) fail("ice adult actions require the v47 cache");
 const appShellMatch = sw.match(/const appShell = \[([\s\S]*?)\];/);
 if (!appShellMatch) fail("service worker appShell array not found");
 
 const cachedUrls = [...(appShellMatch?.[1] ?? "").matchAll(/"([^"]+)"/g)].map((match) => match[1]);
 if (!cachedUrls.includes("/assets/dragons/dragons-v2.png")) fail("dragon scene artwork must be cached");
 const dragonArtwork = [
+  "/assets/dragons/adult-ice/ground.webp",
+  "/assets/dragons/adult-ice/eat.webp",
+  "/assets/dragons/adult-ice/air-0.webp",
+  "/assets/dragons/adult-ice/air-1.webp",
+  "/assets/dragons/adult-ice/air-2.webp",
+  "/assets/dragons/adult-ice/air-3.webp",
+  "/assets/dragons/adult-ice/air-4.webp",
+  "/assets/dragons/adult-ice/air-5.webp",
+  "/assets/dragons/adult-ice/air-6.webp",
+  "/assets/dragons/adult-ice/air-7.webp",
+  "/assets/dragons/adult-ice/air-8.webp",
+  "/assets/dragons/adult-ice/attack-0.webp",
+  "/assets/dragons/adult-ice/attack-1.webp",
+  "/assets/dragons/adult-ice/attack-2.webp",
+  "/assets/dragons/adult-ice/attack-3.webp",
+  "/assets/dragons/adult-ice/attack-4.webp",
+  "/assets/dragons/adult-ice/attack-5.webp",
+  "/assets/dragons/adult-ice/attack-6.webp",
+  "/assets/dragons/adult-ice/attack-7.webp",
+  "/assets/dragons/adult-ice/attack-8.webp",
   "/assets/dragons/eggs/spotted.webp",
   "/assets/dragons/eggs/striped.webp",
   "/assets/dragons/eggs/diamond.webp",

@@ -32,7 +32,7 @@ function CloneSprite({ element, pattern, elapsed, reducedMotion, paused }: { ele
 export function DragonCloneGame({ element, skills, scene, origin, onClose, adult, paused = false }: { element: DragonElement; skills: readonly DragonSkill[]; scene: HTMLElement; origin: ClonePosition; onClose: () => void; adult: boolean; paused?: boolean }) {
   const [game, setGame] = useState(() => createRandomCloneGame(Math.random, skills, adult));
   const { round, positions } = game;
-  const adultElement = adult && element !== "ice" ? element : null;
+  const adultElement = adult ? element : null;
   const stepDurations = useMemo(() => adultElement ? adultCloneStepDurations(adultElement, round) : null, [adultElement, round]);
   const clueMs = stepDurations?.reduce((total, duration) => total + duration, 0) ?? cloneClueMs;
   const tickMs = adult ? adultCloneTickMs : 100;

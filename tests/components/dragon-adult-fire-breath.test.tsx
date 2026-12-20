@@ -26,7 +26,7 @@ test.each([18, 30])("%s일 불 성체는 업그레이드한 브레스를 표시�
 test.each([
   { element: "fire", skills: ["breath"], upgradedSkills: [] },
   { element: "fire", skills: [], upgradedSkills: ["breath"] },
-  { element: "ice", skills: ["breath"], upgradedSkills: ["breath"] },
+  { element: null, skills: ["breath"], upgradedSkills: ["breath"] },
 ] as const)("$element/$skills/$upgradedSkills 는 자격 없이 성체 브레스를 시작하지 않는다", entry => {
   // Given
   const candidate = { ...dragon, ...entry, skills: [...entry.skills], upgradedSkills: [...entry.upgradedSkills] };

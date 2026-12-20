@@ -6,7 +6,7 @@ import { adultClonePose } from "../lib/dragon-adult-clone";
 import type { ClonePattern } from "../lib/dragon-clone";
 
 export function DragonAdultCloneSprite({ element, pattern, elapsed, stepDurations, reducedMotion, paused }: {
-  element: "fire" | "thunder";
+  element: "fire" | "thunder" | "ice";
   pattern: ClonePattern;
   elapsed: number;
   stepDurations: readonly number[];
@@ -27,18 +27,19 @@ export function DragonAdultCloneSprite({ element, pattern, elapsed, stepDuration
     }
   }, [element, pattern, lookahead, stepDurations, reducedMotion]);
 
+  const ice = element === "ice";
   const thunder = element === "thunder";
-  const columns = pose.walking || !thunder ? 4 : 5;
-  const rows = pose.walking ? 4 : thunder ? 6 : 7;
-  const frames = pose.walking ? thunder ? 13 : 16 : columns * rows;
-  const fps = !pose.walking && thunder ? 10 : 12;
-  const frame = reducedMotion ? 0 : Math.floor(pose.local * fps / 1000) % frames;
+  const columns = ice ? 3 : pose.walking || !thunder ? 4 : 5;
+  const rows = ice ? 3 : pose.walking ? 4 : thunder ? 6 : 7;
+  const frames = ice ? (pose.walking ? 6 : 3) : pose.walking ? thunder ? 13 : 16 : columns * rows;
+  const fps = ice ? (pose.walking ? 8 : 2) : !pose.walking && thunder ? 10 : 12;
+  const frame = reducedMotion ? 0 : (ice && pose.walking ? 3 : 0) + Math.floor(pose.local * fps / 1000) % frames;
   const backgroundPosition = `${frame % columns * 100 / (columns - 1)}% ${Math.floor(frame / columns) * 100 / (rows - 1)}%`;
-  const spriteClass = pose.walking ? `dragon-adult-${element}-walk` : `dragon-adult-standing${thunder ? " is-thunder" : ""}`;
-  const skillClass = pose.action === "tail-attack" && !thunder ? "dragon-fire-tail-frame" : undefined;
+  const spriteClass = ice ? "dragon-adult-ice-ground" : pose.walking ? `dragon-adult-${element}-walk` : `dragon-adult-standing${thunder ? " is-thunder" : ""}`;
+  const skillClass = pose.action === "tail-attack" && element === "fire" ? "dragon-fire-tail-frame" : undefined;
   const motion = pose.action === "fly" ? "flight" : pose.action;
 
-  return <span className="clone-sprite clone-adult" style={{ transform: `scaleX(${pose.facing === "left" ? -1 : 1})` }} aria-hidden="true">
+  return <span className={`clone-sprite clone-adult${ice ? " is-adult-ice" : ""}`} style={{ transform: `scaleX(${pose.facing === "left" ? -1 : 1})` }} aria-hidden="true">
     <span className="clone-adult-art" style={pose.stepped ? { transform: "translateX(15%)" } : undefined}>
       {pose.artwork
         ? <span className={`dragon-adult-${element}-${motion}`}><img data-dragon-body={motion === "breath" ? "breath" : ""} className={skillClass} src={pose.artwork} alt="" draggable={false} /></span>

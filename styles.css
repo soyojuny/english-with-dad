@@ -1805,6 +1805,34 @@ label > textarea {
 .dragon-background-art { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .dragon-artwork { background: none; position: relative; }
 .dragon-lightning-aura { position: absolute; pointer-events: none; image-rendering: pixelated; }
+.dragon-adult-ice-ground {
+  aspect-ratio: 6 / 5;
+  background: url('/assets/dragons/adult-ice/ground.webp') no-repeat 0 0 / 300% 300%;
+  animation: ice-standing 3s step-end infinite;
+}
+@keyframes ice-standing {
+  0%, 72%, 96% { background-position: 0 0; }
+  38% { background-position: 50% 0; }
+  91% { background-position: 100% 0; }
+}
+.dragon-adult-ice-walk { position: absolute; inset: 0; animation: ice-walk 750ms step-end infinite; }
+@keyframes ice-walk {
+  0% { background-position: 0 50%; }
+  16.667% { background-position: 50% 50%; }
+  33.333% { background-position: 100% 50%; }
+  50% { background-position: 0 100%; }
+  66.667% { background-position: 50% 100%; }
+  83.333% { background-position: 100% 100%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .dragon-adult-ice-ground { animation: none; }
+  .dragon-adult-ice-walk { display: none; }
+}
+.is-adult-ice :is(.dragon-adult-ice-breath, .dragon-adult-ice-tail-attack, .dragon-adult-ice-flight),
+.is-adult-ice :is(.dragon-adult-ice-breath, .dragon-adult-ice-tail-attack, .dragon-adult-ice-flight) img {
+  display: block; width: 100%; height: auto; aspect-ratio: 6 / 5;
+}
+.is-adult-ice .dragon-feeding { aspect-ratio: 6 / 5; }
 .dragon-adult-standing.is-thunder { aspect-ratio: 762 / 644; background-image: url('/assets/dragons/adult-thunder/stand.webp'); background-size: 500% 600%; animation-name: dragon-adult-thunder-standing; animation-duration: 3s; }
 @keyframes dragon-adult-thunder-standing {
   0.000000% { background-position: 0% 0%; }
@@ -1972,7 +2000,7 @@ label > textarea {
   .is-adult-fire-walking .dragon-idle { display: block; }
   .dragon-adult-fire-walk { display: none; }
 }
-.dragon-resident.is-adult-thunder { width: 60%; left: 17%; bottom: 4%; }
+.dragon-resident.is-adult-ice, .dragon-resident.is-adult-thunder { width: 60%; left: 17%; bottom: 4%; }
 .is-adult-thunder-walking .dragon-idle { visibility: hidden; }
 .dragon-adult-thunder-walk {
   position: absolute;
@@ -2030,6 +2058,7 @@ label > textarea {
 .clone-sprite { position: relative; display: block; width: 100%; aspect-ratio: 1; pointer-events: none; }
 .clone-adult { overflow: hidden; }
 .clone-adult-art { position: absolute; display: block; width: 53%; left: 20%; top: 26%; }
+.is-adult-ice .clone-adult-art { width: 86%; left: 7%; top: 14%; }
 .clone-adult-art .dragon-adult-thunder-breath img { width: 153%; left: -5%; top: -9%; }
 .clone-magic-body { display: block; width: 100%; }
 .clone-magic-burst, .clone-success-sparkle { position: absolute; inset: 0; pointer-events: none; border-radius: 50%; }
@@ -2052,7 +2081,7 @@ label > textarea {
 .dragon-feeding-art { position: absolute; width: 100%; height: auto; aspect-ratio: 960 / 800; left: 5%; top: 2.6%; overflow: visible; }
 .is-adult-fire .dragon-feeding { aspect-ratio: 5 / 4; }
 .is-adult-thunder .dragon-feeding { aspect-ratio: 762 / 644; }
-.is-adult-fire .dragon-feeding-art, .is-adult-thunder .dragon-feeding-art { left: 0; top: auto; bottom: 0; }
+.is-adult-ice .dragon-feeding-art, .is-adult-fire .dragon-feeding-art, .is-adult-thunder .dragon-feeding-art { left: 0; top: auto; bottom: 0; }
 .dragon-feeding-controls label { display: grid; gap: 4px; min-width: 140px; }
 .dragon-food-options { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
 .dragon-food-options button { min-width: 0; }

@@ -82,7 +82,7 @@ test("움직임 줄이기는 한 자세로 공중에 머물고 다시 누르면 
 test.each([
   { skills: ["fly"], upgradedSkills: [] },
   { skills: [], upgradedSkills: ["fly"] },
-  { days: 18, element: "ice", skills: ["fly"], upgradedSkills: ["fly"] },
+  { days: 18, element: null, skills: ["fly"], upgradedSkills: ["fly"] },
 ] as const)("습득과 업그레이드·속성이 맞지 않으면 성체 날기를 제공하지 않는다: %j", entry => {
   // Given
   const candidate: Dragon = { ...dragon, ...entry, skills: [...entry.skills], upgradedSkills: [...entry.upgradedSkills] };
@@ -291,4 +291,19 @@ test("수평 비행 중 날기를 누르면 입력을 잠그고 몸을 세운 �
   for (const number of [...takeoff].reverse()) { expectFrame(number); await tick(); }
   expect(image()).toBeNull();
   expect(screen.getByRole("img", { name: "번개 성체 드래곤" })).toBeTruthy();
+});
+
+test("얼음 성체는 전용 이륙·공중 대기·역순 착지 원화를 재생한다", async () => {
+  // Given
+  render(<DragonScene dragon={{ ...dragon, element: "ice" }} decor={decor} catalog={[]} />);
+  const fly = screen.getByRole("button", { name: "날기" });
+  // When
+  await act(async () => fireEvent.click(fly));
+  // Then
+  for (const frame of [0, 1, 2, 3, 4, 5, 4, 2, 1, 0]) {
+    if (frame === 3) await act(async () => fireEvent.click(fly));
+    expect(document.querySelector(".dragon-adult-ice-flight img")?.getAttribute("src")).toBe(`/assets/dragons/adult-ice/air-${frame}.webp`);
+    await act(async () => vi.advanceTimersByTime(165));
+  }
+  expect(screen.getByRole("img", { name: "얼음 성체 드래곤" })).toBeTruthy();
 });
